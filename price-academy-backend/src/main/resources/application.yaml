@@ -1,3 +1,9 @@
 spring:
   application:
     name: price-academy-backend
+
+  profiles:
+    active: local
+
+server:
+  port: 8080
