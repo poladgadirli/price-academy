@@ -1,0 +1,9 @@
+.idea/
+target/
+
+application-local.yaml
+application-local.yml
+
+.env
+.env.*
+*.local
