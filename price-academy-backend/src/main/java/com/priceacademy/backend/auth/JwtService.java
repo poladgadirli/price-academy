@@ -18,7 +18,7 @@ public class JwtService {
 
     public String generateToken(String email) {
         Date now = new Date();
-        Date expirationDate = new Date(now.getTime() + jwtProperties.getExpiration());
+        Date expirationDate = new Date(now.getTime() + jwtProperties.getAccessExpiration());
 
         return Jwts.builder()
                 .subject(email)
