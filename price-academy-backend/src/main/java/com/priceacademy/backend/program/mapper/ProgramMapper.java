@@ -5,6 +5,7 @@ import com.priceacademy.backend.program.dto.request.CreateProgramRequest;
 import com.priceacademy.backend.program.dto.request.UpdateProgramRequest;
 import com.priceacademy.backend.program.dto.response.GetAllProgramsResponse;
 import com.priceacademy.backend.program.dto.response.GetProgramByIdResponse;
+import com.priceacademy.backend.program.dto.response.GetProgramByNameResponse;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -45,6 +46,18 @@ public class ProgramMapper {
     public GetProgramByIdResponse toGetByIdResponse(Program program) {
 
         GetProgramByIdResponse response = new GetProgramByIdResponse();
+
+        response.setId(program.getId());
+        response.setName(program.getName());
+        response.setShortDescription(program.getShortDescription());
+        response.setDescription(program.getDescription());
+        response.setActive(program.getActive());
+
+        return response;
+    }
+    public GetProgramByNameResponse toGetByNameResponse(Program program)
+    {
+        GetProgramByNameResponse response= new GetProgramByNameResponse();
 
         response.setId(program.getId());
         response.setName(program.getName());
