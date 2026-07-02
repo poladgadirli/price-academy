@@ -1,5 +1,6 @@
 package com.priceacademy.backend.teacher.dto.request;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,4 +20,7 @@ public class UpdateTeacherRequest {
 
     @Size(max = 500, message = "Image URL must be at most 500 characters")
     private String imageUrl;
+
+    @Min(value = 0, message = "Display order cannot be negative")
+    private Integer displayOrder;
 }
