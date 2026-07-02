@@ -32,6 +32,10 @@ public class TeacherServiceImpl implements TeacherService {
 
     @Override
     public void create(CreateTeacherRequest request) {
+        if (teacherRepository.existsByDisplayOrder(request.getDisplayOrder())) {
+            throw new RuntimeException("Display order already exists");
+        }
+
         Teacher teacher = teacherMapper.toEntity(request);
 
         teacherRepository.save(teacher);
@@ -41,6 +45,11 @@ public class TeacherServiceImpl implements TeacherService {
     public void update(Long id, UpdateTeacherRequest request) {
         Teacher teacher = teacherRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Teacher not found"));
+
+        if (request.getDisplayOrder() != null
+                && teacherRepository.existsByDisplayOrderAndIdNot(request.getDisplayOrder(), id)) {
+            throw new RuntimeException("Display order already exists");
+        }
 
         teacherMapper.updateEntity(teacher, request);
 
