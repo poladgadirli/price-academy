@@ -59,9 +59,5 @@ public class TeacherMapper {
         if (request.getImageUrl() != null) {
             teacher.setImageUrl(request.getImageUrl());
         }
-
-        if (request.getDisplayOrder() != null) {
-            teacher.setDisplayOrder(request.getDisplayOrder());
-        }
     }
 }
