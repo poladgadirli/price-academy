@@ -1,4 +1,4 @@
-package com.priceacademy.teacher;
+package com.priceacademy.backend.teacher;
 
 import com.priceacademy.backend.common.BaseEntity;
 import jakarta.persistence.Column;
