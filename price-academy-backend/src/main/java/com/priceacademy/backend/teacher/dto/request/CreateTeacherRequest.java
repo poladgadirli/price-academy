@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import jakarta.validation.constraints.NotNull;
 
 @Getter
 @Setter
@@ -24,6 +25,7 @@ public class CreateTeacherRequest {
     @Size(max = 500, message = "Image URL must be at most 500 characters")
     private String imageUrl;
 
-    @Min(value = 0, message = "Display order cannot be negative")
+    @NotNull(message = "Display order is required")
+    @Min(value = 1, message = "Display order must be at least 1")
     private Integer displayOrder;
 }
