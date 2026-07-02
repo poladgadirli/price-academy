@@ -31,8 +31,14 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**"
                         ).permitAll()
+
                         .requestMatchers("/api/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/programs/**").permitAll()
+
+                        // Public GET endpoints
+                        .requestMatchers(HttpMethod.GET, "/api/programs", "/api/programs/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/teachers", "/api/teachers/**").permitAll()
+
+                        // Everything else requires JWT
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
