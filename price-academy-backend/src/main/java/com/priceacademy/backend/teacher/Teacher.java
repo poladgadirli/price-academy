@@ -25,6 +25,6 @@ public class Teacher extends BaseEntity {
     @Column(length = 500)
     private String imageUrl;
 
-    @Column(name = "display_order", nullable = false, unique = true)
+    @Column(name = "display_order", nullable = false)
     private Integer displayOrder = 0;
 }
