@@ -25,7 +25,7 @@ public class TeacherController {
 
     @GetMapping
     public ResponseEntity<BaseResponse<Page<TeacherCardResponse>>> getAll(
-            @ParameterObject @PageableDefault(size = 4, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+            @ParameterObject @PageableDefault(size = 4, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
     ) {
         return ResponseEntity.ok(BaseResponse.success(teacherService.getAll(pageable)));
     }
