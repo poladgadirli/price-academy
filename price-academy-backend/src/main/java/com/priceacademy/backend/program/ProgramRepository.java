@@ -1,5 +1,4 @@
-package com.priceacademy.backend.program.repository;
-import com.priceacademy.backend.program.Program;
+package com.priceacademy.backend.program;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
