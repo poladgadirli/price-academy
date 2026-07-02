@@ -1,6 +1,5 @@
-package com.priceacademy.backend.program.mapper;
+package com.priceacademy.backend.program;
 
-import com.priceacademy.backend.program.Program;
 import com.priceacademy.backend.program.dto.request.CreateProgramRequest;
 import com.priceacademy.backend.program.dto.request.UpdateProgramRequest;
 import com.priceacademy.backend.program.dto.response.GetAllProgramsResponse;

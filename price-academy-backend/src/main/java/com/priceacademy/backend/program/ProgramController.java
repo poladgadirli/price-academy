@@ -1,10 +1,10 @@
-package com.priceacademy.backend.program.controller;
+package com.priceacademy.backend.program;
 import com.priceacademy.backend.program.dto.request.CreateProgramRequest;
 import com.priceacademy.backend.program.dto.request.UpdateProgramRequest;
 import com.priceacademy.backend.program.dto.response.GetAllProgramsResponse;
 import com.priceacademy.backend.program.dto.response.GetProgramByIdResponse;
 import com.priceacademy.backend.program.dto.response.GetProgramByNameResponse;
-import com.priceacademy.backend.program.service.ProgramService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -38,7 +38,7 @@ public class ProgramController {
         programService.delete(id);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{id:\\d+}")
     public GetProgramByIdResponse getById(@PathVariable Long id) {
         return programService.getById(id);
     }

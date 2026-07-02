@@ -1,19 +1,17 @@
-package com.priceacademy.backend.program.service;
+package com.priceacademy.backend.program;
 
-import com.priceacademy.backend.program.Program;
-import com.priceacademy.backend.program.repository.ProgramRepository;
 import com.priceacademy.backend.program.dto.request.CreateProgramRequest;
 import com.priceacademy.backend.program.dto.request.UpdateProgramRequest;
 import com.priceacademy.backend.program.dto.response.GetAllProgramsResponse;
 import com.priceacademy.backend.program.dto.response.GetProgramByIdResponse;
 import com.priceacademy.backend.program.dto.response.GetProgramByNameResponse;
-import com.priceacademy.backend.program.mapper.ProgramMapper;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
@@ -26,7 +24,7 @@ public class ProgramServiceImpl implements ProgramService {
     public void create(CreateProgramRequest request)
     {
         if (programRepository.existsByName(request.getName())) {
-            throw new RuntimeException("Program already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Program already exists");
         }
 
         Program program = programMapper.toEntity(request);
@@ -38,13 +36,13 @@ public class ProgramServiceImpl implements ProgramService {
     public void update(Long id, UpdateProgramRequest request)
     {
         Program program = programRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Program not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program not found"));
 
         if (request.getName() != null
                 && !request.getName().equalsIgnoreCase(program.getName())
                 && programRepository.existsByName(request.getName())) {
 
-            throw new RuntimeException("Program already exists");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Program already exists");
         }
 
         programMapper.updateEntity(program, request);
@@ -57,7 +55,7 @@ public class ProgramServiceImpl implements ProgramService {
     {
 
         Program program = programRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Program not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program not found"));
 
         programRepository.delete(program);
     }
@@ -66,7 +64,7 @@ public class ProgramServiceImpl implements ProgramService {
     public GetProgramByIdResponse getById(Long id)
     {
         Program program = programRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Program not found"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program not found"));
 
         return programMapper.toGetByIdResponse(program);
     }
@@ -75,7 +73,7 @@ public class ProgramServiceImpl implements ProgramService {
     public GetProgramByNameResponse getByName(String name)
     {
         Program program = programRepository.findByName(name)
-            .orElseThrow(() -> new RuntimeException("Program not found"));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Program not found"));
 
         return programMapper.toGetByNameResponse(program);
     }
