@@ -1,4 +1,4 @@
-package com.priceacademy.backend.program.service;
+package com.priceacademy.backend.program;
 
 import com.priceacademy.backend.program.dto.request.CreateProgramRequest;
 import com.priceacademy.backend.program.dto.request.UpdateProgramRequest;
