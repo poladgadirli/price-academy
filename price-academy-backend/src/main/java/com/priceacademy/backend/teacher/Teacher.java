@@ -24,4 +24,7 @@ public class Teacher extends BaseEntity {
 
     @Column(length = 500)
     private String imageUrl;
+
+    @Column(nullable = false)
+    private Integer displayOrder = 0;
 }
