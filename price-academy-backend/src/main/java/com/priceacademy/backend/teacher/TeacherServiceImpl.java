@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import jakarta.transaction.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -31,7 +32,10 @@ public class TeacherServiceImpl implements TeacherService {
     }
 
     @Override
+    @Transactional
     public void create(CreateTeacherRequest request) {
+        teacherRepository.shiftDownFrom(request.getDisplayOrder());
+
         Teacher teacher = teacherMapper.toEntity(request);
 
         teacherRepository.save(teacher);
