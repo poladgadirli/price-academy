@@ -37,7 +37,10 @@ public class SecurityConfig {
                         // Public GET endpoints
                         .requestMatchers(HttpMethod.GET, "/api/programs", "/api/programs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/teachers", "/api/teachers/**").permitAll()
-
+                        .requestMatchers(HttpMethod.GET, "/api/lesson-samples/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/lesson-samples/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/lesson-samples/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/lesson-samples/**").hasRole("ADMIN")
                         // Everything else requires JWT
                         .anyRequest().authenticated()
                 )
