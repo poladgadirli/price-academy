@@ -1,0 +1,25 @@
+package com.priceacademy.backend.lessonexplanation.dto.response;
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Builder
+public class LessonExplanationResponse {
+
+    private Long id;
+
+    private String title;
+
+    private String youtubeUrl;
+
+    private Integer displayOrder;
+
+    private Boolean showOnMainPage;
+
+    private Long programId;
+
+    private String programName;
+}
