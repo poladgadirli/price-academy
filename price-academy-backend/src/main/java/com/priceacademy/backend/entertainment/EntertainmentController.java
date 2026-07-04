@@ -1,0 +1,84 @@
+package com.priceacademy.backend.entertainment;
+
+import com.priceacademy.backend.common.BaseResponse;
+import com.priceacademy.backend.entertainment.dto.request.CreateEntertainmentRequest;
+import com.priceacademy.backend.entertainment.dto.request.UpdateEntertainmentRequest;
+import com.priceacademy.backend.entertainment.dto.response.EntertainmentResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/entertainments")
+@RequiredArgsConstructor
+public class EntertainmentController {
+
+    private final EntertainmentService entertainmentService;
+
+    @GetMapping
+    public BaseResponse<List<EntertainmentResponse>> getAll(
+            @RequestParam(required = false) Long programId
+    ) {
+        return BaseResponse.success(
+                entertainmentService.getAll(programId),
+                "Entertainments retrieved successfully"
+        );
+    }
+
+    @GetMapping("/main-page")
+    public BaseResponse<List<EntertainmentResponse>> getMainPageEntertainments() {
+        return BaseResponse.success(
+                entertainmentService.getMainPageEntertainments(),
+                "Main page entertainments retrieved successfully"
+        );
+    }
+
+    @GetMapping("/{id}")
+    public BaseResponse<EntertainmentResponse> getById(@PathVariable Long id) {
+        return BaseResponse.success(
+                entertainmentService.getById(id),
+                "Entertainment retrieved successfully"
+        );
+    }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> create(
+            @Valid @RequestBody CreateEntertainmentRequest request
+    ) {
+        entertainmentService.create(request);
+
+        return BaseResponse.<Void>success(
+                null,
+                "Entertainment created successfully"
+        );
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> update(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateEntertainmentRequest request
+    ) {
+        entertainmentService.update(id, request);
+
+        return BaseResponse.<Void>success(
+                null,
+                "Entertainment updated successfully"
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> delete(@PathVariable Long id) {
+        entertainmentService.delete(id);
+
+        return BaseResponse.<Void>success(
+                null,
+                "Entertainment deleted successfully"
+        );
+    }
+}
