@@ -36,17 +36,21 @@ public class SecurityConfig {
 
                         // Public GET endpoints
                         .requestMatchers(HttpMethod.GET, "/api/programs", "/api/programs/**").permitAll()
-
                         .requestMatchers(HttpMethod.GET, "/api/teachers", "/api/teachers/**").permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/api/lesson-samples/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/lesson-samples/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/lesson-samples", "/api/lesson-samples/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/lesson-explanations", "/api/lesson-explanations/**").permitAll()
+
+                        // Admin-only lesson samples
+                        .requestMatchers(HttpMethod.POST, "/api/lesson-samples", "/api/lesson-samples/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/lesson-samples/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/lesson-samples/**").hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.POST, "/api/lesson-explanations/**").hasRole("ADMIN")
+                        // Admin-only lesson explanations
+                        .requestMatchers(HttpMethod.POST, "/api/lesson-explanations", "/api/lesson-explanations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/lesson-explanations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/lesson-explanations/**").hasRole("ADMIN")
+
                         // Everything else requires JWT
                         .anyRequest().authenticated()
                 )
