@@ -1,0 +1,84 @@
+package com.priceacademy.backend.lessonexplanation;
+
+import com.priceacademy.backend.common.BaseResponse;
+import com.priceacademy.backend.lessonexplanation.dto.request.CreateLessonExplanationRequest;
+import com.priceacademy.backend.lessonexplanation.dto.request.UpdateLessonExplanationRequest;
+import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanationResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/lesson-explanations")
+@RequiredArgsConstructor
+public class LessonExplanationController {
+
+    private final LessonExplanationService lessonExplanationService;
+
+    @GetMapping
+    public BaseResponse<List<LessonExplanationResponse>> getAll(
+            @RequestParam(required = false) Long programId
+    ) {
+        return BaseResponse.success(
+                lessonExplanationService.getAll(programId),
+                "Lesson explanations retrieved successfully"
+        );
+    }
+
+    @GetMapping("/main-page")
+    public BaseResponse<List<LessonExplanationResponse>> getMainPageExplanations() {
+        return BaseResponse.success(
+                lessonExplanationService.getMainPageExplanations(),
+                "Main page lesson explanations retrieved successfully"
+        );
+    }
+
+    @GetMapping("/{id}")
+    public BaseResponse<LessonExplanationResponse> getById(@PathVariable Long id) {
+        return BaseResponse.success(
+                lessonExplanationService.getById(id),
+                "Lesson explanation retrieved successfully"
+        );
+    }
+
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> create(
+            @Valid @RequestBody CreateLessonExplanationRequest request
+    ) {
+        lessonExplanationService.create(request);
+
+        return BaseResponse.success(
+                null,
+                "Lesson explanation created successfully"
+        );
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> update(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateLessonExplanationRequest request
+    ) {
+        lessonExplanationService.update(id, request);
+
+        return BaseResponse.success(
+                null,
+                "Lesson explanation updated successfully"
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public BaseResponse<Void> delete(@PathVariable Long id) {
+        lessonExplanationService.delete(id);
+
+        return BaseResponse.success(
+                null,
+                "Lesson explanation deleted successfully"
+        );
+    }
+}
