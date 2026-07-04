@@ -31,4 +31,15 @@ public interface LessonScheduleRepository extends JpaRepository<LessonSchedule,L
             LocalTime endTime,
             Long id
     );
+    boolean existsByTeacherIdAndDayOfWeekAndStartTimeLessThanAndEndTimeGreaterThan(
+            Long teacherId,
+            DayOfWeek dayOfWeek,
+            LocalTime endTime,
+            LocalTime startTime);
+    boolean existsByTeacherIdAndDayOfWeekAndStartTimeLessThanAndEndTimeGreaterThanAndIdNot(
+            Long teacherId,
+            DayOfWeek dayOfWeek,
+            LocalTime endTime,
+            LocalTime startTime,
+            Long id);
 }
