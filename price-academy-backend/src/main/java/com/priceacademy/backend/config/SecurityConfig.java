@@ -50,7 +50,12 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/lesson-explanations", "/api/lesson-explanations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/lesson-explanations/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/lesson-explanations/**").hasRole("ADMIN")
+                        
+                        .requestMatchers(HttpMethod.GET, "/api/entertainments", "/api/entertainments/**").permitAll()
 
+                        .requestMatchers(HttpMethod.POST, "/api/entertainments", "/api/entertainments/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/entertainments/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/entertainments/**").hasRole("ADMIN")
                         // Everything else requires JWT
                         .anyRequest().authenticated()
                 )
