@@ -1,10 +1,3 @@
-diff --git a/README.md b/README.md
-index 2e823ce99c9574fbad0c63ce181f5bcbe25658a4..dcc97ced3966a2f53d776b60d110940091d11fc9 100644
---- a/README.md
-+++ b/README.md
-@@ -1,153 +1,346 @@
- # Price Academy
- 
 -Price Academy is a course website project for managing and presenting educational services, teachers, lesson samples, lesson explanation videos, schedules, quizzes, entertainment content, and contact information.
 +Price Academy is a full-stack learning platform for publishing and managing educational programs, teachers, lesson samples, lesson explanations, entertainment content, media uploads, and public-facing academy information.
  
