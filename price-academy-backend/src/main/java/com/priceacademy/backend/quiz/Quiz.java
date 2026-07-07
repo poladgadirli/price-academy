@@ -3,9 +3,13 @@ package com.priceacademy.backend.quiz;
 import com.priceacademy.backend.common.BaseEntity;
 import com.priceacademy.backend.program.Program;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "quizzes")
+@Getter
+@Setter
 public class Quiz extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
