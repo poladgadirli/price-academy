@@ -18,4 +18,5 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
     Page<Quiz> findAllByProgramId(Long programId, Pageable pageable);
 
     Page<Quiz> findAllByProgramIdAndActiveTrue(Long programId, Pageable pageable);
+    boolean existsByProgramIdAndTitleAndIdNot(Long programId, String title, Long id);
 }
