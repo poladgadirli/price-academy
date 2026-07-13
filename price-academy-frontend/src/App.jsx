@@ -14,8 +14,8 @@ import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
 import LessonSamplesPage from './pages/LessonSamplesPage'
 import LessonExplanationsPage from './pages/LessonExplanationsPage'
+import EntertainmentPage from './pages/EntertainmentPage'
 import {
-  EntertainmentPage,
   LessonSchedulePage,
   QuizzesPage,
   ServicesPage,
