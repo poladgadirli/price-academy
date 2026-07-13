@@ -1,4 +1,4 @@
-import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ServicesSections from './components/ServicesSection'
@@ -12,23 +12,47 @@ import CourseSchedule from './components/CourseSchedule'
 import QuizzesSection from './components/QuizzesSection'
 import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
+import {
+  EntertainmentPage,
+  LessonExplanationsPage,
+  LessonSamplesPage,
+  LessonSchedulePage,
+  QuizzesPage,
+  ServicesPage,
+  TeachersPage,
+} from './pages/PlaceholderPages'
+
+const HomePage = () => (
+  <>
+    <Hero />
+    <ServicesSections />
+    <DersNumuneleri />
+    <DersIzahVideolari />
+    <FAQ />
+    <TeacherCards />
+    <StrongTeamSection />
+    <PlayAndLearnSection />
+    <CourseSchedule />
+    <QuizzesSection />
+    <LocationSection />
+    <Footer />
+  </>
+)
 
 function App() {
   return (
     <div className="w-full min-h-screen bg-[#F8FAFC] font-['Poppins',_sans-serif]">
       <Header />
-      <Hero />
-      <ServicesSections />
-      <DersNumuneleri />
-      <DersIzahVideolari />
-      <FAQ />
-      <TeacherCards />
-      <StrongTeamSection />
-      <PlayAndLearnSection />
-      <CourseSchedule />
-      <QuizzesSection />
-      <LocationSection />
-      <Footer />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/teachers" element={<TeachersPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/lesson-samples" element={<LessonSamplesPage />} />
+        <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
+        <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
+        <Route path="/entertainment" element={<EntertainmentPage />} />
+        <Route path="/quizzes" element={<QuizzesPage />} />
+      </Routes>
     </div>
   )
 }
