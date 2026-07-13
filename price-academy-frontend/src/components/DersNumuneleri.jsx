@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import backgroundImage from '../image/background.png';
+import { useState } from 'react';
 
 const DersNumuneleri = () => {
   const sampleLessons = [
@@ -48,7 +47,7 @@ const DersNumuneleri = () => {
   };
 
   return (
-    <section className="w-full bg-[#EEF4FE] font-['Poppins',_sans-serif]">
+    <section id="lesson-samples" className="w-full scroll-mt-[92px] bg-[#EEF4FE] font-['Poppins',_sans-serif]">
      
       <div className="max-w-[1440px] mx-auto py-[60px] md:py-[96px] px-[20px] md:px-[80px]">
         

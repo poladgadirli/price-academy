@@ -1,5 +1,3 @@
-import React from 'react';
-
 import cardImg from '../image/cardimg.jpg';
 
 const TeacherCards = () => {
@@ -13,7 +11,7 @@ const TeacherCards = () => {
 
   return (
   
-    <section className="bg-transparent  w-full font-['Poppins'] bg-white py-10 px-6 md:px-12 xl:px-0 flex flex-col items-center">
+    <section id="teachers" className="bg-transparent scroll-mt-[92px] w-full font-['Poppins'] bg-white py-10 px-6 md:px-12 xl:px-0 flex flex-col items-center">
       {/* Üst Yazılar */}
       <div className="flex flex-col items-center mb-[48px] w-full">
         {/* Heading 1 */}

@@ -1,10 +1,9 @@
-import React from 'react';
-
 const ServicesSection = () => {
   return (
 
     <section
-      className="w-full relative py-20 px-6 lg:px-16 flex flex-col lg:flex-row items-center lg:items-start justify-center font-poppins bg-no-repeat bg-cover bg-center overflow-hidden" >
+      id="services"
+      className="w-full relative scroll-mt-[92px] py-20 px-6 lg:px-16 flex flex-col lg:flex-row items-center lg:items-start justify-center font-poppins bg-no-repeat bg-cover bg-center overflow-hidden" >
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between relative z-10">
 
         {/* SOL TƏRƏF  */}

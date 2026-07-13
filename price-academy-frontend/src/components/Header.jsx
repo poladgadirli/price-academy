@@ -1,12 +1,18 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const Header = () => {
     // Mobil menyunun açılıb-bağlanması idare
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const navLinks = [
+        { label: "Xidmətlər", href: "#services" },
+        { label: "Dərs nümunələri", href: "#lesson-samples" },
+        { label: "Dərs izahları", href: "#lesson-explanations" },
+        { label: "Müəllimlər", href: "#teachers" },
+    ];
 
     return (
         
-        <header className="w-full bg-[#EEF4FE] h-[76px] flex items-center justify-center border-b border-gray-100 relative z-50">
+        <header className="w-full bg-[#EEF4FE] h-[76px] flex items-center justify-center border-b border-gray-100 sticky top-0 z-50">
             {/* Mobil üçün sağ-sol boşluqları biraz yığdıq: px-6 md:px-12 */}
             <div className="w-full max-w-[1440px] h-full px-6 md:px-12 flex items-center justify-between">
 
@@ -25,17 +31,20 @@ const Header = () => {
                 </div>
 
                 {/* Orta Tərəf*/}
-                <nav className="hidden md:flex items-center gap-10">
-                    <a href="#" className="text-[18px] font-normal text-[#095F6D] hover:opacity-80 transition-opacity">
-                        Xidmətlər
-                    </a>
-                    <a href="#" className="text-[18px] font-normal text-[#095F6D] hover:opacity-80 transition-opacity">
-                        Müəllimlər
-                    </a>
+                <nav className="hidden lg:flex items-center gap-5 xl:gap-10" aria-label="Əsas menyu">
+                    {navLinks.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            className="text-[15px] xl:text-[18px] font-normal text-[#095F6D] whitespace-nowrap hover:opacity-80 transition-opacity"
+                        >
+                            {link.label}
+                        </a>
+                    ))}
                 </nav>
 
                 {/* Sağ Tərəf: İkonlar Qrupu */}
-                <div className="hidden md:flex items-center gap-6 text-[#095F6D]">
+                <div className="hidden lg:flex items-center gap-6 text-[#095F6D]">
                     <button className="hover:opacity-80 transition-opacity">
                         <svg className="w-[22px] h-[22px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.387a12.035 12.035 0 01-7.108-7.108c-.155-.44.011-.927.387-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
@@ -58,7 +67,7 @@ const Header = () => {
 
                 {/*  Menyu İkonu  */}
                 <button 
-                    className="md:hidden text-[#095F6D] hover:opacity-80 transition-opacity"
+                    className="lg:hidden text-[#095F6D] hover:opacity-80 transition-opacity"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     {isMenuOpen ? (
@@ -78,13 +87,19 @@ const Header = () => {
 
             {/* Mobil Açılan Menyu Hissəsi */}
             {isMenuOpen && (
-                <div className="absolute top-[76px] left-0 w-full bg-[#EEF4FE] border-b border-gray-100 shadow-md flex flex-col items-center gap-6 py-6 md:hidden">
-                    <a href="#" className="text-[18px] font-normal text-[#095F6D] hover:opacity-80">
-                        Xidmətlər
-                    </a>
-                    <a href="#" className="text-[18px] font-normal text-[#095F6D] hover:opacity-80">
-                        Müəllimlər
-                    </a>
+                <div className="absolute top-[76px] left-0 w-full bg-[#EEF4FE] border-b border-gray-100 shadow-md flex flex-col items-center gap-6 py-6 lg:hidden">
+                    <nav className="flex flex-col items-center gap-6" aria-label="Mobil menyu">
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="text-[18px] font-normal text-[#095F6D] hover:opacity-80 transition-opacity"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </nav>
                     
                     {/* Mobil menyu üçün ikonlar */}
                     <div className="flex items-center gap-8 text-[#095F6D] mt-2">
