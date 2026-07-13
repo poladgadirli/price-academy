@@ -18,7 +18,6 @@ import EntertainmentPage from './pages/EntertainmentPage'
 import {
   LessonSchedulePage,
   QuizzesPage,
-  ServicesPage,
   TeachersPage,
 } from './pages/PlaceholderPages'
 
@@ -46,7 +45,6 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/teachers" element={<TeachersPage />} />
-        <Route path="/services" element={<ServicesPage />} />
         <Route path="/lesson-samples" element={<LessonSamplesPage />} />
         <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
         <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
