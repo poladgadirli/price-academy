@@ -1,86 +1,88 @@
-import React from "react";
+const weeklySchedule = [
+  { id: 1, day: "Bazar ertəsi", hours: "10:00–22:00" },
+  { id: 2, day: "Çərşənbə axşamı", hours: "10:00–22:00" },
+  { id: 3, day: "Çərşənbə", hours: "10:00–22:00" },
+  { id: 4, day: "Cümə axşamı", hours: "10:00–22:00" },
+  { id: 5, day: "Cümə", hours: "10:00–22:00" },
+  { id: 6, day: "Şənbə", hours: "10:00–22:00" },
+  { id: 7, day: "Bazar", hours: "10:00–22:00" },
+];
+
+const WHATSAPP_NUMBER = "994519597721";
+const WHATSAPP_MESSAGE =
+  "Salam, dərs cədvəlləri haqqında məlumat almaq istəyirəm.";
+
+const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_MESSAGE,
+)}`;
 
 const CourseSchedule = () => {
-  const scheduleData = [
-    { id: 1, kurs: "IELTS", muellim: "Murad Əliyev", gun: "B.e.", saat: "10:00-12:00" },
-    { id: 2, kurs: "SAT math", muellim: "Nihad Məmmədli", gun: "Ç.a.", saat: "12:00-14:00" },
-    { id: 3, kurs: "English ", muellim: "Aysel Quliyeva", gun: "C.a", saat: "10:00-13:00" },
-    { id: 4, kurs: "Rus dili", muellim: "Vüsal Hüseynov", gun: "Ç.a.", saat: "11:00-15:00" },
-  ];
-
   return (
-    <section className="bg-[#EEF4FE] w-full max-w-[1440px] mx-auto py-16 px-8 md:px-16 font-['Poppins',_sans-serif]">
-      
-      {/* Üst hiss*/}
-      <h2 className="text-[36px] font-medium text-[#255460] mb-8">
-        Dərs cədvəli
-      </h2>
+    <section className="w-full bg-[#EEF4FE] font-['Poppins',_sans-serif]">
+      <div className="mx-auto max-w-[1440px] px-8 py-16 md:px-16">
+        <h2 className="mb-8 text-[32px] font-medium text-[#255460] md:text-[36px]">
+          Dərs cədvəli
+        </h2>
 
-      <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-20">
-        
-        {/* Sol Tərəf - Filtrlər və Cədvəl */}
-        <div className="flex-1 w-full lg:max-w-[700px]">
-          
-           
-          <div className="flex gap-4 mb-8">
-            <div className="bg-white/60 cursor-pointer rounded-[8px] py-[8px] px-[16px] w-[156px] flex items-center justify-between text-[#255460] text-[16px] border border-gray-200 shadow-sm">
-              <span>Kurs seç</span>
-              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 1.5L6 6.5L11 1.5" stroke="#255460" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-stretch lg:justify-between lg:gap-20">
+          <div className="w-full flex-1 lg:max-w-[700px]">
+            <div className="overflow-hidden rounded-xl border border-[#D5E4E8] bg-white/70 shadow-sm">
+              <table className="w-full border-collapse text-left">
+                <thead className="bg-white/80 text-[#255460]">
+                  <tr className="border-b border-[#CADDE2]">
+                    <th className="px-5 py-4 text-base font-semibold md:px-6 md:text-lg">
+                      Gün
+                    </th>
+                    <th className="px-5 py-4 text-right text-base font-semibold md:px-6 md:text-lg">
+                      Saat
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {weeklySchedule.map((item) => (
+                    <tr
+                      key={item.id}
+                      className="border-b border-[#DCE8EB] text-[#3E7D89] last:border-b-0"
+                    >
+                      <td className="px-5 py-4 text-base font-medium md:px-6 md:text-lg">
+                        {item.day}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-base font-medium md:px-6 md:text-lg">
+                        {item.hours}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <div className="bg-white/60 cursor-pointer rounded-[8px] py-[8px] px-[16px] w-[156px] flex items-center justify-between text-[#255460] text-[16px] border border-gray-200 shadow-sm">
-              <span>Gün seç</span>
-              <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 1.5L6 6.5L11 1.5" stroke="#255460" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+          </div>
+
+          <div className="flex w-full flex-col justify-center lg:w-[628px]">
+            <h3 className="mb-6 text-[30px] font-medium leading-tight text-[#095F6D] md:text-[36px] md:leading-[44px]">
+              Fərdi dərslərimiz də mövcuddur
+            </h3>
+            <p className="mb-8 text-base font-normal leading-7 text-[#255460] md:text-[18px] md:leading-[28px]">
+              Qrup dərslərimizdən əlavə, sizə uyğun proqram və saat üzrə xüsusi fərdi
+              dərslərimiz də mövcuddur. Ətraflı məlumat almaq və özünüzə uyğun vaxt
+              təyin etmək üçün bizimlə WhatsApp vasitəsilə əlaqə saxlayın.
+            </p>
+            <div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whatsapp-button inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-[#0E7A83] px-6 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#095F6D] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A83] sm:w-auto"
+              >
+                <img
+                  src="/assets/img/whsatsapp.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="whatsapp-button__icon h-6 w-6 rounded-full object-cover"
+                />
+                WhatsApp ilə əlaqə
+              </a>
             </div>
           </div>
-
-          {/* Cədvəl Başlıqları */}
-          <div className="grid grid-cols-4 gap-4 mb-4 text-[#255460] text-[18px] leading-[24px] font-normal border-b border-gray-200/50 pb-4">
-            <div className="w-[156px]">Kurs</div>
-            <div>Müəllim</div>
-            <div>Gün</div>
-            <div>Saat</div>
-          </div>
-
-          {/* Cədvəl Sətirləri  */}
-          <div className="flex flex-col space-y-5 mt-4">
-            {scheduleData.map((item) => (
-              <div key={item.id} className="grid grid-cols-4 gap-4 text-[#3E7D89] text-[18px] leading-[24px] font-normal items-center">
-                <div className="w-[156px] truncate">{item.kurs}</div>
-                <div className="truncate">{item.muellim}</div>
-                <div>{item.gun}</div>
-                <div>{item.saat}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Sağ Tərəf */}
-        <div className="w-full lg:w-[628px] flex flex-col justify-center">
-          
-          {/* Başlıq */}
-          <h3 className="text-[36px] leading-[44px] font-medium text-[#095F6D] mb-6">
-            Sizə uyğun tərtib olunan dərs cədvəli
-          </h3>
-          
-          {/* Mətn */}
-          <p className="text-[#255460] text-[18px] leading-[28px] font-normal mb-8">
-            Hər tələbənin öyrənmə tempi fərqlidir. Buna görə də dərs cədvəllərimizi ehtiyaclarınıza uyğun şəkildə planlaşdırır və davamlı inkişafınızı dəstəkləyirik.
-          </p>
-          
-          {/* Düymə */}
-          <div>
-            <button className="bg-[#095F6D] hover:bg-[#074b56] transition-colors text-white rounded-[8px] py-[12px] px-[24px] text-[16px] font-medium flex items-center gap-3">
-              Daha ətraflı
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 13L13 1M13 1H4M13 1V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
-
         </div>
       </div>
     </section>
