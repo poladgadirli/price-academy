@@ -18,7 +18,6 @@ import EntertainmentPage from './pages/EntertainmentPage'
 import {
   LessonSchedulePage,
   QuizzesPage,
-  TeachersPage,
 } from './pages/PlaceholderPages'
 
 const HomePage = () => (
@@ -44,7 +43,6 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/teachers" element={<TeachersPage />} />
         <Route path="/lesson-samples" element={<LessonSamplesPage />} />
         <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
         <Route path="/lesson-schedule" element={<LessonSchedulePage />} />

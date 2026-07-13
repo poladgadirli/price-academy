@@ -1,90 +1,180 @@
-import cardImg from '../image/cardimg.jpg';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import TeacherCard from './TeacherCard';
+
+const teachers = [
+  {
+    id: 1,
+    fullName: 'Mürad Əliyev',
+    title: 'İngilis dili müəllimi',
+    bio: '7 ildən artıq təcrübəyə malik İngilis dili müəllimidir. Tələbələrin danışıq, qrammatika və imtahan hazırlığında inkişafına dəstək olur.',
+    imageUrl: '/assets/img/cardimg.jpg',
+  },
+  {
+    id: 2,
+    fullName: 'Aysel Məmmədova',
+    title: 'IELTS müəllimi',
+    bio: 'IELTS hazırlığı üzrə 6 illik təcrübəyə malikdir. Fərdi yanaşma ilə tələbələrin dil bacarıqlarını və imtahan strategiyalarını inkişaf etdirir.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+  {
+    id: 3,
+    fullName: 'Nihad Həsənov',
+    title: 'SAT müəllimi',
+    bio: 'SAT üzrə riyazi düşüncə və problem həllinə fokuslanan müəllimdir. Sistemli proqramla tələbələrin hədəf nəticələrinə çatmasına kömək edir.',
+    imageUrl: '/assets/img/cardimg.jpg',
+  },
+  {
+    id: 4,
+    fullName: 'Leyla Quliyeva',
+    title: 'İngilis dili müəllimi',
+    bio: 'Ümumi İngilis dili və akademik yazı üzrə ixtisaslaşıb. Dərslərində praktiki danışıq və davamlı inkişaf metodlarından istifadə edir.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+  {
+    id: 5,
+    fullName: 'Tural İsmayılov',
+    title: 'Duolingo müəllimi',
+    bio: 'Duolingo English Test formatı və sürətli hazırlıq proqramları üzrə çalışır. Tələbələrə vaxt idarəetməsi və düzgün cavab strategiyası qazandırır.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+  {
+    id: 6,
+    fullName: 'Nərgiz Hüseynova',
+    title: 'IELTS müəllimi',
+    bio: 'IELTS Speaking və Writing istiqamətində təcrübəli müəllimdir. Dəqiq geribildirim və fərdi inkişaf planı ilə tələbələrə dəstək verir.',
+    imageUrl: '/assets/img/cardimg.jpg',
+  },
+  {
+    id: 7,
+    fullName: 'Orxan Rzayev',
+    title: 'SAT müəllimi',
+    bio: 'SAT verbal bölməsi üzrə ixtisaslaşıb. Mətn analizi, söz ehtiyatı və imtahan texnikalarını aydın və praktik şəkildə tədris edir.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+  {
+    id: 8,
+    fullName: 'Zəhra Kərimova',
+    title: 'İngilis dili müəllimi',
+    bio: 'Danışıq və qrammatika üzrə interaktiv dərslər keçir. Tələbələrin özünəinamla ünsiyyət qurması üçün praktik mühit yaradır.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+  {
+    id: 9,
+    fullName: 'Elvin Cəfərov',
+    title: 'Duolingo müəllimi',
+    bio: 'Duolingo imtahanının bütün tapşırıq növləri üzrə hazırlıq keçir. Nəticəyönümlü məşqlər və sınaqlarla irəliləyişi izləyir.',
+    imageUrl: '/assets/img/cardimg.jpg',
+  },
+  {
+    id: 10,
+    fullName: 'Günel Səfərova',
+    title: 'IELTS müəllimi',
+    bio: 'Akademik İngilis dili və IELTS üzrə 8 illik təcrübəyə malikdir. Strukturlaşdırılmış dərslərlə tələbələri yüksək nəticəyə hazırlayır.',
+    imageUrl: '/assets/img/person.jpg',
+  },
+];
+
+const getItemsPerPage = () => {
+  if (window.innerWidth >= 1024) return 4;
+  if (window.innerWidth >= 640) return 2;
+  return 1;
+};
 
 const TeacherCards = () => {
-  
-  const teachers = [
-    { id: 1, name: 'Murad Əliyev', subject: 'İngilis dili', avatar: cardImg },
-    { id: 2, name: 'Murad Əliyev', subject: 'İngilis dili', avatar: cardImg },
-    { id: 3, name: 'Murad Əliyev', subject: 'İngilis dili', avatar: cardImg },
-    { id: 4, name: 'Murad Əliyev', subject: 'İngilis dili', avatar: cardImg },
-  ];
+  const [itemsPerPage, setItemsPerPage] = useState(getItemsPerPage);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [expandedTeacherId, setExpandedTeacherId] = useState(null);
+  const [slideDirection, setSlideDirection] = useState('next');
+  const totalPages = Math.ceil(teachers.length / itemsPerPage);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const nextItemsPerPage = getItemsPerPage();
+      const nextTotalPages = Math.ceil(teachers.length / nextItemsPerPage);
+
+      setItemsPerPage(nextItemsPerPage);
+      setCurrentPage((page) => Math.min(page, nextTotalPages - 1));
+      setExpandedTeacherId(null);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const visibleTeachers = useMemo(() => {
+    const startIndex = currentPage * itemsPerPage;
+    return teachers.slice(startIndex, startIndex + itemsPerPage);
+  }, [currentPage, itemsPerPage]);
+
+  const changePage = (nextPage, direction) => {
+    setSlideDirection(direction);
+    setCurrentPage(nextPage);
+    setExpandedTeacherId(null);
+  };
+
+  const toggleTeacher = (teacherId) => {
+    setExpandedTeacherId((selectedId) => selectedId === teacherId ? null : teacherId);
+  };
 
   return (
-  
-    <section id="teachers" className="bg-transparent scroll-mt-[92px] w-full font-['Poppins'] bg-white py-10 px-6 md:px-12 xl:px-0 flex flex-col items-center">
-      {/* Üst Yazılar */}
-      <div className="flex flex-col items-center mb-[48px] w-full">
-        {/* Heading 1 */}
-        <div className="flex w-full max-w-[1280px] flex-col items-center gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-          <h2 className="w-full text-center text-[#095F6D] text-[24px] sm:text-[30px] md:text-[36px] font-medium leading-[32px] sm:leading-[40px] md:leading-[44px]">
+    <section id="teachers" className="w-full scroll-mt-[92px] bg-[#F8FBFB] px-6 py-16 font-['Poppins'] md:px-12 md:py-20 xl:px-0">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center">
+        <div className="mb-10 flex w-full max-w-[820px] flex-col items-center md:mb-14">
+          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-[#3E7D89] sm:text-[13px]">
+            Peşəkar müəllim heyəti
+          </p>
+          <h2 className="w-full text-center text-[28px] font-semibold leading-[38px] text-[#095F6D] sm:text-[34px] sm:leading-[44px] md:text-[40px] md:leading-[50px]">
             Təcrübəli müəllimlərimizlə uğura doğru addımlayın
           </h2>
-          <Link
-            to="/teachers"
-            className="flex flex-shrink-0 items-center gap-1 self-end text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:mt-2 sm:self-auto sm:text-[16px]"
-          >
-            Daha çox
-            <ArrowRight size={18} />
-          </Link>
+          <p className="mt-4 max-w-[680px] text-center text-[15px] leading-7 text-[#607A80] sm:text-[17px]">
+            Hədəflərinizə uyğun yanaşma və güclü akademik təcrübə ilə hər addımda yanınızdayıq.
+          </p>
         </div>
-        
-        {/* Heading 2 */}
-        <p className="w-full max-w-[714px] text-center text-[#3E7D89] text-[18px] sm:text-[22px] md:text-[26px] font-medium leading-[26px] sm:leading-[32px] md:leading-[36px] tracking-[-0.002em] mt-3 md:mt-2">
-          Bizimlə birlikdə SAT/ IELTS/ Duolingo imtahanından yüksək nəticə əldə et.
-        </p>
-      </div>
 
-      {/* Kartların Konteyneri  */}
-      <div className="w-full max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px] justify-items-center">
-        {teachers.map((teacher) => (
+        <div className="w-full overflow-hidden py-3">
           <div
-            key={teacher.id}
-            className="w-full max-w-[302px] min-h-[200px] rounded-[16px] border border-[#FFFFFF] p-[24px] flex flex-col justify-between gap-[32px] bg-gradient-to-b from-[#E8F2FC] via-[#FBFCFF] via-[90%] to-[#EBF5FD] backdrop-blur-[24px] shadow-[0_1px_4px_0_rgba(0,0,0,0.25)] transition-all duration-300 hover:shadow-md"
+            key={`${itemsPerPage}-${currentPage}`}
+            className={`grid w-full grid-cols-1 items-stretch justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-4 ${
+              slideDirection === 'next' ? 'teacher-slide-next' : 'teacher-slide-previous'
+            }`}
           >
-            {/* Kartın Üst Hissəsi*/}
-            <div className="flex flex-row gap-[16px] items-center">
-              <img
-                src={teacher.avatar}
-                alt={teacher.name}
-                className="w-[64px] h-[64px] rounded-full object-cover bg-gray-200 flex-shrink-0"
+            {visibleTeachers.map((teacher) => (
+              <TeacherCard
+                key={teacher.id}
+                teacher={teacher}
+                isExpanded={expandedTeacherId === teacher.id}
+                onToggle={() => toggleTeacher(teacher.id)}
               />
-              <div className="flex flex-col">
-                <h3 className="text-[#095F6D] text-[16px] font-semibold whitespace-nowrap">
-                  {teacher.name}
-                </h3>
-                <p className="text-[#8E9EAB] text-[13px] mt-[2px]">
-                  {teacher.subject}
-                </p>
-                
-                {/* Badgelər */}
-                <div className="flex flex-row gap-[8px] mt-[8px]">
-                  <span className="bg-[#D9EFEF] text-[#3E7D89] px-[10px] py-[4px] rounded-[100px] text-[10px] font-medium">
-                    IELTS
-                  </span>
-                  <span className="bg-[#D9EFEF] text-[#3E7D89] px-[10px] py-[4px] rounded-[100px] text-[10px] font-medium">
-                    Duolingo
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Kartın Alt Hissəsi (Düymə) */}
-            <button className="w-full bg-[#095F6D] text-white py-[10px] rounded-[8px] flex flex-row items-center justify-center gap-[8px] text-[14px] font-medium transition-colors hover:bg-[#074B56]">
-              Əlavə məlumat
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-4" aria-label="Müəllim kartları səhifələməsi">
+          <button
+            type="button"
+            onClick={() => changePage(currentPage - 1, 'previous')}
+            disabled={currentPage === 0}
+            aria-label="Əvvəlki müəllimlər"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          <span className="min-w-[56px] text-center text-[14px] font-semibold text-[#3E7D89]" aria-live="polite">
+            {currentPage + 1} / {totalPages}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => changePage(currentPage + 1, 'next')}
+            disabled={currentPage === totalPages - 1}
+            aria-label="Növbəti müəllimlər"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
+          >
+            <ChevronRight size={22} />
+          </button>
+        </div>
       </div>
     </section>
   );

@@ -18,3 +18,40 @@ body {
   height: auto;
   aspect-ratio: 4 / 3;
 }
+
+@keyframes teacher-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes teacher-slide-previous {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.teacher-slide-next {
+  animation: teacher-slide-next 240ms ease-out;
+}
+
+.teacher-slide-previous {
+  animation: teacher-slide-previous 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teacher-slide-next,
+  .teacher-slide-previous {
+    animation: none;
+  }
+}

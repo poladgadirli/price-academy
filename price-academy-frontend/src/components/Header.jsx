@@ -23,8 +23,10 @@ const Header = () => {
         if (location.pathname !== "/") return undefined;
 
         const animationFrame = requestAnimationFrame(() => {
-            if (location.state?.scrollTo) {
-                document.getElementById(location.state.scrollTo)?.scrollIntoView({
+            const sectionId = location.state?.scrollTo || location.hash.slice(1);
+
+            if (sectionId) {
+                document.getElementById(sectionId)?.scrollIntoView({
                     behavior: "smooth",
                     block: "start",
                 });
@@ -34,7 +36,7 @@ const Header = () => {
         });
 
         return () => cancelAnimationFrame(animationFrame);
-    }, [location.pathname, location.state]);
+    }, [location.hash, location.pathname, location.state]);
 
     useEffect(() => {
         if (!isMenuOpen) return undefined;
@@ -65,7 +67,8 @@ const Header = () => {
 
     const isNavigationItemActive = (item) => {
         if (item.type === "scroll") {
-            return location.pathname === "/" && location.state?.scrollTo === item.sectionId;
+            return location.pathname === "/"
+                && (location.state?.scrollTo === item.sectionId || location.hash === `#${item.sectionId}`);
         }
 
         if (item.type === "home") {
@@ -82,11 +85,14 @@ const Header = () => {
                 ? { scrollToTop: true }
                 : undefined;
         const isActive = isNavigationItemActive(item);
+        const destination = item.type === "scroll" && item.sectionId === "teachers"
+            ? { pathname: item.to, hash: `#${item.sectionId}` }
+            : item.to;
 
         return (
             <Link
                 key={item.label}
-                to={item.to}
+                to={destination}
                 state={navigationState}
                 onClick={() => setIsMenuOpen(false)}
                 className={isMobile
