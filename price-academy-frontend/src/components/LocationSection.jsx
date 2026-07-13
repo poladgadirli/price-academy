@@ -1,4 +1,4 @@
-import React from "react";
+import { WHATSAPP_ICON_SRC, whatsappUrl } from "../constants/whatsapp";
 
 const LocationSection = () => {
   return (
@@ -46,12 +46,26 @@ const LocationSection = () => {
           
           {/* WhatsApp Düyməsi  */}
           <div>
-            <button className="bg-[#0E5D6C] hover:bg-[#0a4652] transition-colors text-white rounded-[8px] h-[48px] py-[12px] px-[16px] text-[16px] font-medium flex items-center gap-[8px]">
-              WhatsApp'da bizə yazın
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-whatsapp-button bg-[#0E5D6C] hover:bg-[#0a4652] transition-colors text-white rounded-[8px] h-[48px] py-[12px] px-[16px] text-[16px] font-medium inline-flex items-center gap-[8px]"
+            >
+              <img
+                src={WHATSAPP_ICON_SRC}
+                alt=""
+                aria-hidden="true"
+                className="contact-whatsapp-button__icon h-[21px] w-[21px] shrink-0 object-contain"
+                onError={(event) => {
+                  event.currentTarget.style.display = "none";
+                }}
+              />
+              <span>WhatsApp-da bizə yazın</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 13L13 1M13 1H4M13 1V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-            </button>
+            </a>
           </div>
           
         </div>

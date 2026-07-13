@@ -1,3 +1,5 @@
+import { WHATSAPP_ICON_SRC, whatsappUrl } from "../constants/whatsapp";
+
 const weeklySchedule = [
   { id: 1, day: "Bazar ertəsi", hours: "10:00–22:00" },
   { id: 2, day: "Çərşənbə axşamı", hours: "10:00–22:00" },
@@ -7,14 +9,6 @@ const weeklySchedule = [
   { id: 6, day: "Şənbə", hours: "10:00–22:00" },
   { id: 7, day: "Bazar", hours: "10:00–22:00" },
 ];
-
-const WHATSAPP_NUMBER = "994519597721";
-const WHATSAPP_MESSAGE =
-  "Salam, dərs cədvəlləri haqqında məlumat almaq istəyirəm.";
-
-const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  WHATSAPP_MESSAGE,
-)}`;
 
 const CourseSchedule = () => {
   return (
@@ -74,7 +68,7 @@ const CourseSchedule = () => {
                 className="whatsapp-button inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-[#0E7A83] px-6 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#095F6D] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A83] sm:w-auto"
               >
                 <img
-                  src="/assets/img/whsatsapp.jpg"
+                  src={WHATSAPP_ICON_SRC}
                   alt=""
                   aria-hidden="true"
                   className="whatsapp-button__icon h-6 w-6 rounded-full object-cover"
