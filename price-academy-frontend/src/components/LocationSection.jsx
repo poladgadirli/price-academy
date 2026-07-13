@@ -1,4 +1,10 @@
+import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_ICON_SRC, whatsappUrl } from "../constants/whatsapp";
+
+const MAP_QUERY = "Caspian Business Center, Baku";
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  MAP_QUERY,
+)}`;
 
 const LocationSection = () => {
   return (
@@ -23,12 +29,15 @@ const LocationSection = () => {
   ></iframe>
 
   {/* Xəritədə bax düyməsi*/}
-  <button className="absolute bottom-6 left-6 bg-[#0E5D6C] hover:bg-[#0a4652] transition-colors text-white rounded-[8px] py-[10px] px-[16px] text-[16px] font-medium flex items-center gap-2 shadow-md z-10">
-    Xəritədə bax
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M1 13L13 1M13 1H4M13 1V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  </button>
+  <a
+    href={mapUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="map-button absolute bottom-6 left-6 bg-[#0E5D6C] hover:bg-[#0a4652] transition-colors text-white rounded-[8px] py-[10px] px-[16px] text-[16px] font-medium flex items-center gap-2 shadow-md z-10"
+  >
+    <span>Xəritədə bax</span>
+    <ArrowUpRight size={18} />
+  </a>
 </div>
 
         {/* Sağ Tərəf - Mətnlər və WhatsApp Düyməsi */}
