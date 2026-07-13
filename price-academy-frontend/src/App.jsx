@@ -12,10 +12,10 @@ import CourseSchedule from './components/CourseSchedule'
 import QuizzesSection from './components/QuizzesSection'
 import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
+import LessonSamplesPage from './pages/LessonSamplesPage'
 import {
   EntertainmentPage,
   LessonExplanationsPage,
-  LessonSamplesPage,
   LessonSchedulePage,
   QuizzesPage,
   ServicesPage,
