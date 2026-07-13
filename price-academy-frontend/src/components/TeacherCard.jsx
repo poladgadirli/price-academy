@@ -34,9 +34,9 @@ const TeacherCard = ({ teacher, isExpanded, onToggle }) => {
           alt={teacher.fullName}
           onError={handleImageError}
           className={`h-full w-full transition-transform duration-500 ease-out ${
-            isPlaceholder ? 'object-contain p-6' : 'object-cover'
-          } ${
-            isExpanded ? 'scale-[1.04]' : 'group-hover:scale-[1.03]'
+            isPlaceholder
+              ? 'object-contain p-6'
+              : `object-cover ${isExpanded ? 'scale-[1.04]' : 'group-hover:scale-[1.03]'}`
           }`}
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#062F36]/20 to-transparent" />
