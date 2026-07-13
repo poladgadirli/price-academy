@@ -1,6 +1,3 @@
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-
 const ServicesSection = () => {
   return (
 
@@ -10,22 +7,13 @@ const ServicesSection = () => {
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between relative z-10">
 
         {/* SOL TƏRƏF  */}
-        <div className="flex flex-col justify-between w-full lg:w-[628px] lg:h-[282px] mt-10 lg:mt-16">
+        <div className="mt-10 flex w-full flex-col gap-[24px] lg:mt-16 lg:w-[628px]">
 
           {/* Başlıq
            */}
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[#095F6D] font-medium text-[30px] sm:text-[36px] leading-[44px]">
-              Xidmətlərimiz
-            </h2>
-            <Link
-              to="/services"
-              className="flex flex-shrink-0 items-center gap-1 text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:text-[16px]"
-            >
-              Daha çox
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+          <h2 className="text-[#095F6D] font-medium text-[30px] sm:text-[36px] leading-[44px]">
+            Xidmətlərimiz
+          </h2>
 
           {/* Açıqlama mətni */}
           <p className="text-[#3E7D89] font-medium text-[20px] leading-[36px] tracking-[-0.002em] w-full">
@@ -36,13 +24,6 @@ const ServicesSection = () => {
             davamlı inkişafınızı dəstəkləyirik.
           </p>
 
-          {/* Düymə*/}
-          <button className="flex items-center justify-center gap-[8px] w-[169px] h-[48px] bg-[#0E5D6C] text-[#FFFFFF] font-medium text-[16px] rounded-[8px] pt-[12px] pr-[16px] pb-[12px] pl-[16px] hover:opacity-90 transition-opacity">
-            Daha ətraflı
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 17L17 7M17 7H7M17 7V17" />
-            </svg>
-          </button>
         </div>
 
         {/* SAĞ TƏRƏF - Pilləli Kartlar */}
