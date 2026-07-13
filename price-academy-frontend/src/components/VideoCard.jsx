@@ -13,6 +13,8 @@ const VideoCard = ({
   video,
   onPlay,
   showSubtitle = false,
+  className = '',
+  thumbnailClassName = '',
 }) => {
   const videoId = getYouTubeVideoId(video.youtubeUrl);
   const isPlayable = Boolean(videoId);
@@ -22,12 +24,12 @@ const VideoCard = ({
       type="button"
       onClick={() => isPlayable && onPlay(video, videoId)}
       disabled={!isPlayable}
-      className={`group flex w-full max-w-[302px] flex-col gap-[24px] text-left ${
+      className={`group flex w-full max-w-[302px] flex-col gap-[24px] text-left ${className} ${
         isPlayable ? 'cursor-pointer' : 'cursor-not-allowed'
       }`}
       aria-label={isPlayable ? `${video.title} videosunu aç` : `${video.title} videosu mövcud deyil`}
     >
-      <div className="relative h-[260px] w-full overflow-hidden rounded-[16px] bg-[#EBF4F4]">
+      <div className={`relative h-[260px] w-full overflow-hidden rounded-[16px] bg-[#EBF4F4] ${thumbnailClassName}`}>
         {isPlayable ? (
           <img
             src={getYouTubeThumbnailUrl(videoId)}
