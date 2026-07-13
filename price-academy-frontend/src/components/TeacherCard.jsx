@@ -1,5 +1,20 @@
+import { useState } from 'react';
+
+const placeholderImageUrl = '/assets/img/person.jpg';
+
 const TeacherCard = ({ teacher, isExpanded, onToggle }) => {
   const bioId = `teacher-${teacher.id}-bio`;
+  const [isPlaceholder, setIsPlaceholder] = useState(
+    !teacher.imageUrl || teacher.imageUrl === placeholderImageUrl,
+  );
+
+  const handleImageError = (event) => {
+    if (isPlaceholder) return;
+
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = placeholderImageUrl;
+    setIsPlaceholder(true);
+  };
 
   return (
     <button
@@ -15,9 +30,12 @@ const TeacherCard = ({ teacher, isExpanded, onToggle }) => {
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAF2F3]">
         <img
-          src={teacher.imageUrl}
+          src={teacher.imageUrl || placeholderImageUrl}
           alt={teacher.fullName}
-          className={`h-full w-full object-cover transition-transform duration-500 ease-out ${
+          onError={handleImageError}
+          className={`h-full w-full transition-transform duration-500 ease-out ${
+            isPlaceholder ? 'object-contain p-6' : 'object-cover'
+          } ${
             isExpanded ? 'scale-[1.04]' : 'group-hover:scale-[1.03]'
           }`}
         />
