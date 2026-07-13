@@ -9,3 +9,12 @@ html {
 body {
   font-family: 'Poppins', sans-serif; /* Default fontumuz */
 }
+
+.lesson-samples-page__card {
+  max-width: none;
+}
+
+.lesson-samples-page__thumbnail {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
