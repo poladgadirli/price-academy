@@ -9,7 +9,6 @@ const PlaceholderPage = ({ title }) => (
 
 export const TeachersPage = () => <PlaceholderPage title="Müəllimlər" />;
 export const ServicesPage = () => <PlaceholderPage title="Xidmətlər" />;
-export const LessonExplanationsPage = () => <PlaceholderPage title="Dərs izahları" />;
 export const LessonSchedulePage = () => <PlaceholderPage title="Dərs cədvəli" />;
 export const EntertainmentPage = () => <PlaceholderPage title="Əyləncə" />;
 export const QuizzesPage = () => <PlaceholderPage title="Quizlər" />;

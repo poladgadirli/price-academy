@@ -1,16 +1,10 @@
 import { useCallback, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import lessonExplanations from '../data/lessonExplanations';
 import VideoCard from './VideoCard';
 import VideoGrid from './VideoGrid';
 import VideoModal from './VideoModal';
-
-const lessonExplanationVideos = [
-  { id: 1, title: 'IELTS Writing Task 1 izahı', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
-  { id: 2, title: 'SAT riyaziyyat sualının izahı', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
-  { id: 3, title: 'Reading Passage izahı', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
-  { id: 4, title: 'Listening Practice izahı', youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
-];
 
 const DersIzahVideolari = () => {
   const [activeVideo, setActiveVideo] = useState(null);
@@ -35,7 +29,7 @@ const DersIzahVideolari = () => {
         </div>
 
         <VideoGrid>
-          {lessonExplanationVideos.map((video) => (
+          {lessonExplanations.slice(0, 4).map((video) => (
             <VideoCard
               key={video.id}
               video={video}
