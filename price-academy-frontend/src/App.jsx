@@ -14,6 +14,7 @@ import LocationSection from './components/LocationSection'
 import Footer from './components/Footer'
 import {
   EntertainmentPage,
+  LessonExplanationsPage,
   LessonSamplesPage,
   LessonSchedulePage,
   QuizzesPage,
@@ -47,6 +48,7 @@ function App() {
         <Route path="/teachers" element={<TeachersPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/lesson-samples" element={<LessonSamplesPage />} />
+        <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
         <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
         <Route path="/entertainment" element={<EntertainmentPage />} />
         <Route path="/quizzes" element={<QuizzesPage />} />

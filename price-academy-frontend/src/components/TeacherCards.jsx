@@ -1,4 +1,6 @@
 import cardImg from '../image/cardimg.jpg';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const TeacherCards = () => {
   
@@ -15,9 +17,18 @@ const TeacherCards = () => {
       {/* Üst Yazılar */}
       <div className="flex flex-col items-center mb-[48px] w-full">
         {/* Heading 1 */}
-        <h2 className="w-full max-w-[1280px] text-center text-[#095F6D] text-[24px] sm:text-[30px] md:text-[36px] font-medium leading-[32px] sm:leading-[40px] md:leading-[44px]">
-          Təcrübəli müəllimlərimizlə uğura doğru addımlayın
-        </h2>
+        <div className="flex w-full max-w-[1280px] flex-col items-center gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <h2 className="w-full text-center text-[#095F6D] text-[24px] sm:text-[30px] md:text-[36px] font-medium leading-[32px] sm:leading-[40px] md:leading-[44px]">
+            Təcrübəli müəllimlərimizlə uğura doğru addımlayın
+          </h2>
+          <Link
+            to="/teachers"
+            className="flex flex-shrink-0 items-center gap-1 self-end text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:mt-2 sm:self-auto sm:text-[16px]"
+          >
+            Daha çox
+            <ArrowRight size={18} />
+          </Link>
+        </div>
         
         {/* Heading 2 */}
         <p className="w-full max-w-[714px] text-center text-[#3E7D89] text-[18px] sm:text-[22px] md:text-[26px] font-medium leading-[26px] sm:leading-[32px] md:leading-[36px] tracking-[-0.002em] mt-3 md:mt-2">

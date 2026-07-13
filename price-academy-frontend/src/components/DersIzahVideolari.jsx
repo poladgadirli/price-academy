@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 const DersIzahVideolari = () => {
   
   const allVideos = [
@@ -33,13 +35,22 @@ const DersIzahVideolari = () => {
 
   return (
     
-    <section id="lesson-explanations" className="w-full scroll-mt-[92px] bg-[#EEF4FE] font-['Poppins',_sans-serif] py-[96px] px-[80px]">
+    <section id="lesson-explanations" className="w-full scroll-mt-[92px] bg-[#EEF4FE] font-['Poppins',_sans-serif] py-[60px] px-[20px] md:py-[96px] md:px-[80px]">
       <div className="max-w-[1440px] mx-auto">
         
         {/*  Başlığı */}
-        <h2 className="text-[32px] font-semibold text-[#095F6D] mb-[48px]">
-          Dərs izah videoları
-        </h2>
+        <div className="mb-[48px] flex items-center justify-between gap-4">
+          <h2 className="text-[24px] font-semibold text-[#095F6D] md:text-[32px]">
+            Dərs izah videoları
+          </h2>
+          <Link
+            to="/lesson-explanations"
+            className="flex flex-shrink-0 items-center gap-1 text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:text-[16px]"
+          >
+            Daha çox
+            <ArrowRight size={18} />
+          </Link>
+        </div>
 
         <div className="grid grid-cols-2 gap-[24px]">
           {visibleVideos.map((video) => (

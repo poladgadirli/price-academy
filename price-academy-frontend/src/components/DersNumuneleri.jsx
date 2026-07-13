@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const DersNumuneleri = () => {
   const sampleLessons = [
@@ -51,9 +53,18 @@ const DersNumuneleri = () => {
      
       <div className="max-w-[1440px] mx-auto py-[60px] md:py-[96px] px-[20px] md:px-[80px]">
         
-        <h2 className="text-[24px] md:text-[32px] font-semibold text-[#095F6D] text-center mb-[40px] md:mb-[56px]">
-          Dərs nümunələri
-        </h2>
+        <div className="mb-[40px] flex items-center justify-between gap-4 md:mb-[56px]">
+          <h2 className="text-[24px] font-semibold text-[#095F6D] md:text-[32px]">
+            Dərs nümunələri
+          </h2>
+          <Link
+            to="/lesson-samples"
+            className="flex flex-shrink-0 items-center gap-1 text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:text-[16px]"
+          >
+            Daha çox
+            <ArrowRight size={18} />
+          </Link>
+        </div>
 
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px] justify-items-center">
