@@ -1,4 +1,5 @@
 import { useState } from "react";
+import hamburgerIcon from "../image/hamburger-icon.png";
 
 const Header = () => {
     // Mobil menyunun açılıb-bağlanması idare
@@ -28,6 +29,17 @@ const Header = () => {
                     <span className="text-[18px] font-normal text-[#095F6D] whitespace-nowrap self-center">
                         Price Academy
                     </span>
+                    <button
+                        type="button"
+                        aria-label="Open menu"
+                        className="hidden lg:inline-flex w-[28px] h-[28px] items-center justify-center flex-shrink-0 ml-5 hover:opacity-80 transition-opacity"
+                    >
+                        <img
+                            src={hamburgerIcon}
+                            alt=""
+                            className="w-full h-full object-contain mix-blend-multiply"
+                        />
+                    </button>
                 </div>
 
                 {/* Orta Tərəf*/}
