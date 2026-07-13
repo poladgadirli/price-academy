@@ -1,10 +1,12 @@
-import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ServicesSection = () => {
   return (
 
     <section
-      className="w-full relative py-20 px-6 lg:px-16 flex flex-col lg:flex-row items-center lg:items-start justify-center font-poppins bg-no-repeat bg-cover bg-center overflow-hidden" >
+      id="services"
+      className="w-full relative scroll-mt-[92px] py-20 px-6 lg:px-16 flex flex-col lg:flex-row items-center lg:items-start justify-center font-poppins bg-no-repeat bg-cover bg-center overflow-hidden" >
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between relative z-10">
 
         {/* SOL TƏRƏF  */}
@@ -12,9 +14,18 @@ const ServicesSection = () => {
 
           {/* Başlıq
            */}
-          <h2 className="text-[#095F6D] font-medium text-[36px] leading-[44px]">
-            Xidmətlərimiz
-          </h2>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-[#095F6D] font-medium text-[30px] sm:text-[36px] leading-[44px]">
+              Xidmətlərimiz
+            </h2>
+            <Link
+              to="/services"
+              className="flex flex-shrink-0 items-center gap-1 text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:text-[16px]"
+            >
+              Daha çox
+              <ArrowRight size={18} />
+            </Link>
+          </div>
 
           {/* Açıqlama mətni */}
           <p className="text-[#3E7D89] font-medium text-[20px] leading-[36px] tracking-[-0.002em] w-full">
