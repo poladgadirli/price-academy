@@ -12,10 +12,7 @@ const VideoPlaceholder = () => (
 const VideoCard = ({
   video,
   onPlay,
-  imageClassName,
-  playButtonClassName = 'h-[48px] w-[48px]',
-  showDetails = false,
-  showTitle = false,
+  showSubtitle = false,
 }) => {
   const videoId = getYouTubeVideoId(video.youtubeUrl);
   const isPlayable = Boolean(videoId);
@@ -25,12 +22,12 @@ const VideoCard = ({
       type="button"
       onClick={() => isPlayable && onPlay(video, videoId)}
       disabled={!isPlayable}
-      className={`group flex w-full flex-col text-left ${
-        showDetails ? 'max-w-[302px] gap-[24px]' : showTitle ? 'gap-[16px]' : ''
-      } ${isPlayable ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+      className={`group flex w-full max-w-[302px] flex-col gap-[24px] text-left ${
+        isPlayable ? 'cursor-pointer' : 'cursor-not-allowed'
+      }`}
       aria-label={isPlayable ? `${video.title} videosunu aç` : `${video.title} videosu mövcud deyil`}
     >
-      <div className={`relative w-full overflow-hidden rounded-[16px] bg-[#EBF4F4] ${imageClassName}`}>
+      <div className="relative h-[260px] w-full overflow-hidden rounded-[16px] bg-[#EBF4F4]">
         {isPlayable ? (
           <img
             src={getYouTubeThumbnailUrl(videoId)}
@@ -49,7 +46,7 @@ const VideoCard = ({
           <span
             className={`flex items-center justify-center rounded-full bg-white/80 shadow-md backdrop-blur-sm transition-transform ${
               isPlayable ? 'group-hover:scale-110' : 'opacity-50'
-            } ${playButtonClassName}`}
+            } h-[48px] w-[48px]`}
             aria-hidden="true"
           >
             <Play className="ml-[3px] text-[#095F6D]" size={22} fill="currentColor" />
@@ -57,22 +54,16 @@ const VideoCard = ({
         </div>
       </div>
 
-      {showDetails && (
-        <div className="flex w-full flex-col gap-[4px]">
-          <h3 className="line-clamp-1 text-[16px] font-semibold leading-[24px] text-[#095F6D] md:text-[18px]">
-            {video.title}
-          </h3>
-          <p className="text-[12px] font-normal leading-[22px] text-[#5E929D] md:text-[14px]">
-            {video.subtitle || 'Video nümunə'}
-          </p>
-        </div>
-      )}
-
-      {showTitle && !showDetails && (
+      <div className="flex w-full flex-col gap-[4px]">
         <h3 className="line-clamp-2 min-h-[48px] w-full text-left text-[16px] font-semibold leading-[24px] text-[#095F6D] md:text-[18px]">
           {video.title}
         </h3>
-      )}
+        {showSubtitle && (
+          <p className="text-[12px] font-normal leading-[22px] text-[#5E929D] md:text-[14px]">
+            {video.subtitle || 'Video nümunə'}
+          </p>
+        )}
+      </div>
     </button>
   );
 };

@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import VideoCard from './VideoCard';
+import VideoGrid from './VideoGrid';
 import VideoModal from './VideoModal';
 
 const lessonSamples = [
@@ -53,17 +54,16 @@ const DersNumuneleri = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 justify-items-center gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
+        <VideoGrid>
           {lessonSamples.map((lesson) => (
             <VideoCard
               key={lesson.id}
               video={lesson}
               onPlay={openModal}
-              imageClassName="h-[260px]"
-              showDetails
+              showSubtitle
             />
           ))}
-        </div>
+        </VideoGrid>
       </div>
 
       <VideoModal
