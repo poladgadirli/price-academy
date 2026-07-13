@@ -1,52 +1,83 @@
-const entertainmentVideos = [
+const featuredVideos = [
   {
-    id: 1,
     title: 'Friends serialından gündəlik danışıq səhnəsi',
-    youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     subtitle: 'Kino səhnəsi',
   },
   {
-    id: 2,
     title: 'Animasiya filmindən maraqlı dialoq',
-    youtubeUrl: 'https://www.youtube.com/watch?v=ysz5S6PUM-U',
     subtitle: 'Animasiya səhnəsi',
   },
   {
-    id: 3,
     title: 'İngilis dilində yumorlu qısa səhnə',
-    youtubeUrl: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
     subtitle: 'Əyləncəli video',
   },
   {
-    id: 4,
     title: 'Gündəlik ifadələrlə kino dialoqu',
-    youtubeUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
     subtitle: 'Kino səhnəsi',
-  },
-  {
-    id: 5,
-    title: 'Restoranda sifariş vermək üçün dialoq',
-    youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    subtitle: 'Gündəlik dialoq',
-  },
-  {
-    id: 6,
-    title: 'Animasiya qəhrəmanlarından yeni ifadələr',
-    youtubeUrl: 'https://www.youtube.com/watch?v=ysz5S6PUM-U',
-    subtitle: 'Animasiya səhnəsi',
-  },
-  {
-    id: 7,
-    title: 'İngilis dilində qısa komediya səhnəsi',
-    youtubeUrl: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
-    subtitle: 'Əyləncəli video',
-  },
-  {
-    id: 8,
-    title: 'Səyahət zamanı istifadə olunan ifadələr',
-    youtubeUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-    subtitle: 'Öyrədici video',
   },
 ];
+
+const additionalTitles = [
+  'Restoranda sifariş vermək üçün dialoq',
+  'Animasiya qəhrəmanlarından yeni ifadələr',
+  'İngilis dilində qısa komediya səhnəsi',
+  'Səyahət zamanı istifadə olunan ifadələr',
+  'Filmdən faydalı gündəlik ifadələr',
+  'Maraqlı tanışlıq dialoqu',
+  'Animasiya filmində dostluq səhnəsi',
+  'İngilis dilində yumorlu müsahibə',
+  'Kinodan hava haqqında dialoq',
+  'Qısa restoranda görüş səhnəsi',
+  'Animasiya qəhrəmanlarının dialoqu',
+  'İngilis dilində zarafatlı söhbət',
+  'Filmdən alış-veriş ifadələri',
+  'Dostlar arasında maraqlı dialoq',
+  'Animasiya filmindən məktəb səhnəsi',
+  'İngilis dilində qısa viktorina',
+  'Kinodan səyahət planı dialoqu',
+  'Gündəlik danışıq üçün yumorlu səhnə',
+  'Animasiya filmindən ailə dialoqu',
+  'İngilis dilində əyləncəli tapmaca',
+  'Filmdən iş müsahibəsi səhnəsi',
+  'Qısa telefon danışığı nümunəsi',
+  'Animasiya qəhrəmanları ilə söz oyunu',
+  'İngilis dilində maraqlı hekayə',
+  'Kinodan hava limanı dialoqu',
+  'Dostlarla həftəsonu planı',
+  'Animasiya filmindən macəra səhnəsi',
+  'İngilis dilində əyləncəli test',
+  'Filmdən istiqamət soruşmaq səhnəsi',
+  'Gündəlik ifadələrlə qısa dialoq',
+];
+
+const subtitles = [
+  'Gündəlik dialoq',
+  'Animasiya səhnəsi',
+  'Əyləncəli video',
+  'Öyrədici video',
+  'Kino səhnəsi',
+];
+
+const youtubeUrls = [
+  'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  'https://www.youtube.com/watch?v=ysz5S6PUM-U',
+  'https://www.youtube.com/watch?v=jNQXAC9IVRw',
+  'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+];
+
+const videoDetails = [
+  ...featuredVideos,
+  ...additionalTitles.map((title, index) => ({
+    title,
+    subtitle: subtitles[index % subtitles.length],
+  })),
+];
+
+const entertainmentVideos = videoDetails.map((video, index) => ({
+  id: index + 1,
+  title: video.title,
+  youtubeUrl: youtubeUrls[index % youtubeUrls.length],
+  subtitle: video.subtitle,
+}));
 
 export default entertainmentVideos;
