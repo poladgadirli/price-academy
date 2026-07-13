@@ -56,8 +56,8 @@ const ServicesSection = () => {
 
               </div>
               <div className="flex flex-col w-[222px]">
-                <h3 className="font-medium text-[16px] leading-[22px] text-[#095F6D] h-[22px]">IELTS</h3>
-                <p className="font-normal text-[14px] leading-[22px] text-[#5E929D] h-[22px] truncate">Akademik və general hazırlıq</p>
+                <h3 className="font-medium text-[16px] leading-[22px] text-[#095F6D] h-[22px]">IELTS / Duolingo</h3>
+                <p className="font-normal text-[14px] leading-[22px] text-[#5E929D] h-[22px] truncate">Akademik və imtahan hazırlığı</p>
               </div>
             </div>
 
@@ -84,8 +84,8 @@ const ServicesSection = () => {
 
               </div>
               <div className="flex flex-col w-[222px]">
-                <h3 className="font-medium text-[16px] leading-[22px] text-[#095F6D] h-[22px]">Duolingo</h3>
-                <p className="font-normal text-[14px] leading-[22px] text-[#5E929D] h-[22px] truncate">İmtahan hazırlığı</p>
+                <h3 className="font-medium text-[16px] leading-[22px] text-[#095F6D] h-[22px]">Abituriyent hazırlığı</h3>
+                <p className="font-normal text-[14px] leading-[22px] text-[#5E929D] h-[22px] truncate">Universitetə qəbul hazırlığı</p>
               </div>
             </div>
 
