@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ServicesSections from './components/ServicesSection'
@@ -18,6 +18,12 @@ import LessonExplanationsPage from './pages/LessonExplanationsPage'
 import EntertainmentPage from './pages/EntertainmentPage'
 import QuizzesPage from './pages/QuizzesPage'
 import { LessonSchedulePage } from './pages/PlaceholderPages'
+import AdminLoginPage from './pages/admin/AdminLoginPage'
+import AdminDashboardPage from './pages/admin/AdminDashboardPage'
+import AdminSamplesPage from './pages/admin/AdminSamplesPage'
+import AdminSectionPlaceholderPage from './pages/admin/AdminSectionPlaceholderPage'
+import AdminLayout from './components/admin/AdminLayout'
+import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 
 const HomePage = () => {
   const location = useLocation()
@@ -70,17 +76,37 @@ const HomePage = () => {
   )
 }
 
+const PublicLayout = () => (
+  <>
+    <Header />
+    <Outlet />
+  </>
+)
+
 function App() {
   return (
     <div className="w-full min-h-screen bg-[#F8FAFC] font-['Poppins',_sans-serif]">
-      <Header />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/lesson-samples" element={<LessonSamplesPage />} />
-        <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
-        <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
-        <Route path="/entertainment" element={<EntertainmentPage />} />
-        <Route path="/quizzes" element={<QuizzesPage />} />
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/lesson-samples" element={<LessonSamplesPage />} />
+          <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
+          <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
+          <Route path="/entertainment" element={<EntertainmentPage />} />
+          <Route path="/quizzes" element={<QuizzesPage />} />
+        </Route>
+
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route element={<ProtectedAdminRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/admin/samples" element={<AdminSamplesPage />} />
+            <Route path="/admin/lesson-videos" element={<AdminSectionPlaceholderPage title="Dərs izah videoları" />} />
+            <Route path="/admin/teachers" element={<AdminSectionPlaceholderPage title="Müəllimlər" />} />
+            <Route path="/admin/entertainments" element={<AdminSectionPlaceholderPage title="Əyləncə" />} />
+            <Route path="/admin/quizzes" element={<AdminSectionPlaceholderPage title="Quizlər" />} />
+          </Route>
+        </Route>
       </Routes>
     </div>
   )

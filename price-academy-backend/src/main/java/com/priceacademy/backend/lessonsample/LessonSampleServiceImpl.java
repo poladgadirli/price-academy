@@ -6,6 +6,8 @@ import com.priceacademy.backend.lessonsample.dto.response.LessonSampleResponse;
 import com.priceacademy.backend.program.Program;
 import com.priceacademy.backend.program.ProgramRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,18 +21,16 @@ public class LessonSampleServiceImpl implements LessonSampleService {
     private final LessonSampleMapper lessonSampleMapper;
 
     @Override
-    public List<LessonSampleResponse> getAll(Long programId) {
-        List<LessonSample> lessonSamples;
+    public Page<LessonSampleResponse> getAll(Long programId, Pageable pageable) {
+        Page<LessonSample> lessonSamples;
 
         if (programId != null) {
-            lessonSamples = lessonSampleRepository.findByProgramIdOrderByDisplayOrderAsc(programId);
+            lessonSamples = lessonSampleRepository.findByProgramId(programId, pageable);
         } else {
-            lessonSamples = lessonSampleRepository.findAllByOrderByDisplayOrderAsc();
+            lessonSamples = lessonSampleRepository.findAll(pageable);
         }
 
-        return lessonSamples.stream()
-                .map(lessonSampleMapper::toResponse)
-                .toList();
+        return lessonSamples.map(lessonSampleMapper::toResponse);
     }
 
     @Override
