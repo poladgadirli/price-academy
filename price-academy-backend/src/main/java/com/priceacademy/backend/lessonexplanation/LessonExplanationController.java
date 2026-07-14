@@ -6,6 +6,10 @@ import com.priceacademy.backend.lessonexplanation.dto.request.UpdateLessonExplan
 import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanationResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,11 +23,12 @@ public class LessonExplanationController {
     private final LessonExplanationService lessonExplanationService;
 
     @GetMapping
-    public BaseResponse<List<LessonExplanationResponse>> getAll(
-            @RequestParam(required = false) Long programId
+    public BaseResponse<Page<LessonExplanationResponse>> getAll(
+            @RequestParam(required = false) Long programId,
+            @PageableDefault(size = 16, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
     ) {
         return BaseResponse.success(
-                lessonExplanationService.getAll(programId),
+                lessonExplanationService.getAll(programId, pageable),
                 "Lesson explanations retrieved successfully"
         );
     }

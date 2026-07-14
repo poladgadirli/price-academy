@@ -21,6 +21,7 @@ import { LessonSchedulePage } from './pages/PlaceholderPages'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
 import AdminSamplesPage from './pages/admin/AdminSamplesPage'
+import AdminLessonVideosPage from './pages/admin/AdminLessonVideosPage'
 import AdminSectionPlaceholderPage from './pages/admin/AdminSectionPlaceholderPage'
 import AdminLayout from './components/admin/AdminLayout'
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
@@ -101,7 +102,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/samples" element={<AdminSamplesPage />} />
-            <Route path="/admin/lesson-videos" element={<AdminSectionPlaceholderPage title="Dərs izah videoları" />} />
+            <Route path="/admin/lesson-videos" element={<AdminLessonVideosPage />} />
             <Route path="/admin/teachers" element={<AdminSectionPlaceholderPage title="Müəllimlər" />} />
             <Route path="/admin/entertainments" element={<AdminSectionPlaceholderPage title="Əyləncə" />} />
             <Route path="/admin/quizzes" element={<AdminSectionPlaceholderPage title="Quizlər" />} />
