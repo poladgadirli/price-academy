@@ -13,8 +13,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/entertainments")
 @RequiredArgsConstructor
@@ -34,9 +32,11 @@ public class EntertainmentController {
     }
 
     @GetMapping("/main-page")
-    public BaseResponse<List<EntertainmentResponse>> getMainPageEntertainments() {
+    public BaseResponse<Page<EntertainmentResponse>> getMainPageEntertainments(
+            @PageableDefault(size = 4, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
         return BaseResponse.success(
-                entertainmentService.getMainPageEntertainments(),
+                entertainmentService.getMainPageEntertainments(pageable),
                 "Main page entertainments retrieved successfully"
         );
     }

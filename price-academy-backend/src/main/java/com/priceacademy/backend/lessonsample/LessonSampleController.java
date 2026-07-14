@@ -15,8 +15,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/lesson-samples")
 @RequiredArgsConstructor
@@ -33,8 +31,13 @@ public class LessonSampleController {
     }
 
     @GetMapping("/main-page")
-    public ResponseEntity<BaseResponse<List<LessonSampleResponse>>> getMainPageSamples() {
-        return ResponseEntity.ok(BaseResponse.success(lessonSampleService.getMainPageSamples()));
+    public ResponseEntity<BaseResponse<Page<LessonSampleResponse>>> getMainPageSamples(
+            @RequestParam(defaultValue = "true") Boolean showOnMainPage,
+            @PageableDefault(size = 4, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(BaseResponse.success(
+                lessonSampleService.getMainPageSamples(showOnMainPage, pageable)
+        ));
     }
 
     @GetMapping("/{id}")

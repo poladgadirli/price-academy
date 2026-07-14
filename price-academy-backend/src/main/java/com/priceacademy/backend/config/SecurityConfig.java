@@ -56,6 +56,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/entertainments", "/api/entertainments/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/entertainments/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/entertainments/**").hasRole("ADMIN")
+
+                        // Public quiz reads
+                        .requestMatchers(HttpMethod.GET, "/api/quizzes", "/api/quizzes/**").permitAll()
+
+                        // Admin-only quiz writes
+                        .requestMatchers(HttpMethod.POST, "/api/quizzes", "/api/quizzes/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/quizzes/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/quizzes/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/quizzes/**").hasRole("ADMIN")
+
                         // Everything else requires JWT
                         .anyRequest().authenticated()
                 )

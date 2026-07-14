@@ -15,7 +15,7 @@ public interface LessonExplanationRepository extends JpaRepository<LessonExplana
 
     Page<LessonExplanation> findByProgramId(Long programId, Pageable pageable);
 
-    List<LessonExplanation> findByShowOnMainPageTrueOrderByDisplayOrderAsc();
+    Page<LessonExplanation> findByShowOnMainPage(Boolean showOnMainPage, Pageable pageable);
 
     List<LessonExplanation> findAllByOrderByDisplayOrderAsc();
 
