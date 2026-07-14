@@ -9,6 +9,7 @@ import VideoCard from '../../components/VideoCard'
 import VideoGrid from '../../components/VideoGrid'
 import VideoModal from '../../components/VideoModal'
 import { getLessonSamplesPage } from '../../services/lessonSampleService'
+import { getPrograms } from '../../services/programService'
 
 const PAGE_SIZE = 16
 
@@ -19,6 +20,10 @@ const AdminSamplesPage = () => {
   const [formModal, setFormModal] = useState(null)
   const [sampleToDelete, setSampleToDelete] = useState(null)
   const [requestedPage, setRequestedPage] = useState(0)
+  const [selectedProgramId, setSelectedProgramId] = useState('')
+  const [programs, setPrograms] = useState([])
+  const [areProgramsLoading, setAreProgramsLoading] = useState(true)
+  const [programError, setProgramError] = useState('')
   const [pageData, setPageData] = useState({
     content: [],
     totalPages: 0,
@@ -35,6 +40,26 @@ const AdminSamplesPage = () => {
   useEffect(() => {
     const controller = new AbortController()
 
+    const loadPrograms = async () => {
+      setAreProgramsLoading(true)
+      setProgramError('')
+
+      try {
+        setPrograms(await getPrograms({ token, signal: controller.signal }))
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') setProgramError(requestError.message)
+      } finally {
+        if (!controller.signal.aborted) setAreProgramsLoading(false)
+      }
+    }
+
+    loadPrograms()
+    return () => controller.abort()
+  }, [token])
+
+  useEffect(() => {
+    const controller = new AbortController()
+
     const loadSamples = async () => {
       setIsLoading(true)
       setError('')
@@ -43,6 +68,7 @@ const AdminSamplesPage = () => {
         const response = await getLessonSamplesPage({
           page: requestedPage,
           size: PAGE_SIZE,
+          programId: selectedProgramId,
           token,
           signal: controller.signal,
         })
@@ -66,7 +92,12 @@ const AdminSamplesPage = () => {
 
     loadSamples()
     return () => controller.abort()
-  }, [requestedPage, token])
+  }, [requestedPage, selectedProgramId, token])
+
+  const handleProgramChange = (event) => {
+    setSelectedProgramId(event.target.value)
+    setRequestedPage(0)
+  }
 
   const firstVisibleItem = pageData.number * pageData.size + 1
   const lastVisibleItem = Math.min(firstVisibleItem + pageData.content.length - 1, pageData.totalElements)
@@ -97,6 +128,25 @@ const AdminSamplesPage = () => {
         </button>
       </div>
 
+      <div className="mb-8 w-full sm:max-w-sm">
+        <label htmlFor="sample-program-filter" className="mb-2 block text-sm font-medium text-[#095F6D]">
+          Xidmət üzrə filter
+        </label>
+        <select
+          id="sample-program-filter"
+          value={selectedProgramId}
+          onChange={handleProgramChange}
+          disabled={areProgramsLoading}
+          className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 outline-none transition focus:border-[#863BFF] focus:ring-4 focus:ring-[#863BFF]/10 disabled:cursor-wait disabled:opacity-60"
+        >
+          <option value="">Bütün xidmətlər</option>
+          {programs.map((program) => (
+            <option key={program.id} value={program.id}>{program.name}</option>
+          ))}
+        </select>
+        {programError && <p role="alert" className="mt-2 text-sm text-red-600">{programError}</p>}
+      </div>
+
       {error && (
         <div role="alert" className="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
           {error}
@@ -110,7 +160,7 @@ const AdminSamplesPage = () => {
         </div>
       ) : pageData.content.length === 0 ? (
         <div className="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 text-center text-sm text-slate-500">
-          Dərs nümunəsi tapılmadı.
+          {selectedProgramId ? 'Bu xidmət üzrə dərs nümunəsi tapılmadı' : 'Dərs nümunəsi tapılmadı.'}
         </div>
       ) : (
         <>

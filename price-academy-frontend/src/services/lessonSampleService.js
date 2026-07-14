@@ -1,7 +1,8 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ?? ''
 
-export const getLessonSamplesPage = async ({ page, size, token, signal }) => {
+export const getLessonSamplesPage = async ({ page, size, programId, token, signal }) => {
   const query = new URLSearchParams({ page: String(page), size: String(size) })
+  if (programId) query.set('programId', programId)
   const headers = token ? { Authorization: `Bearer ${token}` } : undefined
   let response
 
