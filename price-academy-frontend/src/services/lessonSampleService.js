@@ -21,3 +21,28 @@ export const getLessonSamplesPage = async ({ page, size, programId, token, signa
 
   return body?.data
 }
+
+export const createLessonSample = async (data, token) => {
+  let response
+
+  try {
+    response = await fetch(`${API_BASE_URL}/api/lesson-samples`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    })
+  } catch (error) {
+    throw new Error('Serverlə əlaqə yaratmaq mümkün olmadı.', { cause: error })
+  }
+
+  const body = await response.json().catch(() => null)
+
+  if (!response.ok || body?.success === false) {
+    throw new Error(body?.message || 'Dərs nümunəsini əlavə etmək mümkün olmadı.')
+  }
+
+  return body
+}
