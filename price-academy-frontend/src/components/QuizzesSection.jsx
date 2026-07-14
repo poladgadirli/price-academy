@@ -14,7 +14,7 @@ const QuizzesSection = () => {
   };
 
   return (
-    <section className="w-full bg-white font-['Poppins',_sans-serif]">
+    <section id="quizzes" className="w-full scroll-mt-[92px] bg-white font-['Poppins',_sans-serif]">
       <div className="mx-auto max-w-[1440px] px-[20px] py-[60px] md:px-[80px] md:py-[96px]">
         <div className="mb-[40px] flex items-center justify-between gap-4 md:mb-[56px]">
           <h2 className="text-[24px] font-semibold text-[#095F6D] md:text-[32px]">Quizlər</h2>

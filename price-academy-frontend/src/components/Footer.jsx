@@ -1,6 +1,32 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import { whatsappUrl } from "../constants/whatsapp";
+import useScrollToSection from "../hooks/useScrollToSection";
+
+const exploreLinks = [
+  { label: "Ana səhifə", type: "home" },
+  { label: "Müəllimlər", sectionId: "teachers" },
+  { label: "Quizlər", sectionId: "quizzes" },
+];
+
+const serviceLinks = [
+  "Xarici dillər",
+  "IELTS",
+  "Duolingo",
+  "SAT",
+  "Abituriyent hazırlığı",
+];
+
+const footerLinkClass =
+  "inline-flex min-h-8 items-center text-[#3E7D89] text-[14px] leading-[22px] transition-colors hover:text-[#095F6D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]";
 
 const Footer = () => {
+  const scrollToSection = useScrollToSection();
+
+  const handleSectionClick = (event, sectionId) => {
+    event.preventDefault();
+    scrollToSection(sectionId);
+  };
+
   return (
     <footer className="w-full max-w-[1440px] mx-auto bg-[#F8F9FA] py-16 px-8 xl:px-16 font-['Poppins',_sans-serif]">
       {/* Əsas Flex Container - Böyük ekranlarda hər şeyi yan-yana düzür */}
@@ -26,9 +52,21 @@ const Footer = () => {
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Kəşf et</h4>
           <ul className="flex flex-col gap-3">
-            {["Ana səhifə", "Müəllimlər", "Heyət", "Quizlər"].map((item, idx) => (
-              <li key={idx} className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] transition-colors">
-                {item}
+            {exploreLinks.map((item) => (
+              <li key={item.label}>
+                {item.type === "home" ? (
+                  <Link to="/" state={{ scrollToTop: true }} className={footerLinkClass}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <Link
+                    to={{ pathname: "/", hash: `#${item.sectionId}` }}
+                    className={footerLinkClass}
+                    onClick={(event) => handleSectionClick(event, item.sectionId)}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -38,9 +76,15 @@ const Footer = () => {
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Xidmətlər</h4>
           <ul className="flex flex-col gap-3">
-            {["IELTS", "SAT", "Duolingo", "Online dərslər"].map((item, idx) => (
-              <li key={idx} className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] transition-colors">
-                {item}
+            {serviceLinks.map((item) => (
+              <li key={item}>
+                <Link
+                  to={{ pathname: "/", hash: "#services" }}
+                  className={footerLinkClass}
+                  onClick={(event) => handleSectionClick(event, "services")}
+                >
+                  {item}
+                </Link>
               </li>
             ))}
           </ul>
@@ -51,13 +95,35 @@ const Footer = () => {
           <h4 className="font-medium text-[16px] text-[#255460]">Əlaqə</h4>
           <ul className="flex flex-col gap-1">
             <li className="text-[#3E7D89] text-[14px] leading-[22px]">Instagram</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] mb-2">@price.academy</li>
+            <li className="mb-2">
+              <a
+                href="https://www.instagram.com/price.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={footerLinkClass}
+              >
+                @price.academy
+              </a>
+            </li>
             
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Telefon</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] mb-2">+994 50 123 45 67</li>
+            <li className="text-[#3E7D89] text-[14px] leading-[22px]">WhatsApp</li>
+            <li className="mb-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={footerLinkClass}
+              >
+                051 959 77 21
+              </a>
+            </li>
             
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Info</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D]">info@priceacademy.az</li>
+            <li className="text-[#3E7D89] text-[14px] leading-[22px]">E-poçt</li>
+            <li>
+              <a href="mailto:info@priceacademy.az" className={footerLinkClass}>
+                info@priceacademy.az
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -88,4 +154,3 @@ const Footer = () => {
 };
 
 export default Footer;
- 
