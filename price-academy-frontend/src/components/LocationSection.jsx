@@ -8,7 +8,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 
 const LocationSection = () => {
   return (
-    <section className=" bg-white">
+    <section id="contact-location" className="bg-white">
     <section className="w-full max-w-[1440px] mx-auto py-16 px-8 md:px-16 font-['Poppins',_sans-serif]">
       
       {/* Əsas Container */}
@@ -65,10 +65,7 @@ const LocationSection = () => {
                 src={WHATSAPP_ICON_SRC}
                 alt=""
                 aria-hidden="true"
-                className="contact-whatsapp-button__icon h-[21px] w-[21px] shrink-0 object-contain"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                }}
+                className="contact-whatsapp-button__icon h-[21px] w-[21px] shrink-0 object-contain brightness-0 invert"
               />
               <span>WhatsApp-da bizə yazın</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
