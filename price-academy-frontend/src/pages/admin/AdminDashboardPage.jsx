@@ -40,7 +40,7 @@ const AdminDashboardPage = () => {
           </div>
           <h2 className="text-2xl font-semibold text-[#095F6D]">Admin panelinə xoş gəlmisiniz</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-            Bu səhifə yalnız etibarlı admin tokeni olan istifadəçilər üçün açıqdır.
+            Bu səhifə yalnız səlahiyyətli administratorlar üçün açıqdır.
           </p>
         </div>
       </section>

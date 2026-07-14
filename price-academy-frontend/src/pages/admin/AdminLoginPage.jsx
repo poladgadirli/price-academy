@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eye, EyeOff, LoaderCircle, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, LoaderCircle, LockKeyhole } from 'lucide-react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import useAuth from '../../context/useAuth'
 
@@ -38,7 +38,17 @@ const AdminLoginPage = () => {
       <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#863BFF]/10 blur-3xl" />
       <div className="absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-[#00C2FF]/10 blur-3xl" />
 
-      <section className="relative w-full max-w-[440px] rounded-3xl border border-white/80 bg-white/95 p-6 shadow-[0_24px_70px_rgba(9,95,109,0.12)] sm:p-9">
+      <div className="relative w-full max-w-[440px]">
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          aria-label="Əsas səhifəyə qayıt"
+          className="absolute -top-14 left-0 z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/80 bg-white/95 text-[#095F6D] shadow-md transition hover:bg-white hover:text-[#863BFF] focus:outline-none focus:ring-4 focus:ring-[#863BFF]/15 sm:-left-14 sm:top-0"
+        >
+          <ArrowLeft size={22} />
+        </button>
+
+        <section className="relative w-full rounded-3xl border border-white/80 bg-white/95 p-6 shadow-[0_24px_70px_rgba(9,95,109,0.12)] sm:p-9">
         <div className="mb-8 text-center">
           <img src="/logo.svg" alt="Price Academy" className="mx-auto mb-4 h-14 w-14" />
           <p className="mb-2 text-sm font-medium text-[#863BFF]">Price Academy</p>
@@ -104,7 +114,8 @@ const AdminLoginPage = () => {
             {isLoading ? 'Giriş edilir...' : 'Daxil ol'}
           </button>
         </form>
-      </section>
+        </section>
+      </div>
     </main>
   )
 }
