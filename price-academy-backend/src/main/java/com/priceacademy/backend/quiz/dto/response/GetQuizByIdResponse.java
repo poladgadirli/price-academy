@@ -30,5 +30,9 @@ public class GetQuizByIdResponse {
 
     private String explanation;
 
+    private Integer displayOrder;
+
+    private Boolean showOnMainPage;
+
     private Boolean active;
 }

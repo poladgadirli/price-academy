@@ -22,6 +22,8 @@ public class QuizMapper {
         quiz.setOptionC(request.getOptionC());
         quiz.setCorrectOption(request.getCorrectOption());
         quiz.setExplanation(request.getExplanation());
+        quiz.setDisplayOrder(request.getDisplayOrder());
+        quiz.setShowOnMainPage(request.getShowOnMainPage());
 
         if (request.getActive() != null) {
             quiz.setActive(request.getActive());
@@ -64,6 +66,14 @@ public class QuizMapper {
             quiz.setExplanation(request.getExplanation());
         }
 
+        if (request.getDisplayOrder() != null) {
+            quiz.setDisplayOrder(request.getDisplayOrder());
+        }
+
+        if (request.getShowOnMainPage() != null) {
+            quiz.setShowOnMainPage(request.getShowOnMainPage());
+        }
+
         if (request.getActive() != null) {
             quiz.setActive(request.getActive());
         }
@@ -84,6 +94,8 @@ public class QuizMapper {
         response.setOptionC(quiz.getOptionC());
         response.setCorrectOption(quiz.getCorrectOption());
         response.setExplanation(quiz.getExplanation());
+        response.setDisplayOrder(quiz.getDisplayOrder());
+        response.setShowOnMainPage(quiz.getShowOnMainPage());
         response.setActive(quiz.getActive());
 
         return response;
@@ -97,6 +109,15 @@ public class QuizMapper {
         response.setProgramId(quiz.getProgram().getId());
         response.setProgramName(quiz.getProgram().getName());
         response.setTitle(quiz.getTitle());
+        response.setDescription(quiz.getDescription());
+        response.setYoutubeUrl(quiz.getYoutubeUrl());
+        response.setOptionA(quiz.getOptionA());
+        response.setOptionB(quiz.getOptionB());
+        response.setOptionC(quiz.getOptionC());
+        response.setCorrectOption(quiz.getCorrectOption());
+        response.setExplanation(quiz.getExplanation());
+        response.setDisplayOrder(quiz.getDisplayOrder());
+        response.setShowOnMainPage(quiz.getShowOnMainPage());
         response.setActive(quiz.getActive());
 
         return response;
