@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ServicesSections from './components/ServicesSection'
@@ -20,22 +21,56 @@ import {
   QuizzesPage,
 } from './pages/PlaceholderPages'
 
-const HomePage = () => (
-  <>
-    <Hero />
-    <ServicesSections />
-    <DersNumuneleri />
-    <DersIzahVideolari />
-    <FAQ />
-    <TeacherCards />
-    <StrongTeamSection />
-    <PlayAndLearnSection />
-    <CourseSchedule />
-    <QuizzesSection />
-    <LocationSection />
-    <Footer />
-  </>
-)
+const HomePage = () => {
+  const location = useLocation()
+
+  useEffect(() => {
+    const sectionId = location.state?.scrollTo || location.hash.slice(1)
+
+    if (!sectionId && !location.state?.scrollToTop) return undefined
+
+    const animationFrame = requestAnimationFrame(() => {
+      if (sectionId) {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+
+      if (location.state?.scrollTo || location.state?.scrollToTop) {
+        const historyState = window.history.state
+
+        window.history.replaceState(
+          historyState && typeof historyState === 'object'
+            ? { ...historyState, usr: null }
+            : historyState,
+          document.title,
+        )
+      }
+    })
+
+    return () => cancelAnimationFrame(animationFrame)
+  }, [location.hash, location.state])
+
+  return (
+    <>
+      <Hero />
+      <ServicesSections />
+      <DersNumuneleri />
+      <DersIzahVideolari />
+      <FAQ />
+      <TeacherCards />
+      <StrongTeamSection />
+      <PlayAndLearnSection />
+      <CourseSchedule />
+      <QuizzesSection />
+      <LocationSection />
+      <Footer />
+    </>
+  )
+}
 
 function App() {
   return (

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Home, Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const navigationItems = [
     { label: "Ana səhifə", type: "home", to: "/" },
@@ -18,25 +18,21 @@ const Header = () => {
     const mobileMenuButtonRef = useRef(null);
     const menuRef = useRef(null);
     const location = useLocation();
+    const navigate = useNavigate();
 
-    useEffect(() => {
-        if (location.pathname !== "/") return undefined;
+    const scrollToSection = (sectionId) => {
+        if (location.pathname !== "/") {
+            navigate("/", {
+                state: { scrollTo: sectionId },
+            });
+            return;
+        }
 
-        const animationFrame = requestAnimationFrame(() => {
-            const sectionId = location.state?.scrollTo || location.hash.slice(1);
-
-            if (sectionId) {
-                document.getElementById(sectionId)?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                });
-            } else if (location.state?.scrollToTop) {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
+        document.getElementById(sectionId)?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
         });
-
-        return () => cancelAnimationFrame(animationFrame);
-    }, [location.hash, location.pathname, location.state]);
+    };
 
     useEffect(() => {
         if (!isMenuOpen) return undefined;
@@ -130,13 +126,23 @@ const Header = () => {
                 </nav>
 
                 <div className="hidden flex-shrink-0 items-center gap-3 text-[#095F6D] lg:flex xl:gap-5 2xl:gap-6">
-                    <button className="transition-opacity hover:opacity-80">
+                    <button
+                        type="button"
+                        className="transition-opacity hover:opacity-80"
+                        aria-label="Əlaqə bölməsinə keç"
+                        onClick={() => scrollToSection("contact-location")}
+                    >
                         <svg className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.387a12.035 12.035 0 01-7.108-7.108c-.155-.44.011-.927.387-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
                         </svg>
                     </button>
 
-                    <button className="transition-opacity hover:opacity-80">
+                    <button
+                        type="button"
+                        className="transition-opacity hover:opacity-80"
+                        aria-label="Ünvan bölməsinə keç"
+                        onClick={() => scrollToSection("contact-location")}
+                    >
                         <svg className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
