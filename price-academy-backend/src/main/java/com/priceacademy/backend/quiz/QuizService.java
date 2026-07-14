@@ -18,7 +18,7 @@ public interface QuizService {
 
     GetQuizByIdResponse getById(Long id);
 
-    Page<GetAllQuizzesResponse> getAll(Pageable pageable);
+    Page<GetAllQuizzesResponse> getAll(Long programId, Pageable pageable);
 
     Page<GetAllQuizzesResponse> getAllActive(Pageable pageable);
 

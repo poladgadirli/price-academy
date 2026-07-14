@@ -42,5 +42,11 @@ public class Quiz extends BaseEntity {
     private String explanation;
 
     @Column(nullable = false)
+    private Integer displayOrder;
+
+    @Column(nullable = false)
+    private Boolean showOnMainPage = false;
+
+    @Column(nullable = false)
     private Boolean active = true;
 }
