@@ -4,10 +4,13 @@ import io.minio.BucketExistsArgs;
 import io.minio.MakeBucketArgs;
 import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
+import io.minio.RemoveObjectArgs;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Set;
 import java.util.UUID;
@@ -51,22 +54,59 @@ public class MinioFileStorageService implements FileStorageService {
             );
 
             return publicUrl + "/" + teacherBucket + "/" + objectName;
-        } catch (Exception ex) {
-            throw new RuntimeException("Failed to upload teacher image");
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Müəllim şəklini yükləmək mümkün olmadı."
+            );
+        }
+    }
+
+    @Override
+    public void deleteTeacherImage(String imageUrl) {
+        if (imageUrl == null || imageUrl.isBlank()) {
+            return;
+        }
+
+        String bucketUrlPrefix = publicUrl + "/" + teacherBucket + "/";
+        if (!imageUrl.startsWith(bucketUrlPrefix)) {
+            return;
+        }
+
+        String objectName = imageUrl.substring(bucketUrlPrefix.length());
+        if (objectName.isBlank() || !objectName.startsWith("teachers/")) {
+            return;
+        }
+
+        try {
+            minioClient.removeObject(
+                    RemoveObjectArgs.builder()
+                            .bucket(teacherBucket)
+                            .object(objectName)
+                            .build()
+            );
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Müəllim şəklini silmək mümkün olmadı."
+            );
         }
     }
 
     private void validateFile(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new RuntimeException("Image file is required");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Müəllim şəkli seçilməlidir.");
         }
 
         if (file.getSize() > MAX_FILE_SIZE) {
-            throw new RuntimeException("Image file must be at most 5MB");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Şəklin ölçüsü maksimum 5 MB ola bilər.");
         }
 
         if (!ALLOWED_CONTENT_TYPES.contains(file.getContentType())) {
-            throw new RuntimeException("Only JPEG, PNG and WEBP images are allowed");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Yalnız JPEG, PNG və WEBP şəkilləri qəbul edilir."
+            );
         }
     }
 

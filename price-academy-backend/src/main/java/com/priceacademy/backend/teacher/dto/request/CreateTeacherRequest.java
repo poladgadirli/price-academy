@@ -22,6 +22,7 @@ public class CreateTeacherRequest {
     @Size(max = 3000, message = "Bio must be at most 3000 characters")
     private String bio;
 
+    @NotBlank(message = "Teacher image is required")
     @Size(max = 500, message = "Image URL must be at most 500 characters")
     private String imageUrl;
 
