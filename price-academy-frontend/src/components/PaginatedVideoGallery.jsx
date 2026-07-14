@@ -1,18 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import Footer from './Footer';
+import Pagination from './Pagination';
 import VideoCard from './VideoCard';
 import VideoModal from './VideoModal';
+import { getValidPage } from '../utils/pagination';
 
 const ITEMS_PER_PAGE = 16;
-
-const getValidPage = (value, totalPages) => {
-  if (!/^\d+$/.test(value)) return 1;
-
-  const page = Number(value);
-  return page >= 1 && page <= totalPages ? page : 1;
-};
 
 const PaginatedVideoGallery = ({ title, items, showSubtitle = true }) => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -60,31 +54,11 @@ const PaginatedVideoGallery = ({ title, items, showSubtitle = true }) => {
             ))}
           </div>
 
-          <nav className="mt-14 flex items-center justify-center gap-5 md:mt-16" aria-label="Səhifələmə">
-            <button
-              type="button"
-              onClick={() => changePage(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#095F6D]/25 bg-white text-[#095F6D] transition-colors hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#095F6D]"
-              aria-label="Əvvəlki səhifə"
-            >
-              <ChevronLeft size={22} />
-            </button>
-
-            <span className="min-w-16 text-center text-[16px] font-medium text-[#095F6D]" aria-live="polite">
-              {currentPage} / {totalPages}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => changePage(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#095F6D]/25 bg-white text-[#095F6D] transition-colors hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#095F6D]"
-              aria-label="Növbəti səhifə"
-            >
-              <ChevronRight size={22} />
-            </button>
-          </nav>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={changePage}
+          />
         </div>
 
         <VideoModal
