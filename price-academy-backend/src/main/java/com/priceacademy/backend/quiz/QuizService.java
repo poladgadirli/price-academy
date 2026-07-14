@@ -22,6 +22,8 @@ public interface QuizService {
 
     Page<GetAllQuizzesResponse> getAllActive(Pageable pageable);
 
+    Page<GetAllQuizzesResponse> getMainPage(Pageable pageable);
+
     Page<GetQuizzesByProgramIdResponse> getByProgramId(Long programId, Pageable pageable);
 }
 

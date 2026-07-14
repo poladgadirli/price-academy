@@ -13,8 +13,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/lesson-explanations")
 @RequiredArgsConstructor
@@ -34,9 +32,12 @@ public class LessonExplanationController {
     }
 
     @GetMapping("/main-page")
-    public BaseResponse<List<LessonExplanationResponse>> getMainPageExplanations() {
+    public BaseResponse<Page<LessonExplanationResponse>> getMainPageExplanations(
+            @RequestParam(defaultValue = "true") Boolean showOnMainPage,
+            @PageableDefault(size = 4, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
         return BaseResponse.success(
-                lessonExplanationService.getMainPageExplanations(),
+                lessonExplanationService.getMainPageExplanations(showOnMainPage, pageable),
                 "Main page lesson explanations retrieved successfully"
         );
     }

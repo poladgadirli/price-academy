@@ -11,8 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class EntertainmentServiceImpl implements EntertainmentService {
@@ -35,11 +33,9 @@ public class EntertainmentServiceImpl implements EntertainmentService {
     }
 
     @Override
-    public List<EntertainmentResponse> getMainPageEntertainments() {
-        return entertainmentRepository.findByShowOnMainPageTrueOrderByDisplayOrderAsc()
-                .stream()
-                .map(entertainmentMapper::toResponse)
-                .toList();
+    public Page<EntertainmentResponse> getMainPageEntertainments(Pageable pageable) {
+        return entertainmentRepository.findByShowOnMainPageTrue(pageable)
+                .map(entertainmentMapper::toResponse);
     }
 
     @Override

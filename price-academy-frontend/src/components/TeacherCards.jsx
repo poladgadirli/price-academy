@@ -1,121 +1,73 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import TeacherCard from './TeacherCard';
+import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react'
+import TeacherCard from './TeacherCard'
+import { getTeachersPage } from '../services/teacherService'
 
-const teachers = [
-  {
-    id: 1,
-    fullName: 'Mürad Əliyev',
-    title: 'İngilis dili müəllimi',
-    bio: '7 ildən artıq təcrübəyə malik İngilis dili müəllimidir. Tələbələrin danışıq, qrammatika və imtahan hazırlığında inkişafına dəstək olur.',
-    imageUrl: '/assets/img/cardimg.jpg',
-  },
-  {
-    id: 2,
-    fullName: 'Aysel Məmmədova',
-    title: 'IELTS müəllimi',
-    bio: 'IELTS hazırlığı üzrə 6 illik təcrübəyə malikdir. Fərdi yanaşma ilə tələbələrin dil bacarıqlarını və imtahan strategiyalarını inkişaf etdirir.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-  {
-    id: 3,
-    fullName: 'Nihad Həsənov',
-    title: 'SAT müəllimi',
-    bio: 'SAT üzrə riyazi düşüncə və problem həllinə fokuslanan müəllimdir. Sistemli proqramla tələbələrin hədəf nəticələrinə çatmasına kömək edir.',
-    imageUrl: '/assets/img/cardimg.jpg',
-  },
-  {
-    id: 4,
-    fullName: 'Leyla Quliyeva',
-    title: 'İngilis dili müəllimi',
-    bio: 'Ümumi İngilis dili və akademik yazı üzrə ixtisaslaşıb. Dərslərində praktiki danışıq və davamlı inkişaf metodlarından istifadə edir.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-  {
-    id: 5,
-    fullName: 'Tural İsmayılov',
-    title: 'Duolingo müəllimi',
-    bio: 'Duolingo English Test formatı və sürətli hazırlıq proqramları üzrə çalışır. Tələbələrə vaxt idarəetməsi və düzgün cavab strategiyası qazandırır.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-  {
-    id: 6,
-    fullName: 'Nərgiz Hüseynova',
-    title: 'IELTS müəllimi',
-    bio: 'IELTS Speaking və Writing istiqamətində təcrübəli müəllimdir. Dəqiq geribildirim və fərdi inkişaf planı ilə tələbələrə dəstək verir.',
-    imageUrl: '/assets/img/cardimg.jpg',
-  },
-  {
-    id: 7,
-    fullName: 'Orxan Rzayev',
-    title: 'SAT müəllimi',
-    bio: 'SAT verbal bölməsi üzrə ixtisaslaşıb. Mətn analizi, söz ehtiyatı və imtahan texnikalarını aydın və praktik şəkildə tədris edir.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-  {
-    id: 8,
-    fullName: 'Zəhra Kərimova',
-    title: 'İngilis dili müəllimi',
-    bio: 'Danışıq və qrammatika üzrə interaktiv dərslər keçir. Tələbələrin özünəinamla ünsiyyət qurması üçün praktik mühit yaradır.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-  {
-    id: 9,
-    fullName: 'Elvin Cəfərov',
-    title: 'Duolingo müəllimi',
-    bio: 'Duolingo imtahanının bütün tapşırıq növləri üzrə hazırlıq keçir. Nəticəyönümlü məşqlər və sınaqlarla irəliləyişi izləyir.',
-    imageUrl: '/assets/img/cardimg.jpg',
-  },
-  {
-    id: 10,
-    fullName: 'Günel Səfərova',
-    title: 'IELTS müəllimi',
-    bio: 'Akademik İngilis dili və IELTS üzrə 8 illik təcrübəyə malikdir. Strukturlaşdırılmış dərslərlə tələbələri yüksək nəticəyə hazırlayır.',
-    imageUrl: '/assets/img/person.jpg',
-  },
-];
+const PAGE_SIZE = 4
 
-const getItemsPerPage = () => {
-  if (window.innerWidth >= 1024) return 4;
-  if (window.innerWidth >= 640) return 2;
-  return 1;
-};
+const initialPageData = {
+  content: [],
+  number: 0,
+  totalPages: 0,
+  totalElements: 0,
+  first: true,
+  last: true,
+}
 
 const TeacherCards = () => {
-  const [itemsPerPage, setItemsPerPage] = useState(getItemsPerPage);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [expandedTeacherId, setExpandedTeacherId] = useState(null);
-  const [slideDirection, setSlideDirection] = useState('next');
-  const totalPages = Math.ceil(teachers.length / itemsPerPage);
+  const [requestedPage, setRequestedPage] = useState(0)
+  const [pageData, setPageData] = useState(initialPageData)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [slideDirection, setSlideDirection] = useState('next')
+  const loadedPageRef = useRef(0)
 
   useEffect(() => {
-    const handleResize = () => {
-      const nextItemsPerPage = getItemsPerPage();
-      const nextTotalPages = Math.ceil(teachers.length / nextItemsPerPage);
+    const controller = new AbortController()
 
-      setItemsPerPage(nextItemsPerPage);
-      setCurrentPage((page) => Math.min(page, nextTotalPages - 1));
-      setExpandedTeacherId(null);
-    };
+    const loadTeachers = async () => {
+      setIsLoading(true)
+      setError('')
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+      try {
+        const response = await getTeachersPage({
+          page: requestedPage,
+          size: PAGE_SIZE,
+          signal: controller.signal,
+        })
+        const loadedPage = response?.number ?? requestedPage
 
-  const visibleTeachers = useMemo(() => {
-    const startIndex = currentPage * itemsPerPage;
-    return teachers.slice(startIndex, startIndex + itemsPerPage);
-  }, [currentPage, itemsPerPage]);
+        loadedPageRef.current = loadedPage
+        setPageData({
+          content: response?.content ?? [],
+          number: loadedPage,
+          totalPages: response?.totalPages ?? 0,
+          totalElements: response?.totalElements ?? 0,
+          first: response?.first ?? loadedPage === 0,
+          last: response?.last ?? loadedPage >= (response?.totalPages ?? 1) - 1,
+        })
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') {
+          setError(requestError.message)
+          setRequestedPage(loadedPageRef.current)
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false)
+      }
+    }
+
+    loadTeachers()
+    return () => controller.abort()
+  }, [requestedPage])
 
   const changePage = (nextPage, direction) => {
-    setSlideDirection(direction);
-    setCurrentPage(nextPage);
-    setExpandedTeacherId(null);
-  };
+    if (isLoading || nextPage < 0 || nextPage >= pageData.totalPages) return
+    setSlideDirection(direction)
+    setRequestedPage(nextPage)
+  }
 
-  const toggleTeacher = (teacherId) => {
-    setExpandedTeacherId((selectedId) => selectedId === teacherId ? null : teacherId);
-  };
+  const hasTeachers = pageData.content.length > 0
+  const showNavigation = pageData.totalPages > 1
 
   return (
     <section id="teachers" className="w-full scroll-mt-[92px] bg-[#F8FBFB] px-6 py-16 font-['Poppins'] md:px-12 md:py-20 xl:px-0">
@@ -132,52 +84,76 @@ const TeacherCards = () => {
           </p>
         </div>
 
-        <div className="w-full overflow-hidden py-3">
-          <div
-            key={`${itemsPerPage}-${currentPage}`}
-            className={`grid w-full grid-cols-1 items-stretch justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-4 ${
-              slideDirection === 'next' ? 'teacher-slide-next' : 'teacher-slide-previous'
-            }`}
-          >
-            {visibleTeachers.map((teacher) => (
-              <TeacherCard
-                key={teacher.id}
-                teacher={teacher}
-                isExpanded={expandedTeacherId === teacher.id}
-                onToggle={() => toggleTeacher(teacher.id)}
-              />
-            ))}
+        <div className="relative min-h-[390px] w-full overflow-hidden py-3 sm:min-h-[760px] lg:min-h-[390px]">
+          {hasTeachers && (
+            <div
+              key={pageData.number}
+              className={`grid w-full grid-cols-1 items-stretch justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-4 ${
+                slideDirection === 'next' ? 'teacher-slide-next' : 'teacher-slide-previous'
+              }`}
+            >
+              {pageData.content.map((teacher) => (
+                <TeacherCard
+                  key={`${teacher.id}-${teacher.imageUrl ?? ''}`}
+                  teacher={teacher}
+                  showBio={false}
+                />
+              ))}
+            </div>
+          )}
+
+          {isLoading && (
+            <div className={`${hasTeachers ? 'absolute inset-0 bg-[#F8FBFB]/65 backdrop-blur-[1px]' : 'absolute inset-0'} flex items-center justify-center gap-3 text-[14px] text-[#5E929D]`}>
+              <LoaderCircle size={25} className="animate-spin text-[#095F6D]" />
+              Müəllimlər yüklənir...
+            </div>
+          )}
+
+          {!isLoading && error && !hasTeachers && (
+            <div role="alert" className="flex min-h-[300px] items-center justify-center rounded-[20px] border border-red-200 bg-red-50 px-5 text-center text-[14px] text-red-700">
+              {error}
+            </div>
+          )}
+
+          {!isLoading && !error && !hasTeachers && (
+            <div className="flex min-h-[300px] items-center justify-center rounded-[20px] border border-dashed border-[#095F6D]/20 bg-white/55 px-5 text-center text-[14px] text-[#5E929D]">
+              Müəllim tapılmadı.
+            </div>
+          )}
+        </div>
+
+        {error && hasTeachers && <p role="alert" className="mt-4 text-center text-sm text-red-600">{error}</p>}
+
+        {showNavigation && (
+          <div className="mt-8 flex items-center justify-center gap-4" aria-label="Müəllim kartları səhifələməsi">
+            <button
+              type="button"
+              onClick={() => changePage(pageData.number - 1, 'previous')}
+              disabled={isLoading || pageData.first}
+              aria-label="Əvvəlki müəllimlər"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
+            >
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+
+            <span className="min-w-[56px] text-center text-[14px] font-semibold text-[#3E7D89]" aria-live="polite">
+              {pageData.number + 1} / {pageData.totalPages}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => changePage(pageData.number + 1, 'next')}
+              disabled={isLoading || pageData.last}
+              aria-label="Növbəti müəllimlər"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
+            >
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
           </div>
-        </div>
-
-        <div className="mt-8 flex items-center justify-center gap-4" aria-label="Müəllim kartları səhifələməsi">
-          <button
-            type="button"
-            onClick={() => changePage(currentPage - 1, 'previous')}
-            disabled={currentPage === 0}
-            aria-label="Əvvəlki müəllimlər"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
-          >
-            <ChevronLeft size={22} />
-          </button>
-
-          <span className="min-w-[56px] text-center text-[14px] font-semibold text-[#3E7D89]" aria-live="polite">
-            {currentPage + 1} / {totalPages}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => changePage(currentPage + 1, 'next')}
-            disabled={currentPage === totalPages - 1}
-            aria-label="Növbəti müəllimlər"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B9D2D7] bg-white text-[#095F6D] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#095F6D] hover:bg-[#095F6D] hover:text-white disabled:cursor-not-allowed disabled:border-[#DCE5E7] disabled:bg-[#F4F7F7] disabled:text-[#B8C8CB] disabled:shadow-none disabled:hover:translate-y-0"
-          >
-            <ChevronRight size={22} />
-          </button>
-        </div>
+        )}
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default TeacherCards;
+export default TeacherCards

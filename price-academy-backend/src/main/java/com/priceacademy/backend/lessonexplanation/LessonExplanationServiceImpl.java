@@ -11,8 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 @RequiredArgsConstructor
 public class LessonExplanationServiceImpl implements LessonExplanationService {
@@ -35,11 +33,12 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
     }
 
     @Override
-    public List<LessonExplanationResponse> getMainPageExplanations() {
-        return lessonExplanationRepository.findByShowOnMainPageTrueOrderByDisplayOrderAsc()
-                .stream()
-                .map(lessonExplanationMapper::toResponse)
-                .toList();
+    public Page<LessonExplanationResponse> getMainPageExplanations(
+            Boolean showOnMainPage,
+            Pageable pageable
+    ) {
+        return lessonExplanationRepository.findByShowOnMainPage(showOnMainPage, pageable)
+                .map(lessonExplanationMapper::toResponse);
     }
 
     @Override

@@ -71,6 +71,13 @@ public class QuizController {
         return quizService.getAllActive(pageable);
     }
 
+    @GetMapping("/main-page")
+    public Page<GetAllQuizzesResponse> getMainPage(
+            @PageableDefault(size = 2, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable) {
+
+        return quizService.getMainPage(pageable);
+    }
+
     @GetMapping("/program/{programId}")
     public Page<GetQuizzesByProgramIdResponse> getByProgramId(
             @PathVariable Long programId,
