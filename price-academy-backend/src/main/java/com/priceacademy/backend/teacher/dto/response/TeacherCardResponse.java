@@ -15,5 +15,9 @@ public class TeacherCardResponse {
 
     private String title;
 
+    private String bio;
+
     private String imageUrl;
+
+    private Integer displayOrder;
 }

@@ -18,4 +18,6 @@ public class TeacherDetailResponse {
     private String bio;
 
     private String imageUrl;
+
+    private Integer displayOrder;
 }
