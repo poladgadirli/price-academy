@@ -2,6 +2,7 @@ package com.priceacademy.backend.quiz.dto.request;
 
 import com.priceacademy.backend.quiz.CorrectOption;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,6 +17,7 @@ public class UpdateQuizRequest {
     @NotBlank
     private String title;
 
+    @NotBlank
     private String description;
 
     @NotBlank
@@ -36,5 +38,11 @@ public class UpdateQuizRequest {
     private String explanation;
 
     @NotNull
+    @Min(1)
+    private Integer displayOrder;
+
+    @NotNull
+    private Boolean showOnMainPage;
+
     private Boolean active;
 }

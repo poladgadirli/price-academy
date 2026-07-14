@@ -11,6 +11,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -56,9 +58,11 @@ public class QuizController {
     }
 
     @GetMapping
-    public Page<GetAllQuizzesResponse> getAll(Pageable pageable) {
+    public Page<GetAllQuizzesResponse> getAll(
+            @RequestParam(required = false) Long programId,
+            @PageableDefault(size = 16, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable) {
 
-        return quizService.getAll(pageable);
+        return quizService.getAll(programId, pageable);
     }
 
     @GetMapping("/active")
