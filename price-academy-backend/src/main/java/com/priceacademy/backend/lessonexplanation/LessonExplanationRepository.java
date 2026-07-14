@@ -1,8 +1,11 @@
 package com.priceacademy.backend.lessonexplanation;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -15,4 +18,36 @@ public interface LessonExplanationRepository extends JpaRepository<LessonExplana
     List<LessonExplanation> findByShowOnMainPageTrueOrderByDisplayOrderAsc();
 
     List<LessonExplanation> findAllByOrderByDisplayOrderAsc();
+
+    @Modifying
+    @Query("""
+            UPDATE LessonExplanation explanation
+            SET explanation.displayOrder = explanation.displayOrder + 1
+            WHERE explanation.displayOrder >= :displayOrder
+            """)
+    void incrementDisplayOrdersFrom(@Param("displayOrder") Integer displayOrder);
+
+    @Modifying
+    @Query("""
+            UPDATE LessonExplanation explanation
+            SET explanation.displayOrder = explanation.displayOrder + 1
+            WHERE explanation.displayOrder >= :newOrder
+              AND explanation.displayOrder < :oldOrder
+            """)
+    void incrementDisplayOrdersBetween(
+            @Param("newOrder") Integer newOrder,
+            @Param("oldOrder") Integer oldOrder
+    );
+
+    @Modifying
+    @Query("""
+            UPDATE LessonExplanation explanation
+            SET explanation.displayOrder = explanation.displayOrder - 1
+            WHERE explanation.displayOrder > :oldOrder
+              AND explanation.displayOrder <= :newOrder
+            """)
+    void decrementDisplayOrdersBetween(
+            @Param("oldOrder") Integer oldOrder,
+            @Param("newOrder") Integer newOrder
+    );
 }

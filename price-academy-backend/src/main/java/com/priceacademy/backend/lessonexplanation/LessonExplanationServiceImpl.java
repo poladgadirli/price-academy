@@ -5,6 +5,7 @@ import com.priceacademy.backend.lessonexplanation.dto.request.UpdateLessonExplan
 import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanationResponse;
 import com.priceacademy.backend.program.Program;
 import com.priceacademy.backend.program.ProgramRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -50,20 +51,29 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
     }
 
     @Override
+    @Transactional
     public void create(CreateLessonExplanationRequest request) {
         Program program = programRepository.findById(request.getProgramId())
                 .orElseThrow(() -> new RuntimeException("Program not found"));
 
+        shiftDisplayOrders(null, request.getDisplayOrder());
+
         LessonExplanation lessonExplanation = lessonExplanationMapper.toEntity(request);
+        lessonExplanation.setDisplayOrder(request.getDisplayOrder());
         lessonExplanation.setProgram(program);
 
         lessonExplanationRepository.save(lessonExplanation);
     }
 
     @Override
+    @Transactional
     public void update(Long id, UpdateLessonExplanationRequest request) {
         LessonExplanation lessonExplanation = lessonExplanationRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Lesson explanation not found"));
+
+        if (request.getDisplayOrder() != null) {
+            shiftDisplayOrders(lessonExplanation.getDisplayOrder(), request.getDisplayOrder());
+        }
 
         lessonExplanationMapper.updateEntity(lessonExplanation, request);
 
@@ -75,6 +85,16 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
         }
 
         lessonExplanationRepository.save(lessonExplanation);
+    }
+
+    private void shiftDisplayOrders(Integer oldOrder, Integer newOrder) {
+        if (oldOrder == null) {
+            lessonExplanationRepository.incrementDisplayOrdersFrom(newOrder);
+        } else if (newOrder < oldOrder) {
+            lessonExplanationRepository.incrementDisplayOrdersBetween(newOrder, oldOrder);
+        } else if (newOrder > oldOrder) {
+            lessonExplanationRepository.decrementDisplayOrdersBetween(oldOrder, newOrder);
+        }
     }
 
     @Override
