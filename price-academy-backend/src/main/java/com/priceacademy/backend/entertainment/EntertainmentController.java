@@ -6,6 +6,10 @@ import com.priceacademy.backend.entertainment.dto.request.UpdateEntertainmentReq
 import com.priceacademy.backend.entertainment.dto.response.EntertainmentResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,11 +23,12 @@ public class EntertainmentController {
     private final EntertainmentService entertainmentService;
 
     @GetMapping
-    public BaseResponse<List<EntertainmentResponse>> getAll(
-            @RequestParam(required = false) Long programId
+    public BaseResponse<Page<EntertainmentResponse>> getAll(
+            @RequestParam(required = false) Long programId,
+            @PageableDefault(size = 16, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
     ) {
         return BaseResponse.success(
-                entertainmentService.getAll(programId),
+                entertainmentService.getAll(programId, pageable),
                 "Entertainments retrieved successfully"
         );
     }
