@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { RotateCcw } from 'lucide-react';
 import QuizOptions from './QuizOptions';
 import VideoCard from './VideoCard';
 
 const QuizCard = ({ quiz, onPlay }) => {
   const [selectedOptionId, setSelectedOptionId] = useState(null);
   const hasAnswered = selectedOptionId !== null;
-  const isCorrect = selectedOptionId === quiz.correctOptionId;
+  const isCorrect = selectedOptionId === quiz.correctOption;
+  const options = [
+    { id: 'A', text: quiz.optionA },
+    { id: 'B', text: quiz.optionB },
+    { id: 'C', text: quiz.optionC },
+  ];
 
   return (
     <article className="overflow-hidden rounded-[20px] border border-[#D7E7EA] bg-white shadow-[0_8px_30px_rgba(9,95,109,0.08)]">
@@ -25,31 +29,23 @@ const QuizCard = ({ quiz, onPlay }) => {
 
         <div className="border-t border-[#E2ECEE] pt-[20px]">
           <p className="mb-[16px] text-[16px] font-medium leading-[25px] text-[#244B53] md:text-[17px]">
-            {quiz.question}
+            {quiz.description}
           </p>
 
           <QuizOptions
-            options={quiz.options}
-            correctOptionId={quiz.correctOptionId}
+            options={options}
+            correctOptionId={quiz.correctOption}
             selectedOptionId={selectedOptionId}
             onSelect={setSelectedOptionId}
           />
 
           <div
-            className={`mt-[18px] flex min-h-[40px] items-center justify-between gap-4 ${hasAnswered ? 'visible' : 'invisible'}`}
+            className={`mt-[18px] flex min-h-[40px] items-center ${hasAnswered ? 'visible' : 'invisible'}`}
             aria-live="polite"
           >
             <p className={`text-[15px] font-semibold ${isCorrect ? 'text-[#18794E]' : 'text-[#C43D3D]'}`}>
               {isCorrect ? 'Doğru cavab' : 'Yanlış cavab'}
             </p>
-            <button
-              type="button"
-              onClick={() => setSelectedOptionId(null)}
-              className="flex items-center gap-2 rounded-[8px] border border-[#B8D1D6] px-[12px] py-[8px] text-[13px] font-medium text-[#095F6D] transition-colors hover:border-[#5E929D] hover:bg-[#F1F8F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E929D] focus-visible:ring-offset-2"
-            >
-              <RotateCcw size={15} aria-hidden="true" />
-              Cavabı sıfırla
-            </button>
           </div>
         </div>
       </div>

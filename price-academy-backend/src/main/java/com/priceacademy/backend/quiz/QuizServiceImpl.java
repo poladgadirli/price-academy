@@ -130,6 +130,13 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
+    public Page<GetAllQuizzesResponse> getMainPage(Pageable pageable) {
+
+        return quizRepository.findAllByShowOnMainPageTrue(pageable)
+                .map(quizMapper::toGetAllResponse);
+    }
+
+    @Override
     public Page<GetQuizzesByProgramIdResponse> getByProgramId(Long programId,
                                                               Pageable pageable) {
 
