@@ -17,6 +17,7 @@ import LessonSamplesPage from './pages/LessonSamplesPage'
 import LessonExplanationsPage from './pages/LessonExplanationsPage'
 import EntertainmentPage from './pages/EntertainmentPage'
 import QuizzesPage from './pages/QuizzesPage'
+import TeachersPage from './pages/TeachersPage'
 import { LessonSchedulePage } from './pages/PlaceholderPages'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
@@ -99,6 +100,7 @@ function App() {
           <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
           <Route path="/entertainment" element={<EntertainmentPage />} />
           <Route path="/quizzes" element={<QuizzesPage />} />
+          <Route path="/teachers" element={<TeachersPage />} />
         </Route>
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
