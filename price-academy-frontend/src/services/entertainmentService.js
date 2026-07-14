@@ -42,6 +42,17 @@ export const getEntertainmentsPage = async ({ page, size, programId, token, sign
   return body?.data
 }
 
+export const getMainPageEntertainments = async ({ page, size, signal }) => {
+  const query = new URLSearchParams({ page: String(page), size: String(size) })
+  const body = await request(
+    `${API_BASE_URL}/api/entertainments/main-page?${query}`,
+    { signal },
+    'Əyləncə videolarını yükləmək mümkün olmadı.',
+  )
+
+  return body?.data
+}
+
 export const createEntertainment = async (data, token) =>
   request(
     `${API_BASE_URL}/api/entertainments`,

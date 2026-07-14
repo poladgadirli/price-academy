@@ -15,7 +15,7 @@ public interface EntertainmentRepository extends JpaRepository<Entertainment, Lo
 
     Page<Entertainment> findByProgramId(Long programId, Pageable pageable);
 
-    List<Entertainment> findByShowOnMainPageTrueOrderByDisplayOrderAsc();
+    Page<Entertainment> findByShowOnMainPageTrue(Pageable pageable);
 
     List<Entertainment> findAllByOrderByDisplayOrderAsc();
 
