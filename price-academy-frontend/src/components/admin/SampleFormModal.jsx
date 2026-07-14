@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
 
-const SampleFormModal = ({ mode, sample, onClose }) => {
+const SampleFormModal = ({ mode, sample, onClose, createTitle = 'Yeni dərs nümunəsi', editTitle = 'Dərs nümunəsini redaktə et' }) => {
   const isEdit = mode === 'edit'
 
   useEffect(() => {
@@ -34,7 +34,7 @@ const SampleFormModal = ({ mode, sample, onClose }) => {
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h2 id="sample-form-title" className="text-xl font-semibold text-[#095F6D] sm:text-2xl">
-              {isEdit ? 'Dərs nümunəsini redaktə et' : 'Yeni dərs nümunəsi'}
+              {isEdit ? editTitle : createTitle}
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-500">
               Bu formun yadda saxlanılması növbəti mərhələdə hazırlanacaq.

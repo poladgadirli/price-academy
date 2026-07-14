@@ -1,0 +1,21 @@
+import AdminVideoManagementPage from '../../components/admin/AdminVideoManagementPage'
+import { getLessonVideosPage } from '../../services/lessonVideoService'
+
+const AdminLessonVideosPage = () => (
+  <AdminVideoManagementPage
+    title="Dərs izah videoları"
+    description="Saytda göstərilən dərs izah videolarına baxın və idarəetmə əməliyyatlarını seçin."
+    filterId="lesson-video-program-filter"
+    fetchPage={getLessonVideosPage}
+    loadingMessage="Dərs izah videoları yüklənir..."
+    emptyMessage="Dərs izah videosu tapılmadı."
+    filteredEmptyMessage="Bu xidmət üzrə dərs izah videosu tapılmadı"
+    countLabel="dərs izah videosu"
+    createModalTitle="Yeni dərs izah videosu"
+    editModalTitle="Dərs izah videosunu redaktə et"
+    deleteQuestion="Bu dərs izah videosunu silmək istədiyinizə əminsiniz?"
+    showMetadata
+  />
+)
+
+export default AdminLessonVideosPage

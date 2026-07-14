@@ -6,6 +6,8 @@ import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanation
 import com.priceacademy.backend.program.Program;
 import com.priceacademy.backend.program.ProgramRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,18 +21,16 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
     private final LessonExplanationMapper lessonExplanationMapper;
 
     @Override
-    public List<LessonExplanationResponse> getAll(Long programId) {
-        List<LessonExplanation> lessonExplanations;
+    public Page<LessonExplanationResponse> getAll(Long programId, Pageable pageable) {
+        Page<LessonExplanation> lessonExplanations;
 
         if (programId != null) {
-            lessonExplanations = lessonExplanationRepository.findByProgramIdOrderByDisplayOrderAsc(programId);
+            lessonExplanations = lessonExplanationRepository.findByProgramId(programId, pageable);
         } else {
-            lessonExplanations = lessonExplanationRepository.findAllByOrderByDisplayOrderAsc();
+            lessonExplanations = lessonExplanationRepository.findAll(pageable);
         }
 
-        return lessonExplanations.stream()
-                .map(lessonExplanationMapper::toResponse)
-                .toList();
+        return lessonExplanations.map(lessonExplanationMapper::toResponse);
     }
 
     @Override
