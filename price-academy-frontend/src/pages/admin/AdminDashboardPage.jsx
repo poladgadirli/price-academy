@@ -1,51 +1,50 @@
-import { LogOut, ShieldCheck } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import useAuth from '../../context/useAuth'
+import { BookOpen, CircleHelp, Gamepad2, Users, Video } from 'lucide-react'
+import AdminMenuCard from '../../components/admin/AdminMenuCard'
 
-const AdminDashboardPage = () => {
-  const { logout } = useAuth()
-  const navigate = useNavigate()
+const menuItems = [
+  {
+    to: '/admin/samples',
+    icon: BookOpen,
+    title: 'Dərs nümunələri',
+    description: 'Dərs nümunələri bölməsinə keçin.',
+  },
+  {
+    to: '/admin/lesson-videos',
+    icon: Video,
+    title: 'Dərs izah videoları',
+    description: 'Dərs izah videoları bölməsinə keçin.',
+  },
+  {
+    to: '/admin/teachers',
+    icon: Users,
+    title: 'Müəllimlər',
+    description: 'Müəllimlər bölməsinə keçin.',
+  },
+  {
+    to: '/admin/entertainments',
+    icon: Gamepad2,
+    title: 'Əyləncə',
+    description: 'Əyləncə materialları bölməsinə keçin.',
+  },
+  {
+    to: '/admin/quizzes',
+    icon: CircleHelp,
+    title: 'Quizlər',
+    description: 'Quizlər bölməsinə keçin.',
+  },
+]
 
-  const handleLogout = () => {
-    logout()
-    navigate('/admin/login', { replace: true })
-  }
+const AdminDashboardPage = () => (
+  <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mb-8">
+      <h1 className="text-2xl font-semibold text-[#095F6D] sm:text-3xl">İdarəetmə paneli</h1>
+      <p className="mt-2 text-sm leading-6 text-slate-500">İdarə etmək istədiyiniz bölməni seçin.</p>
+    </div>
 
-  return (
-    <main className="min-h-screen bg-[#F8FAFC]">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="Price Academy" className="h-10 w-10" />
-            <div>
-              <p className="text-sm text-slate-500">Price Academy</p>
-              <h1 className="font-semibold text-[#095F6D]">Admin paneli</h1>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-[#095F6D] transition hover:border-[#095F6D]/30 hover:bg-[#EEF4FE] sm:px-4"
-          >
-            <LogOut size={18} />
-            <span className="hidden sm:inline">Çıxış et</span>
-          </button>
-        </div>
-      </div>
-
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#863BFF]/10 text-[#863BFF]">
-            <ShieldCheck size={25} />
-          </div>
-          <h2 className="text-2xl font-semibold text-[#095F6D]">Admin panelinə xoş gəlmisiniz</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-            Bu səhifə yalnız səlahiyyətli administratorlar üçün açıqdır.
-          </p>
-        </div>
-      </section>
-    </main>
-  )
-}
+    <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      {menuItems.map((item) => <AdminMenuCard key={item.to} {...item} />)}
+    </section>
+  </main>
+)
 
 export default AdminDashboardPage
