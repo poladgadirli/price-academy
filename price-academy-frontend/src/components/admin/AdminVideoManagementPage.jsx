@@ -31,6 +31,10 @@ const AdminVideoManagementPage = ({
   updateItem,
   updateSuccessMessage,
   updateFallbackMessage,
+  urlField = 'youtubeUrl',
+  deleteItem,
+  deleteSuccessMessage,
+  deleteFallbackMessage,
 }) => {
   const navigate = useNavigate()
   const { token } = useAuth()
@@ -134,6 +138,17 @@ const AdminVideoManagementPage = ({
     setRefreshKey((current) => current + 1)
   }
 
+  const handleDelete = async () => {
+    await deleteItem(itemToDelete.id, token)
+    setSuccessMessage(deleteSuccessMessage)
+
+    if (pageData.content.length === 1 && requestedPage > 0) {
+      setRequestedPage((current) => current - 1)
+    } else {
+      setRefreshKey((current) => current + 1)
+    }
+  }
+
   const firstVisibleItem = pageData.number * pageData.size + 1
   const lastVisibleItem = Math.min(firstVisibleItem + pageData.content.length - 1, pageData.totalElements)
 
@@ -187,7 +202,7 @@ const AdminVideoManagementPage = ({
           <VideoGrid>
             {pageData.content.map((item) => (
               <article key={item.id} className="w-full max-w-[302px] rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/80">
-                <VideoCard video={{ ...item, subtitle: item.programName }} onPlay={(video, videoId) => setActiveVideo({ video, videoId })} showSubtitle className="max-w-none gap-[18px]" thumbnailClassName="h-auto aspect-[4/3]" />
+                <VideoCard video={{ ...item, youtubeUrl: item[urlField], subtitle: item.programName }} onPlay={(video, videoId) => setActiveVideo({ video, videoId })} showSubtitle className="max-w-none gap-[18px]" thumbnailClassName="h-auto aspect-[4/3]" />
                 {showMetadata && (
                   <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
                     <span className="rounded-lg bg-slate-100 px-2.5 py-1">Sıra: {item.displayOrder}</span>
@@ -200,7 +215,7 @@ const AdminVideoManagementPage = ({
                   <button type="button" onClick={() => { setSuccessMessage(''); setFormModal({ mode: 'edit', item }) }} title="Redaktə et" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-600 hover:text-white">
                     <Pencil size={17} /> Redaktə et
                   </button>
-                  <button type="button" onClick={() => setItemToDelete(item)} title="Sil" className="flex items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-600 hover:text-white">
+                  <button type="button" onClick={() => { setSuccessMessage(''); setItemToDelete(item) }} title="Sil" className="flex items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-600 hover:text-white">
                     <Trash2 size={17} /> Sil
                   </button>
                 </div>
@@ -227,9 +242,18 @@ const AdminVideoManagementPage = ({
               : undefined}
           enableFullEdit={enableFullEdit}
           submitFallbackMessage={formModal.mode === 'edit' ? updateFallbackMessage : undefined}
+          urlField={urlField}
         />
       )}
-      {itemToDelete && <DeleteSampleConfirmationModal sample={itemToDelete} onClose={closeDelete} question={deleteQuestion} />}
+      {itemToDelete && (
+        <DeleteSampleConfirmationModal
+          sample={itemToDelete}
+          onClose={closeDelete}
+          question={deleteQuestion}
+          onConfirm={deleteItem ? handleDelete : undefined}
+          fallbackMessage={deleteFallbackMessage}
+        />
+      )}
     </main>
   )
 }

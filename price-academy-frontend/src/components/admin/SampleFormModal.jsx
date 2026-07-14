@@ -14,6 +14,7 @@ const SampleFormModal = ({
   onSubmit,
   enableFullEdit = false,
   submitFallbackMessage = 'Əməliyyatı tamamlamaq mümkün olmadı.',
+  urlField = 'youtubeUrl',
 }) => {
   const isEdit = mode === 'edit'
   const isFunctionalCreate = mode === 'create' && Boolean(onSubmit)
@@ -22,7 +23,7 @@ const SampleFormModal = ({
   const isFullEdit = isEdit && enableFullEdit
   const showFullFields = isFunctionalCreate || isFullEdit
   const [title, setTitle] = useState(sample?.title ?? '')
-  const [youtubeUrl, setYoutubeUrl] = useState(sample?.youtubeUrl ?? '')
+  const [youtubeUrl, setYoutubeUrl] = useState(sample?.[urlField] ?? '')
   const [programId, setProgramId] = useState(sample?.programId ? String(sample.programId) : '')
   const [displayOrder, setDisplayOrder] = useState(sample?.displayOrder ? String(sample.displayOrder) : '1')
   const [showOnMainPage, setShowOnMainPage] = useState(sample?.showOnMainPage ?? false)
@@ -73,7 +74,7 @@ const SampleFormModal = ({
     try {
       await onSubmit({
         title: trimmedTitle,
-        youtubeUrl: trimmedYoutubeUrl,
+        [urlField]: trimmedYoutubeUrl,
         programId: Number(programId),
         displayOrder: numericDisplayOrder,
         showOnMainPage,
