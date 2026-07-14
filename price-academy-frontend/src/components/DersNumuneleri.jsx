@@ -1,14 +1,40 @@
-import { useCallback, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import lessonSamples from '../data/lessonSamples';
-import VideoCard from './VideoCard';
-import VideoGrid from './VideoGrid';
-import VideoModal from './VideoModal';
+import SampleCard from './samples/SampleCard';
+import SampleGrid from './samples/SampleGrid';
+import SampleVideoModal from './samples/SampleVideoModal';
+import { getMainPageLessonSamples } from '../services/lessonSampleService';
 
 const DersNumuneleri = () => {
   const [activeVideo, setActiveVideo] = useState(null);
+  const [samples, setSamples] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
   const closeModal = useCallback(() => setActiveVideo(null), []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadSamples = async () => {
+      setIsLoading(true);
+      setError('');
+
+      try {
+        setSamples(await getMainPageLessonSamples({ signal: controller.signal }));
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') {
+          setError(requestError.message);
+          setSamples([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    };
+
+    loadSamples();
+    return () => controller.abort();
+  }, []);
 
   const openModal = (video, videoId) => {
     setActiveVideo({ video, videoId });
@@ -20,7 +46,7 @@ const DersNumuneleri = () => {
         <div className="mb-[40px] flex items-center justify-between gap-4 md:mb-[56px]">
           <h2 className="text-[24px] font-semibold text-[#095F6D] md:text-[32px]">Dərs nümunələri</h2>
           <Link
-            to="/lesson-samples"
+            to="/samples"
             className="flex flex-shrink-0 items-center gap-1 text-[14px] font-medium text-[#095F6D] transition-opacity hover:opacity-80 sm:text-[16px]"
           >
             Daha çox
@@ -28,24 +54,25 @@ const DersNumuneleri = () => {
           </Link>
         </div>
 
-        <VideoGrid>
-          {lessonSamples.slice(0, 4).map((lesson) => (
-            <VideoCard
-              key={lesson.id}
-              video={lesson}
-              onPlay={openModal}
-              showSubtitle
-            />
-          ))}
-        </VideoGrid>
+        {isLoading ? (
+          <div className="flex min-h-[260px] items-center justify-center gap-3 rounded-[16px] border border-[#095F6D]/10 bg-white/55 text-[14px] text-[#5E929D]">
+            <LoaderCircle size={24} className="animate-spin text-[#095F6D]" />
+            Dərs nümunələri yüklənir...
+          </div>
+        ) : error ? (
+          <div role="alert" className="rounded-[16px] border border-red-200 bg-red-50 px-5 py-6 text-center text-[14px] text-red-700">{error}</div>
+        ) : samples.length === 0 ? (
+          <div className="rounded-[16px] border border-dashed border-[#095F6D]/20 bg-white/45 px-5 py-12 text-center text-[14px] text-[#5E929D]">Dərs nümunəsi tapılmadı.</div>
+        ) : (
+          <SampleGrid>
+            {samples.map((sample) => (
+              <SampleCard key={sample.id} sample={sample} onPlay={openModal} />
+            ))}
+          </SampleGrid>
+        )}
       </div>
 
-      <VideoModal
-        video={activeVideo?.video}
-        videoId={activeVideo?.videoId}
-        onClose={closeModal}
-        maxWidthClassName="max-w-[700px]"
-      />
+      <SampleVideoModal activeVideo={activeVideo} onClose={closeModal} maxWidthClassName="max-w-[700px]" />
     </section>
   );
 };

@@ -36,7 +36,7 @@ public class LessonSampleServiceImpl implements LessonSampleService {
 
     @Override
     public List<LessonSampleResponse> getMainPageSamples() {
-        return lessonSampleRepository.findByShowOnMainPageTrueOrderByDisplayOrderAsc()
+        return lessonSampleRepository.findTop4ByShowOnMainPageTrueOrderByDisplayOrderAsc()
                 .stream()
                 .map(lessonSampleMapper::toResponse)
                 .toList();

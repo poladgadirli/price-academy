@@ -93,6 +93,7 @@ function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/lesson-samples" element={<LessonSamplesPage />} />
+          <Route path="/samples" element={<LessonSamplesPage />} />
           <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
           <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
           <Route path="/entertainment" element={<EntertainmentPage />} />
