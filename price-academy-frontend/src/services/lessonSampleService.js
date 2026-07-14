@@ -1,10 +1,15 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ?? ''
 
-export const getMainPageLessonSamples = async ({ signal } = {}) => {
+export const getMainPageLessonSamples = async ({ page = 0, size = 4, signal } = {}) => {
+  const query = new URLSearchParams({
+    page: String(page),
+    size: String(size),
+    showOnMainPage: 'true',
+  })
   let response
 
   try {
-    response = await fetch(`${API_BASE_URL}/api/lesson-samples/main-page`, { signal })
+    response = await fetch(`${API_BASE_URL}/api/lesson-samples/main-page?${query}`, { signal })
   } catch (error) {
     if (error.name === 'AbortError') throw error
     throw new Error('Dərs nümunələrini yükləmək mümkün olmadı.', { cause: error })
@@ -16,7 +21,7 @@ export const getMainPageLessonSamples = async ({ signal } = {}) => {
     throw new Error(body?.message || 'Dərs nümunələrini yükləmək mümkün olmadı.')
   }
 
-  return body?.data ?? []
+  return body?.data
 }
 
 export const getLessonSamplesPage = async ({ page, size, programId, token, signal }) => {

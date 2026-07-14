@@ -1,6 +1,6 @@
 import VideoCard from '../VideoCard'
 
-const SampleCard = ({ sample, onPlay, className = '', thumbnailClassName = '' }) => (
+const SampleCard = ({ sample, onPlay, showSubtitle = true, className = '', thumbnailClassName = '' }) => (
   <VideoCard
     video={{
       ...sample,
@@ -9,7 +9,7 @@ const SampleCard = ({ sample, onPlay, className = '', thumbnailClassName = '' })
         : 'Video nümunə',
     }}
     onPlay={onPlay}
-    showSubtitle
+    showSubtitle={showSubtitle}
     className={className}
     thumbnailClassName={thumbnailClassName}
   />

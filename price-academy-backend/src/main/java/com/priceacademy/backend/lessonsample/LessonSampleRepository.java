@@ -15,7 +15,7 @@ public interface LessonSampleRepository extends JpaRepository<LessonSample, Long
 
     Page<LessonSample> findByProgramId(Long programId, Pageable pageable);
 
-    List<LessonSample> findTop4ByShowOnMainPageTrueOrderByDisplayOrderAsc();
+    Page<LessonSample> findByShowOnMainPage(Boolean showOnMainPage, Pageable pageable);
 
     List<LessonSample> findAllByOrderByDisplayOrderAsc();
 
