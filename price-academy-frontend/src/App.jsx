@@ -16,10 +16,8 @@ import Footer from './components/Footer'
 import LessonSamplesPage from './pages/LessonSamplesPage'
 import LessonExplanationsPage from './pages/LessonExplanationsPage'
 import EntertainmentPage from './pages/EntertainmentPage'
-import {
-  LessonSchedulePage,
-  QuizzesPage,
-} from './pages/PlaceholderPages'
+import QuizzesPage from './pages/QuizzesPage'
+import { LessonSchedulePage } from './pages/PlaceholderPages'
 
 const HomePage = () => {
   const location = useLocation()
