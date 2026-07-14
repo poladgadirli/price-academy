@@ -1,6 +1,15 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { whatsappUrl } from "../constants/whatsapp";
+import { WHATSAPP_NUMBER, whatsappUrl } from "../constants/whatsapp";
 import useScrollToSection from "../hooks/useScrollToSection";
+
+const REGISTRATION_MESSAGE =
+  "Salam, dərslərə qeydiyyatdan keçmək istəyirəm.";
+
+const registrationWhatsappUrl =
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    REGISTRATION_MESSAGE,
+  )}`;
 
 const exploreLinks = [
   { label: "Ana səhifə", type: "home" },
@@ -93,59 +102,64 @@ const Footer = () => {
         {/* 4. Əlaqə */}
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Əlaqə</h4>
-          <ul className="flex flex-col gap-1">
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Instagram</li>
-            <li className="mb-2">
-              <a
-                href="https://www.instagram.com/price.academy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={footerLinkClass}
-              >
+          <div className="footer-contact-list flex flex-col gap-[22px]">
+            <a
+              href="https://www.instagram.com/price.academy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                Instagram
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
                 @price.academy
-              </a>
-            </li>
-            
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">WhatsApp</li>
-            <li className="mb-2">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={footerLinkClass}
-              >
+              </span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                WhatsApp
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
                 051 959 77 21
-              </a>
-            </li>
-            
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">E-poçt</li>
-            <li>
-              <a href="mailto:info@priceacademy.az" className={footerLinkClass}>
+              </span>
+            </a>
+
+            <a
+              href="mailto:info@priceacademy.az"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                E-poçt
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
                 info@priceacademy.az
-              </a>
-            </li>
-          </ul>
+              </span>
+            </a>
+          </div>
         </div>
 
         {/* 5. Qeydiyyat */}
-        <div className="w-full xl:w-[327px] flex flex-col gap-4">
-          <h4 className="font-medium text-[16px] text-[#255460]">Qeydiyyat</h4>
+        <div className="footer-registration w-full xl:w-[327px] flex flex-col gap-4">
+          <h3 className="font-medium text-[16px] text-[#255460]">Vaxt itirməyin</h3>
           <p className="text-[#3E7D89] text-[14px] leading-[22px]">
-            Yeni kampaniyalar, endirimlər və qəhvə xəbərlərindən ilk siz xəbərdar olun.
+            Dərslərimizə qoşulmaq və sizə uyğun proqramı seçmək üçün bizimlə əlaqə saxlayın.
           </p>
-          <div className="flex flex-col gap-3 mt-1">
-            <input 
-              type="email" 
-              placeholder="E-poçt ünvanınızı daxil edin" 
-              className="w-full h-[48px] px-4 rounded-[8px] border border-gray-300 focus:outline-none focus:border-[#095F6D] text-[14px] text-[#255460] bg-transparent"
-            />
-            <button className="w-full h-[48px] bg-[#095F6D] hover:bg-[#074b56] transition-colors text-white rounded-[8px] flex items-center justify-center gap-2 font-medium text-[16px]">
-              Qeydiyyat
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 13L13 1M13 1H4M13 1V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
+          <a
+            href={registrationWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-registration-button mt-1 flex h-[48px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#095F6D] px-4 text-[16px] font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-[#074b56] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+          >
+            <span>Qeydiyyatdan keç</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
 
       </div>
