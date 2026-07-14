@@ -1,5 +1,5 @@
 import AdminVideoManagementPage from '../../components/admin/AdminVideoManagementPage'
-import { getLessonVideosPage } from '../../services/lessonVideoService'
+import { createLessonVideo, getLessonVideosPage } from '../../services/lessonVideoService'
 
 const AdminLessonVideosPage = () => (
   <AdminVideoManagementPage
@@ -15,6 +15,8 @@ const AdminLessonVideosPage = () => (
     editModalTitle="Dərs izah videosunu redaktə et"
     deleteQuestion="Bu dərs izah videosunu silmək istədiyinizə əminsiniz?"
     showMetadata
+    createItem={createLessonVideo}
+    createSuccessMessage="Dərs izah videosu uğurla əlavə edildi"
   />
 )
 

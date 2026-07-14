@@ -21,3 +21,28 @@ export const getLessonVideosPage = async ({ page, size, programId, token, signal
 
   return body?.data
 }
+
+export const createLessonVideo = async (data, token) => {
+  let response
+
+  try {
+    response = await fetch(`${API_BASE_URL}/api/lesson-explanations`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    })
+  } catch (error) {
+    throw new Error('Serverlə əlaqə yaratmaq mümkün olmadı.', { cause: error })
+  }
+
+  const body = await response.json().catch(() => null)
+
+  if (!response.ok || body?.success === false) {
+    throw new Error(body?.message || 'Dərs izah videosunu əlavə etmək mümkün olmadı.')
+  }
+
+  return body
+}

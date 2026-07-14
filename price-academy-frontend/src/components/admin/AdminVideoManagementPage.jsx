@@ -25,6 +25,8 @@ const AdminVideoManagementPage = ({
   editModalTitle,
   deleteQuestion,
   showMetadata = false,
+  createItem,
+  createSuccessMessage,
 }) => {
   const navigate = useNavigate()
   const { token } = useAuth()
@@ -45,6 +47,8 @@ const AdminVideoManagementPage = ({
   })
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
+  const [refreshKey, setRefreshKey] = useState(0)
   const closeVideo = useCallback(() => setActiveVideo(null), [])
   const closeForm = useCallback(() => setFormModal(null), [])
   const closeDelete = useCallback(() => setItemToDelete(null), [])
@@ -104,11 +108,20 @@ const AdminVideoManagementPage = ({
 
     loadItems()
     return () => controller.abort()
-  }, [fetchPage, requestedPage, selectedProgramId, token])
+  }, [fetchPage, refreshKey, requestedPage, selectedProgramId, token])
 
   const handleProgramChange = (event) => {
+    setSuccessMessage('')
     setSelectedProgramId(event.target.value)
     setRequestedPage(0)
+  }
+
+  const handleCreate = async (data) => {
+    await createItem(data, token)
+    setSelectedProgramId(String(data.programId))
+    setRequestedPage(0)
+    setSuccessMessage(createSuccessMessage)
+    setRefreshKey((current) => current + 1)
   }
 
   const firstVisibleItem = pageData.number * pageData.size + 1
@@ -126,11 +139,17 @@ const AdminVideoManagementPage = ({
           <h1 className="text-2xl font-semibold text-[#095F6D] sm:text-3xl">{title}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{description}</p>
         </div>
-        <button type="button" onClick={() => setFormModal({ mode: 'create', item: null })} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#863BFF] px-5 text-sm font-medium text-white shadow-lg shadow-[#863BFF]/20 transition hover:bg-[#7428E8]">
+        <button type="button" onClick={() => { setSuccessMessage(''); setFormModal({ mode: 'create', item: null }) }} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#863BFF] px-5 text-sm font-medium text-white shadow-lg shadow-[#863BFF]/20 transition hover:bg-[#7428E8]">
           <Plus size={19} />
           Əlavə et
         </button>
       </div>
+
+      {successMessage && (
+        <div role="status" className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-700">
+          {successMessage}
+        </div>
+      )}
 
       <div className="mb-8 w-full sm:max-w-sm">
         <label htmlFor={filterId} className="mb-2 block text-sm font-medium text-[#095F6D]">Xidmət üzrə filter</label>
@@ -183,7 +202,17 @@ const AdminVideoManagementPage = ({
       )}
 
       <VideoModal video={activeVideo?.video} videoId={activeVideo?.videoId} onClose={closeVideo} />
-      {formModal && <SampleFormModal mode={formModal.mode} sample={formModal.item} onClose={closeForm} createTitle={createModalTitle} editTitle={editModalTitle} />}
+      {formModal && (
+        <SampleFormModal
+          mode={formModal.mode}
+          sample={formModal.item}
+          onClose={closeForm}
+          createTitle={createModalTitle}
+          editTitle={editModalTitle}
+          programs={programs}
+          onSubmit={formModal.mode === 'create' && createItem ? handleCreate : undefined}
+        />
+      )}
       {itemToDelete && <DeleteSampleConfirmationModal sample={itemToDelete} onClose={closeDelete} question={deleteQuestion} />}
     </main>
   )
