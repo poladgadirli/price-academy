@@ -71,7 +71,7 @@ const CourseSchedule = () => {
                   src={WHATSAPP_ICON_SRC}
                   alt=""
                   aria-hidden="true"
-                  className="whatsapp-button__icon h-6 w-6 rounded-full object-cover"
+                  className="whatsapp-button__icon h-6 w-6 object-contain brightness-0 invert"
                 />
                 WhatsApp ilə əlaqə
               </a>

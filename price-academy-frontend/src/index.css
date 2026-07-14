@@ -10,6 +10,10 @@ body {
   font-family: 'Poppins', sans-serif; /* Default fontumuz */
 }
 
+#contact-location {
+  scroll-margin-top: 90px;
+}
+
 .video-gallery-page__card {
   max-width: none;
 }

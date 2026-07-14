@@ -8,7 +8,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 
 const LocationSection = () => {
   return (
-    <section className=" bg-white">
+    <section id="contact-location" className="bg-white">
     <section className="w-full max-w-[1440px] mx-auto py-16 px-8 md:px-16 font-['Poppins',_sans-serif]">
       
       {/* Əsas Container */}
