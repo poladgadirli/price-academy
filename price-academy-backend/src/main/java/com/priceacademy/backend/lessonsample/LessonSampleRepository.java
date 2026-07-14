@@ -33,10 +33,12 @@ public interface LessonSampleRepository extends JpaRepository<LessonSample, Long
             SET sample.displayOrder = sample.displayOrder + 1
             WHERE sample.displayOrder >= :newOrder
               AND sample.displayOrder < :oldOrder
+              AND sample.id <> :excludedId
             """)
     void incrementDisplayOrdersBetween(
             @Param("newOrder") Integer newOrder,
-            @Param("oldOrder") Integer oldOrder
+            @Param("oldOrder") Integer oldOrder,
+            @Param("excludedId") Long excludedId
     );
 
     @Modifying
@@ -45,9 +47,11 @@ public interface LessonSampleRepository extends JpaRepository<LessonSample, Long
             SET sample.displayOrder = sample.displayOrder - 1
             WHERE sample.displayOrder > :oldOrder
               AND sample.displayOrder <= :newOrder
+              AND sample.id <> :excludedId
             """)
     void decrementDisplayOrdersBetween(
             @Param("oldOrder") Integer oldOrder,
-            @Param("newOrder") Integer newOrder
+            @Param("newOrder") Integer newOrder,
+            @Param("excludedId") Long excludedId
     );
 }

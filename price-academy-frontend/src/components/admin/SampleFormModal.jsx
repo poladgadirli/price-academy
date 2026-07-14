@@ -12,9 +12,15 @@ const SampleFormModal = ({
   editTitle = 'Dərs nümunəsini redaktə et',
   programs = [],
   onSubmit,
+  enableFullEdit = false,
+  submitFallbackMessage = 'Əməliyyatı tamamlamaq mümkün olmadı.',
 }) => {
   const isEdit = mode === 'edit'
   const isFunctionalCreate = mode === 'create' && Boolean(onSubmit)
+  const isFunctionalEdit = mode === 'edit' && Boolean(onSubmit)
+  const isFunctionalForm = isFunctionalCreate || isFunctionalEdit
+  const isFullEdit = isEdit && enableFullEdit
+  const showFullFields = isFunctionalCreate || isFullEdit
   const [title, setTitle] = useState(sample?.title ?? '')
   const [youtubeUrl, setYoutubeUrl] = useState(sample?.youtubeUrl ?? '')
   const [programId, setProgramId] = useState(sample?.programId ? String(sample.programId) : '')
@@ -41,7 +47,7 @@ const SampleFormModal = ({
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (!isFunctionalCreate || isSubmitting) return
+    if (!isFunctionalForm || isSubmitting) return
 
     const nextErrors = {}
     const trimmedTitle = title.trim()
@@ -74,7 +80,7 @@ const SampleFormModal = ({
       })
       onClose()
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Əlavə etmə zamanı xəta baş verdi.')
+      setSubmitError(error instanceof Error ? error.message : submitFallbackMessage)
     } finally {
       setIsSubmitting(false)
     }
@@ -88,7 +94,7 @@ const SampleFormModal = ({
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h2 id="sample-form-title" className="text-xl font-semibold text-[#095F6D] sm:text-2xl">{isEdit ? editTitle : createTitle}</h2>
-            {!isFunctionalCreate && <p className="mt-2 text-sm leading-6 text-slate-500">Bu formun yadda saxlanılması növbəti mərhələdə hazırlanacaq.</p>}
+            {!isFunctionalForm && <p className="mt-2 text-sm leading-6 text-slate-500">Bu formun yadda saxlanılması növbəti mərhələdə hazırlanacaq.</p>}
           </div>
           <button type="button" onClick={onClose} disabled={isSubmitting} aria-label="Pəncərəni bağla" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-[#EEF4FE] hover:text-[#095F6D] disabled:opacity-50">
             <X size={21} />
@@ -108,7 +114,7 @@ const SampleFormModal = ({
               {fieldError('youtubeUrl')}
             </div>
 
-            {isFunctionalCreate && (
+            {showFullFields && (
               <>
                 <div>
                   <label htmlFor="sample-program" className="mb-2 block text-sm font-medium text-[#095F6D]">Xidmət</label>
@@ -130,7 +136,7 @@ const SampleFormModal = ({
               </>
             )}
 
-            {isEdit && (sample?.programName || sample?.subtitle) && (
+            {isEdit && !isFullEdit && (sample?.programName || sample?.subtitle) && (
               <div>
                 <span className="mb-2 block text-sm font-medium text-[#095F6D]">Proqram</span>
                 <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{sample.programName || sample.subtitle}</div>
@@ -148,6 +154,19 @@ const SampleFormModal = ({
                   {isSubmitting ? <LoaderCircle size={18} className="animate-spin" /> : <Plus size={18} />}
                   {isSubmitting ? 'Əlavə edilir...' : 'Əlavə et'}
                 </button>
+              </>
+            ) : isFunctionalEdit ? (
+              <>
+                <button type="button" onClick={onClose} disabled={isSubmitting} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50">Ləğv et</button>
+                <button type="submit" disabled={isSubmitting} className="flex items-center justify-center gap-2 rounded-xl bg-[#095F6D] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#074D59] disabled:cursor-not-allowed disabled:opacity-70">
+                  {isSubmitting && <LoaderCircle size={18} className="animate-spin" />}
+                  {isSubmitting ? 'Yadda saxlanılır...' : 'Yadda saxla'}
+                </button>
+              </>
+            ) : isFullEdit ? (
+              <>
+                <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50">Ləğv et</button>
+                <button type="button" onClick={onClose} className="rounded-xl bg-[#095F6D] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#074D59]">Yadda saxla</button>
               </>
             ) : (
               <button type="button" onClick={onClose} className="rounded-xl bg-[#095F6D] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#074D59]">Bağla</button>

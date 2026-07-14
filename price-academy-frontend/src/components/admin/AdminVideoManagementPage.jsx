@@ -27,6 +27,10 @@ const AdminVideoManagementPage = ({
   showMetadata = false,
   createItem,
   createSuccessMessage,
+  enableFullEdit = false,
+  updateItem,
+  updateSuccessMessage,
+  updateFallbackMessage,
 }) => {
   const navigate = useNavigate()
   const { token } = useAuth()
@@ -124,6 +128,12 @@ const AdminVideoManagementPage = ({
     setRefreshKey((current) => current + 1)
   }
 
+  const handleUpdate = async (data) => {
+    await updateItem(formModal.item.id, data, token)
+    setSuccessMessage(updateSuccessMessage)
+    setRefreshKey((current) => current + 1)
+  }
+
   const firstVisibleItem = pageData.number * pageData.size + 1
   const lastVisibleItem = Math.min(firstVisibleItem + pageData.content.length - 1, pageData.totalElements)
 
@@ -187,7 +197,7 @@ const AdminVideoManagementPage = ({
                   </div>
                 )}
                 <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
-                  <button type="button" onClick={() => setFormModal({ mode: 'edit', item })} title="Redaktə et" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-600 hover:text-white">
+                  <button type="button" onClick={() => { setSuccessMessage(''); setFormModal({ mode: 'edit', item }) }} title="Redaktə et" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-600 hover:text-white">
                     <Pencil size={17} /> Redaktə et
                   </button>
                   <button type="button" onClick={() => setItemToDelete(item)} title="Sil" className="flex items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-600 hover:text-white">
@@ -210,7 +220,13 @@ const AdminVideoManagementPage = ({
           createTitle={createModalTitle}
           editTitle={editModalTitle}
           programs={programs}
-          onSubmit={formModal.mode === 'create' && createItem ? handleCreate : undefined}
+          onSubmit={formModal.mode === 'create' && createItem
+            ? handleCreate
+            : formModal.mode === 'edit' && updateItem
+              ? handleUpdate
+              : undefined}
+          enableFullEdit={enableFullEdit}
+          submitFallbackMessage={formModal.mode === 'edit' ? updateFallbackMessage : undefined}
         />
       )}
       {itemToDelete && <DeleteSampleConfirmationModal sample={itemToDelete} onClose={closeDelete} question={deleteQuestion} />}

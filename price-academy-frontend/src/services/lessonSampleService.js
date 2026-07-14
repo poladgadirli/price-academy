@@ -46,3 +46,42 @@ export const createLessonSample = async (data, token) => {
 
   return body
 }
+
+export const updateLessonSample = async (id, data, token) => {
+  const requestUrl = `${API_BASE_URL}/api/lesson-samples/${id}`
+  let response
+
+  try {
+    response = await fetch(requestUrl, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+    })
+  } catch (error) {
+    console.error('Lesson sample update request failed', {
+      requestUrl,
+      requestBody: data,
+      statusCode: null,
+      responseBody: null,
+      error,
+    })
+    throw new Error('Dərs nümunəsini redaktə etmək mümkün olmadı.', { cause: error })
+  }
+
+  const body = await response.json().catch(() => null)
+
+  if (!response.ok || body?.success === false) {
+    console.error('Lesson sample update request failed', {
+      requestUrl,
+      requestBody: data,
+      statusCode: response.status,
+      responseBody: body,
+    })
+    throw new Error(body?.message || 'Dərs nümunəsini redaktə etmək mümkün olmadı.')
+  }
+
+  return body
+}

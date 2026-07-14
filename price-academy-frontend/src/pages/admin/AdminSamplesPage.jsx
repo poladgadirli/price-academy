@@ -1,5 +1,5 @@
 import AdminVideoManagementPage from '../../components/admin/AdminVideoManagementPage'
-import { createLessonSample, getLessonSamplesPage } from '../../services/lessonSampleService'
+import { createLessonSample, getLessonSamplesPage, updateLessonSample } from '../../services/lessonSampleService'
 
 const AdminSamplesPage = () => (
   <AdminVideoManagementPage
@@ -16,6 +16,10 @@ const AdminSamplesPage = () => (
     deleteQuestion="Bu dərs nümunəsini silmək istədiyinizə əminsiniz?"
     createItem={createLessonSample}
     createSuccessMessage="Dərs nümunəsi uğurla əlavə edildi."
+    enableFullEdit
+    updateItem={updateLessonSample}
+    updateSuccessMessage="Dərs nümunəsi uğurla redaktə edildi."
+    updateFallbackMessage="Dərs nümunəsini redaktə etmək mümkün olmadı."
   />
 )
 
