@@ -29,7 +29,9 @@ public class TeacherMapper {
                 .id(teacher.getId())
                 .fullName(teacher.getFullName())
                 .title(teacher.getTitle())
+                .bio(teacher.getBio())
                 .imageUrl(teacher.getImageUrl())
+                .displayOrder(teacher.getDisplayOrder())
                 .build();
     }
 
@@ -40,6 +42,7 @@ public class TeacherMapper {
                 .title(teacher.getTitle())
                 .bio(teacher.getBio())
                 .imageUrl(teacher.getImageUrl())
+                .displayOrder(teacher.getDisplayOrder())
                 .build();
     }
 
