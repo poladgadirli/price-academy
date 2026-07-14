@@ -33,10 +33,12 @@ public interface LessonExplanationRepository extends JpaRepository<LessonExplana
             SET explanation.displayOrder = explanation.displayOrder + 1
             WHERE explanation.displayOrder >= :newOrder
               AND explanation.displayOrder < :oldOrder
+              AND explanation.id <> :excludedId
             """)
     void incrementDisplayOrdersBetween(
             @Param("newOrder") Integer newOrder,
-            @Param("oldOrder") Integer oldOrder
+            @Param("oldOrder") Integer oldOrder,
+            @Param("excludedId") Long excludedId
     );
 
     @Modifying
@@ -45,9 +47,11 @@ public interface LessonExplanationRepository extends JpaRepository<LessonExplana
             SET explanation.displayOrder = explanation.displayOrder - 1
             WHERE explanation.displayOrder > :oldOrder
               AND explanation.displayOrder <= :newOrder
+              AND explanation.id <> :excludedId
             """)
     void decrementDisplayOrdersBetween(
             @Param("oldOrder") Integer oldOrder,
-            @Param("newOrder") Integer newOrder
+            @Param("newOrder") Integer newOrder,
+            @Param("excludedId") Long excludedId
     );
 }

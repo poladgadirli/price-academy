@@ -56,7 +56,7 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
         Program program = programRepository.findById(request.getProgramId())
                 .orElseThrow(() -> new RuntimeException("Program not found"));
 
-        shiftDisplayOrders(null, request.getDisplayOrder());
+        shiftDisplayOrders(null, request.getDisplayOrder(), null);
 
         LessonExplanation lessonExplanation = lessonExplanationMapper.toEntity(request);
         lessonExplanation.setDisplayOrder(request.getDisplayOrder());
@@ -72,7 +72,11 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
                 .orElseThrow(() -> new RuntimeException("Lesson explanation not found"));
 
         if (request.getDisplayOrder() != null) {
-            shiftDisplayOrders(lessonExplanation.getDisplayOrder(), request.getDisplayOrder());
+            shiftDisplayOrders(
+                    lessonExplanation.getDisplayOrder(),
+                    request.getDisplayOrder(),
+                    lessonExplanation.getId()
+            );
         }
 
         lessonExplanationMapper.updateEntity(lessonExplanation, request);
@@ -87,13 +91,13 @@ public class LessonExplanationServiceImpl implements LessonExplanationService {
         lessonExplanationRepository.save(lessonExplanation);
     }
 
-    private void shiftDisplayOrders(Integer oldOrder, Integer newOrder) {
+    private void shiftDisplayOrders(Integer oldOrder, Integer newOrder, Long excludedId) {
         if (oldOrder == null) {
             lessonExplanationRepository.incrementDisplayOrdersFrom(newOrder);
         } else if (newOrder < oldOrder) {
-            lessonExplanationRepository.incrementDisplayOrdersBetween(newOrder, oldOrder);
+            lessonExplanationRepository.incrementDisplayOrdersBetween(newOrder, oldOrder, excludedId);
         } else if (newOrder > oldOrder) {
-            lessonExplanationRepository.decrementDisplayOrdersBetween(oldOrder, newOrder);
+            lessonExplanationRepository.decrementDisplayOrdersBetween(oldOrder, newOrder, excludedId);
         }
     }
 

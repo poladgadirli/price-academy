@@ -1,5 +1,5 @@
 import AdminVideoManagementPage from '../../components/admin/AdminVideoManagementPage'
-import { createLessonVideo, getLessonVideosPage } from '../../services/lessonVideoService'
+import { createLessonVideo, getLessonVideosPage, updateLessonVideo } from '../../services/lessonVideoService'
 
 const AdminLessonVideosPage = () => (
   <AdminVideoManagementPage
@@ -17,6 +17,10 @@ const AdminLessonVideosPage = () => (
     showMetadata
     createItem={createLessonVideo}
     createSuccessMessage="Dərs izah videosu uğurla əlavə edildi"
+    enableFullEdit
+    updateItem={updateLessonVideo}
+    updateSuccessMessage="Dərs izah videosu uğurla redaktə edildi."
+    updateFallbackMessage="Dərs izah videosunu redaktə etmək mümkün olmadı."
   />
 )
 
