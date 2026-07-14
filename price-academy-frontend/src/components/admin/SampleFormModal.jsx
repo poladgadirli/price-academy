@@ -66,10 +66,10 @@ const SampleFormModal = ({ mode, sample, onClose }) => {
               className="h-12 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 text-sm text-slate-800 outline-none focus:border-[#863BFF] focus:ring-4 focus:ring-[#863BFF]/10"
             />
           </div>
-          {isEdit && sample?.subtitle && (
+          {isEdit && (sample?.programName || sample?.subtitle) && (
             <div>
               <span className="mb-2 block text-sm font-medium text-[#095F6D]">Proqram</span>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{sample.subtitle}</div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{sample.programName || sample.subtitle}</div>
             </div>
           )}
         </div>

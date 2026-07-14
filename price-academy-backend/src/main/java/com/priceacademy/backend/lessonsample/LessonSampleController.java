@@ -6,6 +6,10 @@ import com.priceacademy.backend.lessonsample.dto.request.UpdateLessonSampleReque
 import com.priceacademy.backend.lessonsample.dto.response.LessonSampleResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,10 +25,11 @@ public class LessonSampleController {
     private final LessonSampleService lessonSampleService;
 
     @GetMapping
-    public ResponseEntity<BaseResponse<List<LessonSampleResponse>>> getAll(
-            @RequestParam(required = false) Long programId
+    public ResponseEntity<BaseResponse<Page<LessonSampleResponse>>> getAll(
+            @RequestParam(required = false) Long programId,
+            @PageableDefault(size = 16, sort = "displayOrder", direction = Sort.Direction.ASC) Pageable pageable
     ) {
-        return ResponseEntity.ok(BaseResponse.success(lessonSampleService.getAll(programId)));
+        return ResponseEntity.ok(BaseResponse.success(lessonSampleService.getAll(programId, pageable)));
     }
 
     @GetMapping("/main-page")

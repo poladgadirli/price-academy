@@ -1,21 +1,75 @@
-import { useCallback, useState } from 'react'
-import { ArrowLeft, Pencil, Plus, Trash2 } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+import { ArrowLeft, LoaderCircle, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import useAuth from '../../context/useAuth'
+import AdminPagination from '../../components/admin/AdminPagination'
 import DeleteSampleConfirmationModal from '../../components/admin/DeleteSampleConfirmationModal'
 import SampleFormModal from '../../components/admin/SampleFormModal'
 import VideoCard from '../../components/VideoCard'
 import VideoGrid from '../../components/VideoGrid'
 import VideoModal from '../../components/VideoModal'
-import lessonSamples from '../../data/lessonSamples'
+import { getLessonSamplesPage } from '../../services/lessonSampleService'
+
+const PAGE_SIZE = 16
 
 const AdminSamplesPage = () => {
   const navigate = useNavigate()
+  const { token } = useAuth()
   const [activeVideo, setActiveVideo] = useState(null)
   const [formModal, setFormModal] = useState(null)
   const [sampleToDelete, setSampleToDelete] = useState(null)
+  const [requestedPage, setRequestedPage] = useState(0)
+  const [pageData, setPageData] = useState({
+    content: [],
+    totalPages: 0,
+    totalElements: 0,
+    number: 0,
+    size: PAGE_SIZE,
+  })
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
   const closeVideo = useCallback(() => setActiveVideo(null), [])
   const closeForm = useCallback(() => setFormModal(null), [])
   const closeDelete = useCallback(() => setSampleToDelete(null), [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    const loadSamples = async () => {
+      setIsLoading(true)
+      setError('')
+
+      try {
+        const response = await getLessonSamplesPage({
+          page: requestedPage,
+          size: PAGE_SIZE,
+          token,
+          signal: controller.signal,
+        })
+
+        setPageData({
+          content: response?.content ?? [],
+          totalPages: response?.totalPages ?? 0,
+          totalElements: response?.totalElements ?? 0,
+          number: response?.number ?? requestedPage,
+          size: response?.size ?? PAGE_SIZE,
+        })
+      } catch (requestError) {
+        if (requestError.name !== 'AbortError') {
+          setError(requestError.message)
+          setPageData((current) => ({ ...current, content: [], totalPages: 0, totalElements: 0 }))
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false)
+      }
+    }
+
+    loadSamples()
+    return () => controller.abort()
+  }, [requestedPage, token])
+
+  const firstVisibleItem = pageData.number * pageData.size + 1
+  const lastVisibleItem = Math.min(firstVisibleItem + pageData.content.length - 1, pageData.totalElements)
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
@@ -43,40 +97,69 @@ const AdminSamplesPage = () => {
         </button>
       </div>
 
-      <VideoGrid>
-        {lessonSamples.map((sample) => (
-          <article key={sample.id} className="w-full max-w-[302px] rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/80">
-            <VideoCard
-              video={sample}
-              onPlay={(video, videoId) => setActiveVideo({ video, videoId })}
-              showSubtitle
-              className="max-w-none gap-[18px]"
-              thumbnailClassName="h-auto aspect-[4/3]"
-            />
+      {error && (
+        <div role="alert" className="mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+          {error}
+        </div>
+      )}
 
-            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
-              <button
-                type="button"
-                onClick={() => setFormModal({ mode: 'edit', sample })}
-                title="Redaktə et"
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
-              >
-                <Pencil size={17} />
-                Redaktə et
-              </button>
-              <button
-                type="button"
-                onClick={() => setSampleToDelete(sample)}
-                title="Sil"
-                className="flex items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-600 hover:text-white"
-              >
-                <Trash2 size={17} />
-                Sil
-              </button>
-            </div>
-          </article>
-        ))}
-      </VideoGrid>
+      {isLoading ? (
+        <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white text-slate-500">
+          <LoaderCircle size={28} className="animate-spin text-[#863BFF]" />
+          <p className="text-sm">Dərs nümunələri yüklənir...</p>
+        </div>
+      ) : pageData.content.length === 0 ? (
+        <div className="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 text-center text-sm text-slate-500">
+          Dərs nümunəsi tapılmadı.
+        </div>
+      ) : (
+        <>
+          <p className="mb-5 text-sm text-slate-500">
+            {firstVisibleItem}–{lastVisibleItem} / {pageData.totalElements} dərs nümunəsi
+          </p>
+
+          <VideoGrid>
+            {pageData.content.map((sample) => (
+              <article key={sample.id} className="w-full max-w-[302px] rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200/80">
+                <VideoCard
+                  video={{ ...sample, subtitle: sample.programName }}
+                  onPlay={(video, videoId) => setActiveVideo({ video, videoId })}
+                  showSubtitle
+                  className="max-w-none gap-[18px]"
+                  thumbnailClassName="h-auto aspect-[4/3]"
+                />
+
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setFormModal({ mode: 'edit', sample })}
+                    title="Redaktə et"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-600 hover:text-white"
+                  >
+                    <Pencil size={17} />
+                    Redaktə et
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSampleToDelete(sample)}
+                    title="Sil"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-600 hover:text-white"
+                  >
+                    <Trash2 size={17} />
+                    Sil
+                  </button>
+                </div>
+              </article>
+            ))}
+          </VideoGrid>
+
+          <AdminPagination
+            currentPage={pageData.number}
+            totalPages={pageData.totalPages}
+            onPageChange={setRequestedPage}
+          />
+        </>
+      )}
 
       <VideoModal video={activeVideo?.video} videoId={activeVideo?.videoId} onClose={closeVideo} />
 
