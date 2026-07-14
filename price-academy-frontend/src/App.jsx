@@ -95,6 +95,7 @@ function App() {
           <Route path="/lesson-samples" element={<LessonSamplesPage />} />
           <Route path="/samples" element={<LessonSamplesPage />} />
           <Route path="/lesson-explanations" element={<LessonExplanationsPage />} />
+          <Route path="/lesson-videos" element={<LessonExplanationsPage />} />
           <Route path="/lesson-schedule" element={<LessonSchedulePage />} />
           <Route path="/entertainment" element={<EntertainmentPage />} />
           <Route path="/quizzes" element={<QuizzesPage />} />

@@ -6,13 +6,11 @@ import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanation
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import java.util.List;
-
 public interface LessonExplanationService {
 
     Page<LessonExplanationResponse> getAll(Long programId, Pageable pageable);
 
-    List<LessonExplanationResponse> getMainPageExplanations();
+    Page<LessonExplanationResponse> getMainPageExplanations(Boolean showOnMainPage, Pageable pageable);
 
     LessonExplanationResponse getById(Long id);
 
