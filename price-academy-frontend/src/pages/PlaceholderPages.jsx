@@ -8,4 +8,3 @@ const PlaceholderPage = ({ title }) => (
 );
 
 export const LessonSchedulePage = () => <PlaceholderPage title="Dərs cədvəli" />;
-export const QuizzesPage = () => <PlaceholderPage title="Quizlər" />;

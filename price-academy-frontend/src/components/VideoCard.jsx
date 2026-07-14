@@ -13,6 +13,7 @@ const VideoCard = ({
   video,
   onPlay,
   showSubtitle = false,
+  showTitle = true,
   className = '',
   thumbnailClassName = '',
 }) => {
@@ -56,16 +57,18 @@ const VideoCard = ({
         </div>
       </div>
 
-      <div className="flex w-full flex-col gap-[4px]">
-        <h3 className="line-clamp-2 min-h-[48px] w-full text-left text-[16px] font-semibold leading-[24px] text-[#095F6D] md:text-[18px]">
-          {video.title}
-        </h3>
-        {showSubtitle && (
-          <p className="text-[12px] font-normal leading-[22px] text-[#5E929D] md:text-[14px]">
-            {video.subtitle || 'Video nümunə'}
-          </p>
-        )}
-      </div>
+      {showTitle && (
+        <div className="flex w-full flex-col gap-[4px]">
+          <h3 className="line-clamp-2 min-h-[48px] w-full text-left text-[16px] font-semibold leading-[24px] text-[#095F6D] md:text-[18px]">
+            {video.title}
+          </h3>
+          {showSubtitle && (
+            <p className="text-[12px] font-normal leading-[22px] text-[#5E929D] md:text-[14px]">
+              {video.subtitle || 'Video nümunə'}
+            </p>
+          )}
+        </div>
+      )}
     </button>
   );
 };

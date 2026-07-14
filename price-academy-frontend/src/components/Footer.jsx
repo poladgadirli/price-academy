@@ -1,6 +1,41 @@
-import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { WHATSAPP_NUMBER, whatsappUrl } from "../constants/whatsapp";
+import useScrollToSection from "../hooks/useScrollToSection";
+
+const REGISTRATION_MESSAGE =
+  "Salam, dərslərə qeydiyyatdan keçmək istəyirəm.";
+
+const registrationWhatsappUrl =
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    REGISTRATION_MESSAGE,
+  )}`;
+
+const exploreLinks = [
+  { label: "Ana səhifə", type: "home" },
+  { label: "Müəllimlər", sectionId: "teachers" },
+  { label: "Quizlər", sectionId: "quizzes" },
+];
+
+const serviceLinks = [
+  "Xarici dillər",
+  "IELTS",
+  "Duolingo",
+  "SAT",
+  "Abituriyent hazırlığı",
+];
+
+const footerLinkClass =
+  "inline-flex min-h-8 items-center text-[#3E7D89] text-[14px] leading-[22px] transition-colors hover:text-[#095F6D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]";
 
 const Footer = () => {
+  const scrollToSection = useScrollToSection();
+
+  const handleSectionClick = (event, sectionId) => {
+    event.preventDefault();
+    scrollToSection(sectionId);
+  };
+
   return (
     <footer className="w-full max-w-[1440px] mx-auto bg-[#F8F9FA] py-16 px-8 xl:px-16 font-['Poppins',_sans-serif]">
       {/* Əsas Flex Container - Böyük ekranlarda hər şeyi yan-yana düzür */}
@@ -26,9 +61,21 @@ const Footer = () => {
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Kəşf et</h4>
           <ul className="flex flex-col gap-3">
-            {["Ana səhifə", "Müəllimlər", "Heyət", "Quizlər"].map((item, idx) => (
-              <li key={idx} className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] transition-colors">
-                {item}
+            {exploreLinks.map((item) => (
+              <li key={item.label}>
+                {item.type === "home" ? (
+                  <Link to="/" state={{ scrollToTop: true }} className={footerLinkClass}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <Link
+                    to={{ pathname: "/", hash: `#${item.sectionId}` }}
+                    className={footerLinkClass}
+                    onClick={(event) => handleSectionClick(event, item.sectionId)}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -38,9 +85,15 @@ const Footer = () => {
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Xidmətlər</h4>
           <ul className="flex flex-col gap-3">
-            {["IELTS", "SAT", "Duolingo", "Online dərslər"].map((item, idx) => (
-              <li key={idx} className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] transition-colors">
-                {item}
+            {serviceLinks.map((item) => (
+              <li key={item}>
+                <Link
+                  to={{ pathname: "/", hash: "#services" }}
+                  className={footerLinkClass}
+                  onClick={(event) => handleSectionClick(event, "services")}
+                >
+                  {item}
+                </Link>
               </li>
             ))}
           </ul>
@@ -49,37 +102,64 @@ const Footer = () => {
         {/* 4. Əlaqə */}
         <div className="flex flex-col gap-4 shrink-0">
           <h4 className="font-medium text-[16px] text-[#255460]">Əlaqə</h4>
-          <ul className="flex flex-col gap-1">
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Instagram</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] mb-2">@price.academy</li>
-            
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Telefon</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D] mb-2">+994 50 123 45 67</li>
-            
-            <li className="text-[#3E7D89] text-[14px] leading-[22px]">Info</li>
-            <li className="text-[#3E7D89] text-[14px] leading-[22px] cursor-pointer hover:text-[#095F6D]">info@priceacademy.az</li>
-          </ul>
+          <div className="footer-contact-list flex flex-col gap-[22px]">
+            <a
+              href="https://www.instagram.com/price.academy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                Instagram
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
+                @price.academy
+              </span>
+            </a>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                WhatsApp
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
+                051 959 77 21
+              </span>
+            </a>
+
+            <a
+              href="mailto:info@priceacademy.az"
+              className="footer-contact-item group flex w-fit flex-col items-start gap-[6px] text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+            >
+              <span className="footer-contact-label text-[14px] font-semibold leading-[22px] text-[#095F6D] transition-colors group-hover:text-[#095F6D]">
+                E-poçt
+              </span>
+              <span className="footer-contact-value text-[14px] leading-[1.5] text-[#3E7D89] transition-colors group-hover:text-[#095F6D]">
+                info@priceacademy.az
+              </span>
+            </a>
+          </div>
         </div>
 
         {/* 5. Qeydiyyat */}
-        <div className="w-full xl:w-[327px] flex flex-col gap-4">
-          <h4 className="font-medium text-[16px] text-[#255460]">Qeydiyyat</h4>
+        <div className="footer-registration w-full xl:w-[327px] flex flex-col gap-4">
+          <h3 className="font-medium text-[16px] text-[#255460]">Vaxt itirməyin</h3>
           <p className="text-[#3E7D89] text-[14px] leading-[22px]">
-            Yeni kampaniyalar, endirimlər və qəhvə xəbərlərindən ilk siz xəbərdar olun.
+            Dərslərimizə qoşulmaq və sizə uyğun proqramı seçmək üçün bizimlə əlaqə saxlayın.
           </p>
-          <div className="flex flex-col gap-3 mt-1">
-            <input 
-              type="email" 
-              placeholder="E-poçt ünvanınızı daxil edin" 
-              className="w-full h-[48px] px-4 rounded-[8px] border border-gray-300 focus:outline-none focus:border-[#095F6D] text-[14px] text-[#255460] bg-transparent"
-            />
-            <button className="w-full h-[48px] bg-[#095F6D] hover:bg-[#074b56] transition-colors text-white rounded-[8px] flex items-center justify-center gap-2 font-medium text-[16px]">
-              Qeydiyyat
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 13L13 1M13 1H4M13 1V10" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
+          <a
+            href={registrationWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-registration-button mt-1 flex h-[48px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#095F6D] px-4 text-[16px] font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-[#074b56] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#095F6D]"
+          >
+            <span>Qeydiyyatdan keç</span>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
 
       </div>
@@ -88,4 +168,3 @@ const Footer = () => {
 };
 
 export default Footer;
- 

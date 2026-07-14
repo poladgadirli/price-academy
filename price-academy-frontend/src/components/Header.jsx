@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Home, Menu, X } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import useScrollToSection from "../hooks/useScrollToSection";
 
 const navigationItems = [
     { label: "Ana səhifə", type: "home", to: "/" },
@@ -18,21 +19,7 @@ const Header = () => {
     const mobileMenuButtonRef = useRef(null);
     const menuRef = useRef(null);
     const location = useLocation();
-    const navigate = useNavigate();
-
-    const scrollToSection = (sectionId) => {
-        if (location.pathname !== "/") {
-            navigate("/", {
-                state: { scrollTo: sectionId },
-            });
-            return;
-        }
-
-        document.getElementById(sectionId)?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-        });
-    };
+    const scrollToSection = useScrollToSection();
 
     useEffect(() => {
         if (!isMenuOpen) return undefined;
@@ -81,7 +68,7 @@ const Header = () => {
                 ? { scrollToTop: true }
                 : undefined;
         const isActive = isNavigationItemActive(item);
-        const destination = item.type === "scroll" && item.sectionId === "teachers"
+        const destination = item.type === "scroll"
             ? { pathname: item.to, hash: `#${item.sectionId}` }
             : item.to;
 
@@ -90,7 +77,14 @@ const Header = () => {
                 key={item.label}
                 to={destination}
                 state={navigationState}
-                onClick={() => setIsMenuOpen(false)}
+                onClick={(event) => {
+                    setIsMenuOpen(false);
+
+                    if (item.type === "scroll") {
+                        event.preventDefault();
+                        scrollToSection(item.sectionId);
+                    }
+                }}
                 className={isMobile
                     ? `flex items-center gap-2 rounded-lg px-4 py-3 text-[16px] text-[#095F6D] transition-colors hover:bg-white/70 ${isActive ? "bg-white font-medium shadow-sm" : ""}`
                     : `flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 text-[11px] text-[#095F6D] transition-colors hover:bg-white/70 xl:px-2 xl:text-[13px] 2xl:text-[15px] ${isActive ? "bg-white font-medium" : ""}`
