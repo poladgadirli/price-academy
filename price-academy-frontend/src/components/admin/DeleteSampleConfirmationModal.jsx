@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { AlertTriangle, X } from 'lucide-react'
 
-const DeleteSampleConfirmationModal = ({ sample, onClose }) => {
+const DeleteSampleConfirmationModal = ({ sample, onClose, question = 'Bu dərs nümunəsini silmək istədiyinizə əminsiniz?' }) => {
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
@@ -28,7 +28,7 @@ const DeleteSampleConfirmationModal = ({ sample, onClose }) => {
         </div>
 
         <h2 id="delete-sample-title" className="mt-5 text-xl font-semibold text-[#095F6D]">
-          Bu dərs nümunəsini silmək istədiyinizə əminsiniz?
+          {question}
         </h2>
         <p className="mt-2 text-sm font-medium text-slate-600">{sample.title}</p>
 

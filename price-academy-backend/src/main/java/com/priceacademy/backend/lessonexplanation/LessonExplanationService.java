@@ -3,12 +3,14 @@ package com.priceacademy.backend.lessonexplanation;
 import com.priceacademy.backend.lessonexplanation.dto.request.CreateLessonExplanationRequest;
 import com.priceacademy.backend.lessonexplanation.dto.request.UpdateLessonExplanationRequest;
 import com.priceacademy.backend.lessonexplanation.dto.response.LessonExplanationResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface LessonExplanationService {
 
-    List<LessonExplanationResponse> getAll(Long programId);
+    Page<LessonExplanationResponse> getAll(Long programId, Pageable pageable);
 
     List<LessonExplanationResponse> getMainPageExplanations();
 

@@ -5,6 +5,7 @@ import com.priceacademy.backend.lessonsample.dto.request.UpdateLessonSampleReque
 import com.priceacademy.backend.lessonsample.dto.response.LessonSampleResponse;
 import com.priceacademy.backend.program.Program;
 import com.priceacademy.backend.program.ProgramRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -50,20 +51,29 @@ public class LessonSampleServiceImpl implements LessonSampleService {
     }
 
     @Override
+    @Transactional
     public void create(CreateLessonSampleRequest request) {
         Program program = programRepository.findById(request.getProgramId())
                 .orElseThrow(() -> new RuntimeException("Program not found"));
 
+        shiftDisplayOrders(null, request.getDisplayOrder(), null);
+
         LessonSample lessonSample = lessonSampleMapper.toEntity(request);
+        lessonSample.setDisplayOrder(request.getDisplayOrder());
         lessonSample.setProgram(program);
 
         lessonSampleRepository.save(lessonSample);
     }
 
     @Override
+    @Transactional
     public void update(Long id, UpdateLessonSampleRequest request) {
         LessonSample lessonSample = lessonSampleRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Lesson sample not found"));
+
+        if (request.getDisplayOrder() != null) {
+            shiftDisplayOrders(lessonSample.getDisplayOrder(), request.getDisplayOrder(), lessonSample.getId());
+        }
 
         lessonSampleMapper.updateEntity(lessonSample, request);
 
@@ -75,6 +85,16 @@ public class LessonSampleServiceImpl implements LessonSampleService {
         }
 
         lessonSampleRepository.save(lessonSample);
+    }
+
+    private void shiftDisplayOrders(Integer oldOrder, Integer newOrder, Long excludedId) {
+        if (oldOrder == null) {
+            lessonSampleRepository.incrementDisplayOrdersFrom(newOrder);
+        } else if (newOrder < oldOrder) {
+            lessonSampleRepository.incrementDisplayOrdersBetween(newOrder, oldOrder, excludedId);
+        } else if (newOrder > oldOrder) {
+            lessonSampleRepository.decrementDisplayOrdersBetween(oldOrder, newOrder, excludedId);
+        }
     }
 
     @Override
