@@ -1,10 +1,37 @@
 import { useEffect, useState } from 'react'
 import { FileImage, ImagePlus, LoaderCircle, Plus, Save, X } from 'lucide-react'
-import StudentImage from '../student-success/StudentImage'
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 const inputClassName = 'h-12 w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 text-sm text-slate-800 outline-none transition focus:border-[#863BFF] focus:ring-4 focus:ring-[#863BFF]/10 disabled:opacity-60'
+
+const ImageUploadField = ({ label, previewUrl, alt, objectFit, icon: Icon, onChange, disabled, error }) => (
+  <div className="mx-auto w-full max-w-[300px]">
+    <p className="mb-2 text-sm font-medium text-[#095F6D]">
+      {label} <span className="font-normal text-slate-400">(istəyə bağlı)</span>
+    </p>
+    <label className="group relative block h-[190px] w-full cursor-pointer overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 transition hover:border-[#863BFF]/45 hover:bg-[#863BFF]/[0.03]">
+      {previewUrl ? (
+        <>
+          <img src={previewUrl} alt={alt} className={`h-full w-full ${objectFit}`} />
+          <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-slate-950/65 px-3 py-2 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100">
+            <ImagePlus size={16} /> Şəkli dəyiş
+          </span>
+        </>
+      ) : (
+        <span className="flex h-full flex-col items-center justify-center px-5 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#863BFF]/10 text-[#863BFF]">
+            <Icon size={23} />
+          </span>
+          <span className="mt-3 text-sm font-medium text-[#095F6D]">Yükləmək üçün klik edin</span>
+          <span className="mt-1 text-xs text-slate-400">JPEG, PNG və ya WEBP · maksimum 5 MB</span>
+        </span>
+      )}
+      <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={onChange} disabled={disabled} className="sr-only" />
+    </label>
+    {error && <p className="mt-1.5 text-xs text-red-600">{error}</p>}
+  </div>
+)
 
 const StudentSuccessFormModal = ({ mode, result, onClose, onSubmit }) => {
   const isEdit = mode === 'edit'
@@ -114,9 +141,9 @@ const StudentSuccessFormModal = ({ mode, result, onClose, onSubmit }) => {
   const fieldError = (field) => errors[field] && <p className="mt-1.5 text-xs text-red-600">{errors[field]}</p>
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-4 backdrop-blur-sm sm:py-8" onClick={(event) => event.target === event.currentTarget && !isSubmitting && onClose()} role="presentation">
-      <section role="dialog" aria-modal="true" aria-labelledby="student-success-form-title" className="my-auto w-full max-w-4xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
-        <div className="mb-6 flex items-start justify-between gap-4">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-slate-950/55 p-4 backdrop-blur-sm" onClick={(event) => event.target === event.currentTarget && !isSubmitting && onClose()} role="presentation">
+      <section role="dialog" aria-modal="true" aria-labelledby="student-success-form-title" className="flex max-h-[calc(100vh-2rem)] w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-6 py-5 sm:px-8">
           <h2 id="student-success-form-title" className="text-xl font-semibold text-[#095F6D] sm:text-2xl">
             {isEdit ? 'Nəticəni redaktə et' : 'Yeni nəticə əlavə et'}
           </h2>
@@ -125,40 +152,31 @@ const StudentSuccessFormModal = ({ mode, result, onClose, onSubmit }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-            <div className="space-y-5">
-              <div>
-                <p className="mb-2 text-sm font-medium text-[#095F6D]">Şagirdin şəkli <span className="font-normal text-slate-400">(istəyə bağlı)</span></p>
-                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-[#EAF2F3]">
-                  <StudentImage src={studentPreview} alt="Şagird şəkli önizləməsi" className="h-full w-full" placeholderClassName="p-7" />
-                </div>
-                <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#095F6D]/20 bg-[#EEF4FE] px-3 py-2.5 text-sm font-medium text-[#095F6D] transition hover:border-[#095F6D]/40">
-                  <ImagePlus size={18} /> Şəkil seç
-                  <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={(event) => handleImageChange(event, 'studentImage')} disabled={isSubmitting} className="sr-only" />
-                </label>
-                {fieldError('studentImage')}
-              </div>
+        <form onSubmit={handleSubmit} noValidate className="overflow-y-auto px-6 py-5 sm:px-8 sm:py-6">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <ImageUploadField
+              label="Şagirdin şəkli"
+              previewUrl={studentPreview}
+              alt="Şagird şəkli önizləməsi"
+              objectFit="object-cover"
+              icon={ImagePlus}
+              onChange={(event) => handleImageChange(event, 'studentImage')}
+              disabled={isSubmitting}
+              error={errors.studentImage}
+            />
+            <ImageUploadField
+              label="Nailiyyət şəkli"
+              previewUrl={achievementPreview}
+              alt="Nailiyyət şəkli önizləməsi"
+              objectFit="object-contain"
+              icon={FileImage}
+              onChange={(event) => handleImageChange(event, 'achievementImage')}
+              disabled={isSubmitting}
+              error={errors.achievementImage}
+            />
+          </div>
 
-              <div>
-                <p className="mb-2 text-sm font-medium text-[#095F6D]">Nailiyyət şəkli <span className="font-normal text-slate-400">(istəyə bağlı)</span></p>
-                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50">
-                  {achievementPreview ? (
-                    <img src={achievementPreview} alt="Nailiyyət şəkli önizləməsi" className="h-full w-full object-contain" />
-                  ) : (
-                    <FileImage size={36} className="text-slate-300" aria-hidden="true" />
-                  )}
-                </div>
-                <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#095F6D]/20 bg-[#EEF4FE] px-3 py-2.5 text-sm font-medium text-[#095F6D] transition hover:border-[#095F6D]/40">
-                  <ImagePlus size={18} /> Şəkil seç
-                  <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onChange={(event) => handleImageChange(event, 'achievementImage')} disabled={isSubmitting} className="sr-only" />
-                </label>
-                {fieldError('achievementImage')}
-              </div>
-              <p className="text-center text-xs text-slate-400">JPEG, PNG və ya WEBP · maksimum 5 MB</p>
-            </div>
-
-            <div className="space-y-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label htmlFor="student-success-name" className="mb-2 block text-sm font-medium text-[#095F6D]">Şagirdin adı</label>
                 <input id="student-success-name" value={studentName} onChange={(event) => setStudentName(event.target.value)} disabled={isSubmitting} className={inputClassName} />
@@ -170,21 +188,23 @@ const StudentSuccessFormModal = ({ mode, result, onClose, onSubmit }) => {
                 {fieldError('title')}
               </div>
               <div>
+                <label htmlFor="student-success-display-order" className="mb-2 block text-sm font-medium text-[#095F6D]">Sıra nömrəsi</label>
+                <input id="student-success-display-order" type="number" min="1" step="1" value={displayOrder} onChange={(event) => setDisplayOrder(event.target.value)} disabled={isSubmitting} className={inputClassName} />
+                {fieldError('displayOrder')}
+                <p className="mt-1.5 text-xs text-slate-400">Seçilmiş sıra backend-ə göndərilir; digər nəticələr avtomatik sürüşdürülür.</p>
+              </div>
+          </div>
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div>
                 <label htmlFor="student-success-description" className="mb-2 block text-sm font-medium text-[#095F6D]">Açıqlama <span className="font-normal text-slate-400">(istəyə bağlı)</span></label>
-                <textarea id="student-success-description" value={description} onChange={(event) => setDescription(event.target.value)} disabled={isSubmitting} rows="5" className={`${inputClassName} h-auto resize-y py-3`} />
+                <textarea id="student-success-description" value={description} onChange={(event) => setDescription(event.target.value)} disabled={isSubmitting} rows="3" className={`${inputClassName} h-auto resize-y py-3`} />
               </div>
               <div>
                 <label htmlFor="student-success-youtube" className="mb-2 block text-sm font-medium text-[#095F6D]">YouTube linki <span className="font-normal text-slate-400">(istəyə bağlı)</span></label>
                 <input id="student-success-youtube" type="url" value={youtubeUrl} onChange={(event) => setYoutubeUrl(event.target.value)} disabled={isSubmitting} className={inputClassName} />
                 {fieldError('youtubeUrl')}
               </div>
-              <div>
-                <label htmlFor="student-success-display-order" className="mb-2 block text-sm font-medium text-[#095F6D]">Sıra nömrəsi</label>
-                <input id="student-success-display-order" type="number" min="1" step="1" value={displayOrder} onChange={(event) => setDisplayOrder(event.target.value)} disabled={isSubmitting} className={inputClassName} />
-                {fieldError('displayOrder')}
-                <p className="mt-1.5 text-xs text-slate-400">Seçilmiş sıra backend-ə göndərilir; digər nəticələr avtomatik sürüşdürülür.</p>
-              </div>
-            </div>
           </div>
 
           {submitError && <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{submitError}</div>}
