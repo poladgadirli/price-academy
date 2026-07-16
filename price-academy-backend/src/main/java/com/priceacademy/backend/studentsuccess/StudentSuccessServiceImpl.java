@@ -104,15 +104,15 @@ public class StudentSuccessServiceImpl implements StudentSuccessService {
     }
 
     private void moveToOrder(StudentSuccess entity, int oldOrder, int newOrder) {
-        List<StudentSuccess> affected = newOrder < oldOrder
-                ? repository.findAllByDisplayOrderBetweenOrderByDisplayOrderAsc(newOrder, oldOrder - 1)
+        boolean movingUp = newOrder < oldOrder;
+        List<StudentSuccess> affected = movingUp
+                ? repository.findAllByDisplayOrderBetweenOrderByDisplayOrderDesc(newOrder, oldOrder - 1)
                 : repository.findAllByDisplayOrderBetweenOrderByDisplayOrderAsc(oldOrder + 1, newOrder);
 
-        repository.updateDisplayOrder(entity.getId(), -oldOrder);
-        affected.forEach(item -> repository.updateDisplayOrder(item.getId(), -item.getDisplayOrder()));
+        repository.updateDisplayOrder(entity.getId(), getMaxDisplayOrder() + 1);
         affected.forEach(item -> repository.updateDisplayOrder(
                 item.getId(),
-                newOrder < oldOrder ? item.getDisplayOrder() + 1 : item.getDisplayOrder() - 1
+                movingUp ? item.getDisplayOrder() + 1 : item.getDisplayOrder() - 1
         ));
         repository.updateDisplayOrder(entity.getId(), newOrder);
     }

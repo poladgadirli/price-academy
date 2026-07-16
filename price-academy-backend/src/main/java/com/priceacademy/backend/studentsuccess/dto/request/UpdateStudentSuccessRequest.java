@@ -10,11 +10,11 @@ import lombok.Setter;
 @Setter
 public class UpdateStudentSuccessRequest {
 
-    @Pattern(regexp = ".*\\S.*", message = "Student name must not be blank")
+    @Pattern(regexp = "(?s).*\\S.*", message = "Student name must not be blank")
     @Size(max = 100, message = "Student name must be at most 100 characters")
     private String studentName;
 
-    @Pattern(regexp = ".*\\S.*", message = "Title must not be blank")
+    @Pattern(regexp = "(?s).*\\S.*", message = "Title must not be blank")
     @Size(max = 200, message = "Title must be at most 200 characters")
     private String title;
 
