@@ -18,6 +18,8 @@ import LessonExplanationsPage from './pages/LessonExplanationsPage'
 import EntertainmentPage from './pages/EntertainmentPage'
 import QuizzesPage from './pages/QuizzesPage'
 import TeachersPage from './pages/TeachersPage'
+import ResultsPage from './pages/ResultsPage'
+import StudentSuccessDetailPage from './pages/StudentSuccessDetailPage'
 import { LessonSchedulePage } from './pages/PlaceholderPages'
 import AdminLoginPage from './pages/admin/AdminLoginPage'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
@@ -26,6 +28,7 @@ import AdminLessonVideosPage from './pages/admin/AdminLessonVideosPage'
 import AdminEntertainmentsPage from './pages/admin/AdminEntertainmentsPage'
 import AdminQuizzesPage from './pages/admin/AdminQuizzesPage'
 import AdminTeachersPage from './pages/admin/AdminTeachersPage'
+import AdminResultsPage from './pages/admin/AdminResultsPage'
 import AdminLayout from './components/admin/AdminLayout'
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 
@@ -101,6 +104,8 @@ function App() {
           <Route path="/entertainment" element={<EntertainmentPage />} />
           <Route path="/quizzes" element={<QuizzesPage />} />
           <Route path="/teachers" element={<TeachersPage />} />
+          <Route path="/results" element={<ResultsPage />} />
+          <Route path="/results/:id" element={<StudentSuccessDetailPage />} />
         </Route>
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -112,6 +117,7 @@ function App() {
             <Route path="/admin/teachers" element={<AdminTeachersPage />} />
             <Route path="/admin/entertainments" element={<AdminEntertainmentsPage />} />
             <Route path="/admin/quizzes" element={<AdminQuizzesPage />} />
+            <Route path="/admin/results" element={<AdminResultsPage />} />
           </Route>
         </Route>
       </Routes>
