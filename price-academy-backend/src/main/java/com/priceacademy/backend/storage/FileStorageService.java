@@ -7,4 +7,8 @@ public interface FileStorageService {
     String uploadTeacherImage(MultipartFile file);
 
     void deleteTeacherImage(String imageUrl);
+
+    String uploadStudentSuccessStudentImage(MultipartFile file);
+
+    String uploadStudentSuccessAchievementImage(MultipartFile file);
 }
