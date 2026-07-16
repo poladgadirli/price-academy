@@ -37,6 +37,11 @@ public class SecurityConfig {
                         // Public GET endpoints
                         .requestMatchers(HttpMethod.GET, "/api/programs", "/api/programs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/teachers", "/api/teachers/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/student-success/**").permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/api/student-success/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/student-success/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/student-success/**").hasRole("ADMIN")
 
                         .requestMatchers(HttpMethod.GET, "/api/lesson-samples", "/api/lesson-samples/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/lesson-explanations", "/api/lesson-explanations/**").permitAll()

@@ -93,6 +93,41 @@ public class MinioFileStorageService implements FileStorageService {
         }
     }
 
+    @Override
+    public String uploadStudentSuccessStudentImage(MultipartFile file) {
+        return uploadImage(file, "student-success/students/");
+    }
+
+    @Override
+    public String uploadStudentSuccessAchievementImage(MultipartFile file) {
+        return uploadImage(file, "student-success/achievements/");
+    }
+
+    private String uploadImage(MultipartFile file, String objectPrefix) {
+        validateFile(file);
+
+        try {
+            ensureBucketExists(teacherBucket);
+            String objectName = objectPrefix + UUID.randomUUID() + getFileExtension(file.getOriginalFilename());
+
+            minioClient.putObject(
+                    PutObjectArgs.builder()
+                            .bucket(teacherBucket)
+                            .object(objectName)
+                            .stream(file.getInputStream(), file.getSize(), -1)
+                            .contentType(file.getContentType())
+                            .build()
+            );
+
+            return publicUrl + "/" + teacherBucket + "/" + objectName;
+        } catch (Exception exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "Student success image could not be uploaded."
+            );
+        }
+    }
+
     private void validateFile(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Müəllim şəkli seçilməlidir.");
