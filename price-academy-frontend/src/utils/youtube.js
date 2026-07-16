@@ -35,5 +35,5 @@ export const getYouTubeVideoId = (youtubeUrl) => {
 export const getYouTubeThumbnailUrl = (videoId) =>
   videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
 
-export const getYouTubeEmbedUrl = (videoId) =>
-  videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1` : null;
+export const getYouTubeEmbedUrl = (videoId, { autoplay = true } = {}) =>
+  videoId ? `https://www.youtube.com/embed/${videoId}${autoplay ? '?autoplay=1' : ''}` : null;
