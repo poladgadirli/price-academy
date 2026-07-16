@@ -28,6 +28,7 @@ import AdminLessonVideosPage from './pages/admin/AdminLessonVideosPage'
 import AdminEntertainmentsPage from './pages/admin/AdminEntertainmentsPage'
 import AdminQuizzesPage from './pages/admin/AdminQuizzesPage'
 import AdminTeachersPage from './pages/admin/AdminTeachersPage'
+import AdminResultsPage from './pages/admin/AdminResultsPage'
 import AdminLayout from './components/admin/AdminLayout'
 import ProtectedAdminRoute from './components/admin/ProtectedAdminRoute'
 
@@ -116,6 +117,7 @@ function App() {
             <Route path="/admin/teachers" element={<AdminTeachersPage />} />
             <Route path="/admin/entertainments" element={<AdminEntertainmentsPage />} />
             <Route path="/admin/quizzes" element={<AdminQuizzesPage />} />
+            <Route path="/admin/results" element={<AdminResultsPage />} />
           </Route>
         </Route>
       </Routes>
