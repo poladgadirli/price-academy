@@ -1,4 +1,4 @@
-import { BookOpen, CircleHelp, Gamepad2, Users, Video } from 'lucide-react'
+import { Award, BookOpen, CircleHelp, Gamepad2, Users, Video } from 'lucide-react'
 import AdminMenuCard from '../../components/admin/AdminMenuCard'
 
 const menuItems = [
@@ -31,6 +31,12 @@ const menuItems = [
     icon: CircleHelp,
     title: 'Quizlər',
     description: 'Quizlər bölməsinə keçin.',
+  },
+  {
+    to: '/admin/results',
+    icon: Award,
+    title: 'Nəticələr',
+    description: 'Şagird nəticələri bölməsinə keçin.',
   },
 ]
 

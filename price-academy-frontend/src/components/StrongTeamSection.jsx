@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 import group1 from '../image/group1.jpg';
 import group2 from '../image/group2.jpg';
@@ -99,12 +100,12 @@ const StrongTeamSection = () => {
                     </ul>
 
                     {/* Button */}
-                    <button className="flex flex-row items-center justify-center gap-[8px] bg-[#0E5D6C] w-max rounded-[8px] pt-[12px] pr-[16px] pb-[12px] pl-[16px] h-[48px] text-white text-[16px] font-medium transition-colors hover:bg-[#074753]">
+                    <Link to="/results" className="flex flex-row items-center justify-center gap-[8px] bg-[#0E5D6C] w-max rounded-[8px] pt-[12px] pr-[16px] pb-[12px] pl-[16px] h-[48px] text-white text-[16px] font-medium transition-colors hover:bg-[#074753]">
                         Daha ətraflı
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                    </button>
+                    </Link>
 
                 </div>
             </div>
