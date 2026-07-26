@@ -2,8 +2,22 @@ spring:
   application:
     name: price-academy-backend
 
-  profiles:
-    active: ${SPRING_PROFILES_ACTIVE:local}
+  config:
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
 
 server:
   port: ${PORT:8080}
