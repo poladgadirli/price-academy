@@ -24,7 +24,7 @@
 +
 +## Project Status
 +
-+The backend already contains the foundation for authentication, admin seeding, JWT security, OpenAPI documentation, MinIO-backed file storage, and CRUD-style modules for several academy content areas.
++The backend already contains the foundation for authentication, admin seeding, JWT security, OpenAPI documentation, S3-compatible object storage, and CRUD-style modules for several academy content areas.
 +
 +The frontend is currently a Vite React application scaffold and is ready to be connected to the backend API as pages and UI components are implemented.
 +
@@ -43,7 +43,7 @@
 +- PostgreSQL driver
 +- JWT authentication with `jjwt`
 +- Springdoc OpenAPI / Swagger UI
-+- MinIO Java SDK
++- AWS SDK v2 for S3
 +
 +### Frontend
 +
@@ -54,8 +54,7 @@
 +
 +### Infrastructure
 +
-+- Docker Compose
-+- MinIO object storage
++- Railway S3-compatible Bucket
 +- PostgreSQL database expected for backend persistence
 +
 +## Repository Structure
@@ -63,7 +62,6 @@
  ```text
  price-academy/
 +├── .env.example
-+├── docker-compose.yml
 +├── README.md
  ├── price-academy-backend/
 -└── price-academy-frontend/   # planned
@@ -88,7 +86,7 @@
 +- Admin-protected create, update, and delete operations for secured modules
 +- Program management
 +- Teacher management
-+- Teacher image upload support through MinIO
++- Teacher image upload support through S3-compatible object storage
 +- Lesson sample management
 +- Lesson explanation video/content management
 +- Entertainment content management
@@ -105,13 +103,13 @@
 +- `admin` - admin user entity, repository, and startup seeder
 +- `auth` - login endpoint, JWT generation, and JWT authentication filter
 +- `common` - shared base entity, response wrapper, and exception handling
-+- `config` - security, OpenAPI, JWT/admin properties, and MinIO configuration
++- `config` - security, OpenAPI, JWT/admin properties, and S3 configuration
 +- `program` - program CRUD and lookup endpoints
 +- `teacher` - teacher CRUD, card/detail responses, and image upload endpoint
 +- `lessonsample` - lesson sample content endpoints
 +- `lessonexplanation` - lesson explanation content endpoints
 +- `entertainment` - entertainment content endpoints
-+- `storage` - file storage abstraction and MinIO implementation
++- `storage` - file storage abstraction and AWS SDK v2 S3 implementation
 +
 +The backend application starts on port `8080` by default.
 +
@@ -127,25 +125,27 @@
 +
 +- Java 21+
 +- Node.js and npm
-+- Docker and Docker Compose
 +- PostgreSQL, or access to a PostgreSQL instance
 +
 +## Environment Variables
 +
-+Copy the example environment file before starting local infrastructure:
++Copy the example environment file before starting the backend:
 +
 +```bash
 +cp .env.example .env
 +```
 +
-+The root `.env.example` currently defines MinIO credentials used by Docker Compose:
++The root `.env.example` defines the Railway Bucket credentials used by the backend:
 +
 +```env
-+MINIO_ROOT_USER=admin
-+MINIO_ROOT_PASSWORD=password123
++S3_ENDPOINT=https://storage.railway.app
++S3_ACCESS_KEY=your_railway_bucket_access_key
++S3_SECRET_KEY=your_railway_bucket_secret_key
++S3_BUCKET_NAME=your_actual_railway_bucket_name
++S3_REGION=auto
 +```
 +
-+The backend also requires runtime configuration for database, JWT, admin, and MinIO settings. Provide these through an `application-local.yaml`, shell environment variables, IDE run configuration, or another Spring-supported configuration source.
++The backend also requires runtime configuration for database, JWT, admin, and S3 settings. Provide these through an `application-local.yaml`, shell environment variables, IDE run configuration, or another Spring-supported configuration source.
  
 -Backend folder:
 +Common backend configuration keys:
@@ -183,11 +183,13 @@
 +  refresh-expiration: 604800000
  
 -The website will include these main sections:
-+minio:
-+  endpoint: http://localhost:9000
-+  access-key: admin
-+  secret-key: password123
-+  bucket-name: price-academy
++storage:
++  s3:
++    endpoint: ${S3_ENDPOINT}
++    access-key: ${S3_ACCESS_KEY}
++    secret-key: ${S3_SECRET_KEY}
++    bucket-name: ${S3_BUCKET_NAME}
++    region: ${S3_REGION:auto}
 +```
  
 -Services
@@ -208,30 +210,19 @@
 +## Local Development
  
 -Homepage sections:
-+### 1. Start local infrastructure
- 
 -Services
 -Lesson Samples
 -Lesson Explanation Videos
 -Teachers
 -Contact
 -Location
-+```bash
-+docker compose up -d
-+```
- 
 -For content-based sections, the homepage will display only the first 3 selected active items.
-+This starts MinIO:
- 
 -Examples:
-+- API: <http://localhost:9000>
-+- Console: <http://localhost:9001>
- 
 -3 selected services
 -3 selected lesson samples
 -3 selected lesson explanation videos
 -3 selected teachers
-+### 2. Start PostgreSQL
++### 1. Start PostgreSQL
  
 -Each section will also have its own separate page where all related content can be viewed with pagination.
 +Start PostgreSQL locally or through your preferred database setup, then create a database for the backend, for example:
@@ -242,7 +233,7 @@
 +```
  
 -Most content entities will use these fields:
-+### 3. Run the backend
++### 2. Run the backend
  
 -isActive
 -showOnHomepage
@@ -263,7 +254,7 @@
 +http://localhost:8080
 +```
 +
-+### 4. Run the frontend
++### 3. Run the frontend
 +
 +Open a second terminal:
 +
@@ -298,14 +289,6 @@
 +npm run build               # build production assets
 +npm run lint                # run ESLint
 +npm run preview             # preview production build locally
-+```
-+
-+### Docker
-+
-+```bash
-+docker compose up -d        # start services in the background
-+docker compose down         # stop services
-+docker compose down -v      # stop services and remove volumes
 +```
 +
 +## API Documentation

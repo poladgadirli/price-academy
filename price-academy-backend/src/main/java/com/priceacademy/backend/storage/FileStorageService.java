@@ -11,4 +11,6 @@ public interface FileStorageService {
     String uploadStudentSuccessStudentImage(MultipartFile file);
 
     String uploadStudentSuccessAchievementImage(MultipartFile file);
+
+    StoredImage getImage(String objectKey);
 }
