@@ -22,6 +22,20 @@
 +- [Git Workflow](#git-workflow)
 +- [Security Notes](#security-notes)
 +
+
+<img width="735" height="879" alt="image" src="https://github.com/user-attachments/assets/41f47abd-9e85-4e36-9372-33ed3b3d86d6" />
+<img width="887" height="837" alt="image" src="https://github.com/user-attachments/assets/2d3dae0e-9949-4f9a-bcbb-a238b220f118" />
+<img width="846" height="380" alt="image" src="https://github.com/user-attachments/assets/0b2bd6ce-972f-499c-a15d-70e0c5343743" />
+<img width="1603" height="918" alt="image" src="https://github.com/user-attachments/assets/4519dbca-a1cd-494a-8539-648aa6132ffc" />
+<img width="1478" height="772" alt="image" src="https://github.com/user-attachments/assets/4621500b-2964-4da4-b30d-3ed36fe39980" />
+<img width="1209" height="730" alt="image" src="https://github.com/user-attachments/assets/e9e6bfc5-ac91-430f-915b-044e20b211bb" />
+<img width="1456" height="890" alt="image" src="https://github.com/user-attachments/assets/854f4af3-e336-4aa7-9c61-5cc6511d81a2" />
+<img width="769" height="812" alt="image" src="https://github.com/user-attachments/assets/926cf484-f7c3-40df-8880-29717b85c97c" />
+<img width="1370" height="767" alt="image" src="https://github.com/user-attachments/assets/46d24509-e3f8-4ffe-9e42-d50657d01c60" />
+<img width="1430" height="868" alt="image" src="https://github.com/user-attachments/assets/81721201-8a50-4885-b977-8528127a8f7c" />
+<img width="1089" height="910" alt="image" src="https://github.com/user-attachments/assets/37bcd0c5-8dab-499e-8422-d0458eba15c9" />
+
+
 +## Project Status
 +
 +The backend already contains the foundation for authentication, admin seeding, JWT security, OpenAPI documentation, S3-compatible object storage, and CRUD-style modules for several academy content areas.
