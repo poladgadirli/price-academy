@@ -1,435 +1,209 @@
--Price Academy is a course website project for managing and presenting educational services, teachers, lesson samples, lesson explanation videos, schedules, quizzes, entertainment content, and contact information.
-+Price Academy is a full-stack learning platform for publishing and managing educational programs, teachers, lesson samples, lesson explanations, entertainment content, media uploads, and public-facing academy information.
- 
--The project is structured as a monorepo. The backend is currently being developed first, and the frontend will be added later.
-+The repository is organized as a monorepo with a Spring Boot backend, a React/Vite frontend, and Docker support for local infrastructure.
- 
--## Project Structure
-+## Table of Contents
-+
-+- [Project Status](#project-status)
-+- [Tech Stack](#tech-stack)
-+- [Repository Structure](#repository-structure)
-+- [Core Features](#core-features)
-+- [Backend Overview](#backend-overview)
-+- [Frontend Overview](#frontend-overview)
-+- [Prerequisites](#prerequisites)
-+- [Environment Variables](#environment-variables)
-+- [Local Development](#local-development)
-+- [Available Scripts and Commands](#available-scripts-and-commands)
-+- [API Documentation](#api-documentation)
-+- [Content Visibility Rules](#content-visibility-rules)
-+- [Git Workflow](#git-workflow)
-+- [Security Notes](#security-notes)
-+
-+## Project Status
-+
-+The backend already contains the foundation for authentication, admin seeding, JWT security, OpenAPI documentation, S3-compatible object storage, and CRUD-style modules for several academy content areas.
-+
-+The frontend is currently a Vite React application scaffold and is ready to be connected to the backend API as pages and UI components are implemented.
-+
-+## Tech Stack
-+
-+### Backend
-+
-+- Java 21
-+- Spring Boot 3.5.x
-+- Maven Wrapper
-+- Spring Web
-+- Spring Data JPA
-+- Spring Security
-+- Bean Validation
-+- Lombok
-+- PostgreSQL driver
-+- JWT authentication with `jjwt`
-+- Springdoc OpenAPI / Swagger UI
-+- AWS SDK v2 for S3
-+
-+### Frontend
-+
-+- React 19
-+- Vite 8
-+- ESLint
-+- npm
-+
-+### Infrastructure
-+
-+- Railway S3-compatible Bucket
-+- PostgreSQL database expected for backend persistence
-+
-+## Repository Structure
- 
- ```text
- price-academy/
-+├── .env.example
-+├── README.md
- ├── price-academy-backend/
--└── price-academy-frontend/   # planned
--Backend
-+│   ├── mvnw
-+│   ├── pom.xml
-+│   └── src/main/
-+│       ├── java/com/priceacademy/backend/
-+│       └── resources/application.yaml
-+└── price-academy-frontend/
-+    ├── package.json
-+    ├── vite.config.js
-+    └── src/
-+```
-+
-+## Core Features
-+
-+- Admin login with JWT bearer tokens
-+- Automatic admin user seeding from configuration
-+- Stateless API security
-+- Public read endpoints for supported content modules
-+- Admin-protected create, update, and delete operations for secured modules
-+- Program management
-+- Teacher management
-+- Teacher image upload support through S3-compatible object storage
-+- Lesson sample management
-+- Lesson explanation video/content management
-+- Entertainment content management
-+- Consistent API response wrapper
-+- Global exception handling
-+- Swagger UI for API exploration
-+
-+## Backend Overview
-+
-+Backend source code lives in `price-academy-backend/`.
-+
-+Important packages include:
-+
-+- `admin` - admin user entity, repository, and startup seeder
-+- `auth` - login endpoint, JWT generation, and JWT authentication filter
-+- `common` - shared base entity, response wrapper, and exception handling
-+- `config` - security, OpenAPI, JWT/admin properties, and S3 configuration
-+- `program` - program CRUD and lookup endpoints
-+- `teacher` - teacher CRUD, card/detail responses, and image upload endpoint
-+- `lessonsample` - lesson sample content endpoints
-+- `lessonexplanation` - lesson explanation content endpoints
-+- `entertainment` - entertainment content endpoints
-+- `storage` - file storage abstraction and AWS SDK v2 S3 implementation
-+
-+The backend application starts on port `8080` by default.
-+
-+## Frontend Overview
-+
-+Frontend source code lives in `price-academy-frontend/`.
-+
-+The current app is a React/Vite starter. It can be run independently while backend development continues, then expanded into the public website and admin interface.
-+
-+## Prerequisites
-+
-+Install the following tools before running the project locally:
-+
-+- Java 21+
-+- Node.js and npm
-+- PostgreSQL, or access to a PostgreSQL instance
-+
-+## Environment Variables
-+
-+Copy the example environment file before starting the backend:
-+
-+```bash
-+cp .env.example .env
-+```
-+
-+The root `.env.example` defines the Railway Bucket credentials used by the backend:
-+
-+```env
-+S3_ENDPOINT=https://storage.railway.app
-+S3_ACCESS_KEY=your_railway_bucket_access_key
-+S3_SECRET_KEY=your_railway_bucket_secret_key
-+S3_BUCKET_NAME=your_actual_railway_bucket_name
-+S3_REGION=auto
-+```
-+
-+The backend also requires runtime configuration for database, JWT, admin, and S3 settings. Provide these through an `application-local.yaml`, shell environment variables, IDE run configuration, or another Spring-supported configuration source.
- 
--Backend folder:
-+Common backend configuration keys:
- 
--price-academy-backend/
-+```yaml
-+spring:
-+  datasource:
-+    url: jdbc:postgresql://localhost:5432/price_academy
-+    username: postgres
-+    password: postgres
-+  jpa:
-+    hibernate:
-+      ddl-auto: update
- 
--The backend is built with:
-+app:
-+  admin:
-+    email: admin@example.com
-+    password: change-me
- 
--Java 21
--Spring Boot
--Maven
--PostgreSQL
--Spring Web
--Spring Data JPA
--Spring Security
--Lombok
--Validation
--Main Website Sections
-+jwt:
-+  secret: replace-with-a-long-random-secret
-+  access-expiration: 3600000
-+  refresh-expiration: 604800000
- 
--The website will include these main sections:
-+storage:
-+  s3:
-+    endpoint: ${S3_ENDPOINT}
-+    access-key: ${S3_ACCESS_KEY}
-+    secret-key: ${S3_SECRET_KEY}
-+    bucket-name: ${S3_BUCKET_NAME}
-+    region: ${S3_REGION:auto}
-+```
- 
--Services
--Lesson Samples
--Lesson Explanation Videos
--Teachers
--Team
--Schedule
--Quizzes
--Entertainment
--Contact
--Location
--Homepage Logic
-+> Do not commit real secrets, passwords, tokens, or local-only configuration files.
- 
--The homepage will not display all content from every section.
--Instead, it will show selected content from the most important sections.
-+## Local Development
- 
--Homepage sections:
--Services
--Lesson Samples
--Lesson Explanation Videos
--Teachers
--Contact
--Location
--For content-based sections, the homepage will display only the first 3 selected active items.
--Examples:
--3 selected services
--3 selected lesson samples
--3 selected lesson explanation videos
--3 selected teachers
-+### 1. Start PostgreSQL
- 
--Each section will also have its own separate page where all related content can be viewed with pagination.
-+Start PostgreSQL locally or through your preferred database setup, then create a database for the backend, for example:
- 
--Content Visibility Logic
-+```sql
-+CREATE DATABASE price_academy;
-+```
- 
--Most content entities will use these fields:
-+### 2. Run the backend
- 
--isActive
--showOnHomepage
--displayOrder
--homeOrder
--Field Meanings
--isActive
-+```bash
-+cd price-academy-backend
-+./mvnw spring-boot:run
-+```
- 
--Controls whether the content is visible on the website at all.
-+Backend URL:
- 
--showOnHomepage
-+```text
-+http://localhost:8080
-+```
-+
-+### 3. Run the frontend
-+
-+Open a second terminal:
-+
-+```bash
-+cd price-academy-frontend
-+npm install
-+npm run dev
-+```
-+
-+Vite will print the local frontend URL, typically:
-+
-+```text
-+http://localhost:5173
-+```
-+
-+## Available Scripts and Commands
-+
-+### Backend
-+
-+```bash
-+cd price-academy-backend
-+./mvnw spring-boot:run      # start the API
-+./mvnw test                 # run backend tests
-+./mvnw clean package        # build the backend artifact
-+```
-+
-+### Frontend
-+
-+```bash
-+cd price-academy-frontend
-+npm run dev                 # start Vite dev server
-+npm run build               # build production assets
-+npm run lint                # run ESLint
-+npm run preview             # preview production build locally
-+```
-+
-+## API Documentation
- 
--Controls whether the content is allowed to appear on the homepage.
-+When the backend is running, OpenAPI documentation is available at:
- 
--displayOrder
-+- Swagger UI: <http://localhost:8080/swagger-ui/index.html>
-+- OpenAPI JSON: <http://localhost:8080/v3/api-docs>
- 
--Controls the order of content on its own full page.
-+Authentication endpoint:
- 
--homeOrder
-+```http
-+POST /api/auth/login
-+```
- 
--Controls the order of selected content on the homepage.
-+Use the returned token as a bearer token for admin-protected endpoints:
- 
--Homepage Content Rule
-+```http
-+Authorization: Bearer <token>
-+```
- 
--For the homepage:
-+Current API areas include:
- 
--isActive = true
-+- `/api/auth`
-+- `/api/programs`
-+- `/api/teachers`
-+- `/api/teacher-images`
-+- `/api/lesson-samples`
-+- `/api/lesson-explanations`
-+- `/api/entertainments`
-+
-+## Content Visibility Rules
-+
-+Content modules are designed around public visibility and ordering controls.
-+
-+Typical content fields include:
-+
-+- `active` / `isActive` - whether content is visible on the public website
-+- `showOnHomepage` - whether content can appear in homepage sections
-+- `displayOrder` - ordering on full listing pages
-+- `homeOrder` - ordering for homepage-selected content
-+
-+Homepage content should generally follow this rule:
-+
-+```text
-+active = true
- showOnHomepage = true
- order by homeOrder ascending
- limit 3
-+```
- 
--For full section pages:
-+Full listing pages should generally follow this rule:
- 
--isActive = true
-+```text
-+active = true
- order by displayOrder ascending
--pagination enabled
--Planned Backend Modules
--Auth
--Services
--Teachers
--Lesson Samples
--Lesson Videos
--Home
--Contact
--Location
--Team
--Schedule
--Quizzes
--Entertainment
--Branch Strategy
--main      - stable code
--develop   - active development
--feature/* - feature branches
-+pagination enabled where appropriate
-+```
-+
-+## Git Workflow
-+
-+Recommended branch strategy:
-+
-+```text
-+main        stable code
-+develop     active development
-+feature/*   feature branches
-+fix/*       bug fixes
-+```
- 
- Example feature branches:
- 
--feature/project-structure
--feature/auth
--feature/services
--feature/teachers
--feature/lesson-samples
--feature/lesson-videos
--feature/home
--Notes
-+- `feature/auth`
-+- `feature/programs`
-+- `feature/teachers`
-+- `feature/lesson-samples`
-+- `feature/lesson-explanations`
-+- `feature/frontend-homepage`
-+
-+## Security Notes
- 
- Do not commit:
- 
--Secrets
--Passwords
--API keys
--Local environment files
--Generated build folders
--IDE-specific files
--
--Examples of files that should not be committed:
--
--.env
--application-local.yml
--application-local.yaml
--target/
--.idea/
--.vscode/
-\ No newline at end of file
-+- `.env` files with real credentials
-+- `application-local.yaml` or other local secret configuration files
-+- Passwords
-+- API keys
-+- JWT secrets
-+- Generated build folders such as `target/` and `dist/`
-+- IDE-specific files unless intentionally shared by the team
-+
-+Use strong secrets for JWT signing and admin passwords in every non-local environment.
+# Price Academy
+
+Full-stack platform for an educational academy — a public marketing site backed by a secured admin panel for managing programs, teachers, lesson content, quizzes, and student success stories.
+
+**Live demo:** [splendid-custard-9e7dce.netlify.app](https://splendid-custard-9e7dce.netlify.app)
+
+`Java 21` · `Spring Boot 3.5` · `Spring Security (JWT)` · `PostgreSQL` · `React 19` · `Vite` · `Tailwind CSS` · `Docker`
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [API Reference](#api-reference)
+- [Security](#security)
+- [Getting Started](#getting-started)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Author](#author)
+
+## Overview
+
+Price Academy is organized as a monorepo with two independently deployable applications sharing one codebase:
+
+- **`price-academy-backend`** — a Spring Boot REST API that owns all business logic, data persistence, authentication, and file storage.
+- **`price-academy-frontend`** — a React SPA that renders the public website and a role-protected admin dashboard, consuming the backend exclusively through its REST API.
+
+The backend is deployed as a Docker container with a PostgreSQL database (Aiven Cloud) and S3-compatible object storage (Railway Bucket) for uploaded images. The frontend is deployed to Netlify.
+
+## Features
+
+**Public site**
+- Programs, teachers, lesson samples, lesson explanation videos, lesson schedules, entertainment content, quizzes, and student success stories
+- Server-driven pagination on every listing endpoint
+- Homepage vs. full-page content control per entity via `active`, `displayOrder`, and homepage-specific ordering fields
+- Interactive quizzes with per-program filtering
+- Teacher photo and student achievement image delivery through the backend's file storage layer
+
+**Admin panel**
+- JWT-protected admin login with a dedicated dashboard
+- Full CRUD management screens for programs, teachers, lesson samples, lesson videos, quizzes, entertainment, and student success entries
+- Multipart image upload (teacher photos, student/achievement images) alongside structured form data in a single request
+
+**Backend engineering**
+- Clean, module-per-domain package structure (`program`, `teacher`, `quiz`, `studentsuccess`, `lessonsample`, `lessonexplanation`, `lessonschedule`, `entertainment`, `auth`, `admin`, `storage`)
+- Consistent `BaseResponse<T>` envelope and centralized `GlobalExceptionHandler` across all endpoints
+- Method-level authorization (`@PreAuthorize`) enforced on top of stateless JWT filtering
+- Automatic admin account seeding on startup from externalized configuration
+- OpenAPI/Swagger documentation generated directly from the controllers
+- Integration and unit tests covering services, web layers, storage, and security/CORS configuration
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Java 21, Spring Boot 3.5, Spring Web, Spring Data JPA, Spring Security, Bean Validation, Lombok |
+| Auth | JWT (`jjwt` 0.12), BCrypt password hashing, stateless sessions, role-based method security |
+| Database | PostgreSQL (Aiven Cloud) |
+| Storage | AWS SDK v2 (S3-compatible, Railway Bucket) for teacher and student images |
+| API Docs | springdoc-openapi / Swagger UI |
+| Frontend | React 19, React Router 7, Vite 8, Tailwind CSS 4, lucide-react |
+| Testing | JUnit 5, Spring Boot Test, Spring Security Test |
+| Infra | Docker (multi-stage build), Netlify (frontend), containerized backend deployment |
+
+## Architecture
+
+```text
+price-academy/
+├── price-academy-backend/
+│   ├── Dockerfile
+│   ├── pom.xml
+│   └── src/main/java/com/priceacademy/backend/
+│       ├── admin/              # admin entity + startup seeding
+│       ├── auth/                # login, JWT issuing/validation, auth filter
+│       ├── common/              # BaseEntity, BaseResponse, GlobalExceptionHandler
+│       ├── config/              # security, JWT, admin, OpenAPI, S3 configuration
+│       ├── program/             # programs CRUD + public lookups
+│       ├── teacher/              # teachers CRUD + image upload
+│       ├── lessonsample/        # lesson sample content
+│       ├── lessonexplanation/   # lesson explanation videos
+│       ├── lessonschedule/      # program-linked lesson schedules
+│       ├── quiz/                 # quizzes, scoped by program
+│       ├── studentsuccess/      # success stories with multipart image upload
+│       ├── entertainment/       # entertainment content
+│       └── storage/              # S3-backed file storage abstraction
+│
+└── price-academy-frontend/
+    └── src/
+        ├── components/          # public site + admin UI components
+        ├── pages/                 # route-level pages, including /admin/*
+        ├── services/              # one fetch-based service per backend resource
+        ├── context/                # admin auth context
+        └── utils/                   # pagination and shared helpers
+```
+
+## API Reference
+
+All responses are wrapped in a consistent envelope:
+
+```json
+{
+  "success": true,
+  "message": "Success",
+  "data": { }
+}
+```
+
+| Resource | Base path | Public | Admin-only |
+|---|---|---|---|
+| Auth | `/api/auth` | login | — |
+| Programs | `/api/programs` | read | create, update, delete |
+| Teachers | `/api/teachers` | read | create, update, delete |
+| Teacher Images | `/api/teacher-images` | read | upload |
+| Lesson Samples | `/api/lesson-samples` | read | create, update, delete |
+| Lesson Explanations | `/api/lesson-explanations` | read | create, update, delete |
+| Lesson Schedules | `/api/lesson-schedules` | read | create, update, delete |
+| Quizzes | `/api/quizzes` | read | create, update, delete |
+| Entertainment | `/api/entertainments` | read | create, update, delete |
+| Student Success | `/api/student-success` | read | create, update, delete (multipart) |
+
+When the backend is running locally:
+- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+## Security
+
+- Stateless JWT authentication with a dedicated `JwtAuthenticationFilter`
+- Passwords hashed with BCrypt
+- Fine-grained authorization: public `GET` endpoints are explicitly whitelisted per resource, all mutating endpoints require `ROLE_ADMIN` via `@PreAuthorize`
+- CORS locked to known origins (the deployed frontend and local dev server)
+- Admin credentials seeded from externalized configuration rather than hardcoded
+
+## Getting Started
+
+### Prerequisites
+- Java 21+
+- Node.js and npm
+- A PostgreSQL database (local or hosted)
+
+### 1. Configure environment
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` covers database and S3-compatible storage credentials:
+
+```env
+DB_URL=jdbc:postgresql://<host>:<port>/<database>?sslmode=require
+DB_USERNAME=your_db_username
+DB_PASSWORD=your_db_password
+
+S3_ENDPOINT=https://storage.railway.app
+S3_ACCESS_KEY=your_bucket_access_key
+S3_SECRET_KEY=your_bucket_secret_key
+S3_BUCKET_NAME=your_bucket_name
+S3_REGION=auto
+```
+
+JWT and admin-seed configuration (secret, expirations, seeded admin email/password) are supplied through `application-local.yaml` or environment variables — never commit real values.
+
+### 2. Run the backend
+
+```bash
+cd price-academy-backend
+./mvnw spring-boot:run
+```
+
+API available at `http://localhost:8080`.
+
+### 3. Run the frontend
+
+```bash
+cd price-academy-frontend
+npm install
+npm run dev
+```
+
+The dev server proxies `/api` to `http://localhost:8080`, so no CORS setup is needed locally. App available at `http://localhost:5173`.
+
+### Docker (backend)
+
+```bash
+cd price-academy-backend
+docker build -t price-academy-backend .
+docker run -p 8080:8080 --env-file ../.env price-academy-backend
+```
+
+## Testing
+
+```bash
+cd price-academy-backend
+./mvnw test
+```
+
+Coverage includes service-layer integration tests, web-layer integration tests, and dedicated security/CORS configuration tests.
+
+## Deployment
+
+- **Frontend:** deployed to Netlify.
+- **Backend:** containerized with a multi-stage Docker build (`eclipse-temurin:21-jdk` → `eclipse-temurin:21-jre`) and deployed against a managed Postgres instance and S3-compatible bucket.
+
+## Author
+
+**Polad Gadirli** — .NET / Java Backend Developer
+[GitHub](https://github.com/poladgadirli) · [LinkedIn](https://linkedin.com/in/polad-gadirli)
