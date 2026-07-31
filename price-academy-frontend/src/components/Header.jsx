@@ -167,20 +167,34 @@ const Header = () => {
                 </button>
             </div>
 
-            {isMenuOpen && (
-                <div
-                    ref={menuRef}
-                    id="navigation-menu"
-                    className="absolute left-0 top-[76px] z-[60] max-h-[calc(100vh-76px)] w-full overflow-y-auto border-b border-gray-100 bg-[#EEF4FE] shadow-lg lg:hidden"
+            <div
+                ref={menuRef}
+                id="navigation-menu"
+                className={`absolute left-0 top-[76px] z-[60] w-full overflow-hidden border-b border-gray-100 bg-[#EEF4FE] shadow-lg transition-all duration-300 ease-in-out lg:hidden ${
+                    isMenuOpen
+                        ? "max-h-[calc(100vh-76px)] overflow-y-auto opacity-100"
+                        : "pointer-events-none max-h-0 border-b-0 opacity-0 shadow-none"
+                }`}
+            >
+                <nav
+                    className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-0 px-6 py-5 md:grid-cols-2 md:px-12"
+                    aria-label="Mobil menyu"
                 >
-                    <nav
-                        className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2 px-6 py-5 md:grid-cols-2 md:px-12"
-                        aria-label="Mobil menyu"
-                    >
-                        {navigationItems.map((item) => renderNavigationItem(item, true))}
-                    </nav>
-                </div>
-            )}
+                    {navigationItems.map((item, index) => (
+                        <div
+                            key={item.label}
+                            className="transition-all duration-300 ease-out"
+                            style={{
+                                transitionDelay: isMenuOpen ? `${index * 50}ms` : "0ms",
+                                opacity: isMenuOpen ? 1 : 0,
+                                transform: isMenuOpen ? "translateY(0)" : "translateY(-10px)",
+                            }}
+                        >
+                            {renderNavigationItem(item, true)}
+                        </div>
+                    ))}
+                </nav>
+            </div>
         </header>
     );
 };
